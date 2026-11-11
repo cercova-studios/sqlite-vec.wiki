@@ -53,8 +53,9 @@ failure controls. Process-exit recovery is not a power-loss durability test.
 ## Publication checks on 11 November 2026
 
 Fresh checks before publication passed: 40 adapter Python tests, all 23
-warning-strict late-interaction tests, the late-interaction receipt analyzer and
-the filtered-FTS archive verifier. Commit ancestry and exact remote branch SHA
+warning-strict late-interaction tests, seven bootstrap boundary tests, the read-only
+bootstrap prerequisite check, the late-interaction receipt analyzer and the
+filtered-FTS archive verifier. Commit ancestry and exact remote branch SHA
 were checked. No models or experiments were retrained/rerun to improve a result.
 
 The complete engine/Rust/Lance/platform matrix was not rerun for publication.

@@ -1,6 +1,6 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 11 November 2026 for development snapshot `f9abe00`. This is a delivery
+Updated 11 November 2026 for development snapshot `f2098a1`. This is a delivery
 sequence with acceptance gates, not a deadline or permission to implement every
 research candidate. The detailed queue remains
 [TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/TODO.md); completed slices and limitations are in
@@ -36,7 +36,7 @@ the storage engine.
 
 | Priority | Established slice | Remaining acceptance gate |
 |---|---|---|
-| P1: Reliable local consumption | C/Rust staging, per-connection registration and isolated macOS arm64 local bundles; Lance DROP and identity/conversion repairs | Fix schema qualification/collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
+| P1: Reliable local consumption | C/Rust staging, per-connection registration, isolated macOS arm64 local bundles and portable onboarding/bootstrap guidance; Lance DROP and identity/conversion repairs | Fix schema qualification/collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
 | P2: Plain-text semantic/hybrid queries | Explicit-vector/reference read-only adapter and relevance baselines | Add one explicit host-configured local embedding path; pin model/preprocessing identity and verify missing-model/cancel/retry cases. |
 | P3: Expose existing strategies | Exact flat/L2 adapter; scoped ranking contracts; filtered-search profiling | Admit trusted HNSW/IVF/rescore only after resource/quality checks; profile shared HNSW metadata eligibility and test held-out selectivity/insertion orders. |
 | P4: Ingestion and safe writes | Isolated fresh-fixture writer, full task-only measurements, independent atomic source/FTS5/vec0 acceptance | Measure indexed writes; resolve integration dependencies; test schema/recovery/enrollment before explicitly opted-in public write tools. Read-only defaults stay intact. |
@@ -92,6 +92,11 @@ Keep alpha=1.0. The failed frozen late-interaction configuration does not advanc
 to native MaxSim; a new model/protocol would be a separately reviewed experiment.
 
 ## Promotion rules
+
+The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/f2098a17eb8cff81c04024b8576dfa144eee0d6e/docs/agent-onboarding.md) now provides dependency, contribution,
+research and wiki-handoff routes for any agent host. The bootstrap automates the
+native starting checks; it does not implement the remaining P1–P5 features or
+replace their regression gates.
 
 Every new slice must preserve SQLite transaction semantics, declared ranking and
 eligibility, read-only callers, visible failure and a reversible rollout. Models
