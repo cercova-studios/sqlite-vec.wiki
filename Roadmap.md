@@ -1,10 +1,10 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 11 November 2026 for development snapshot `4c5a5d1`. This is a delivery
+Updated 11 November 2026 for development snapshot `812a5a3`. This is a delivery
 sequence with acceptance gates, not a deadline or permission to implement every
 research candidate. The detailed queue remains
-[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/TODO.md); completed slices and limitations are in
-[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/HANDOFF.md).
+[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/TODO.md); completed slices and limitations are in
+[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/HANDOFF.md).
 
 ## Where the roadmap came from
 
@@ -104,9 +104,17 @@ workload evidence. Do not enable them from a paper title or synthetic gain.
 Keep alpha=1.0. The failed frozen late-interaction configuration does not advance
 to native MaxSim; a new model/protocol would be a separately reviewed experiment.
 
+## Experiment lifecycle
+
+The completed archive is text-only; [all 18 summaries and recovery instructions](Reproducing-Experiments)
+remain available. New research should follow the [project hygiene skill](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/.agents/skills/experiment-hygiene/SKILL.md),
+keep active inputs isolated, and retire outputs only with authorization and verified
+recovery. Active BlitzRank work is excluded from the completed-experiment cleanup;
+its presence is not a completed result or an invitation to stage/publish it.
+
 ## Promotion rules
 
-The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/docs/agent-onboarding.md) now provides dependency, contribution,
+The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/docs/agent-onboarding.md) now provides dependency, contribution,
 research and wiki-handoff routes for any agent host. The bootstrap automates the
 native starting checks; it does not implement the remaining P1–P5 features or
 replace their regression gates.

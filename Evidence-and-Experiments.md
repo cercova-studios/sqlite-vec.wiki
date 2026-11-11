@@ -2,7 +2,22 @@
 
 Measurements justify specific decisions under recorded workloads. They do not
 establish production SLAs, universal algorithm rankings or release readiness.
-Each linked archive retains its inputs/provenance, executable checks and limits.
+Current completed archives retain written summaries and protocols. Historical
+source links below preserve the recorded evidence at pinned revisions. Recover
+harnesses/committed receipts in isolation and regenerate ignored inputs through
+[the reproduction procedure](Reproducing-Experiments).
+
+## Current archive retention
+
+Cleanup `70da036` retired completed artifacts while preserving 18 experiment
+summaries and the result tables in 39 historical records. [All results and replay
+instructions](Reproducing-Experiments) explain the pre-cleanup `4c5a5d1` snapshot,
+ignored-data limits, active exception and checks. The project now also has an
+[experiment-hygiene skill](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/.agents/skills/experiment-hygiene/SKILL.md); guidance does not authorize deletion.
+
+The publication review reran 14 cheap tests and validated Cargo metadata and
+retained links without reconstructing deleted experiment assets. Earlier tests
+and performance figures below remain historical checks of their stated snapshots.
 
 ## Results that changed or constrained our decisions
 

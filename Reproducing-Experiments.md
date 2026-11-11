@@ -1,0 +1,92 @@
+# Reproducing completed experiments
+
+The development tree retains **written instructions, protocols and results only**
+for 18 completed experiments: 39 historical Markdown records plus the
+[experiment index](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/README.md). Executable harnesses, lockfiles, raw receipts,
+figures, traces, downloads, databases, environments and compiled outputs were
+retired from that working tree. Current application examples, tests and reusable
+benchmark tools remain. This is artifact hygiene, not a change to SQLite behavior.
+
+## Reproduce safely in isolation
+
+The last complete pre-cleanup source snapshot is
+`4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd`. Git history is preserved; cleanup did not rewrite history or purge objects.
+
+1. Create a separate checkout of that snapshot:
+
+   ```sh
+   git clone --no-checkout https://github.com/cercova-studios/sqlite-vec.git /tmp/sqlite-vec-experiment-replay
+   git -C /tmp/sqlite-vec-experiment-replay checkout --detach 4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd
+   cd /tmp/sqlite-vec-experiment-replay
+   ```
+
+2. Open the selected experiment's README/report in that checkout. Use its
+   original baseline/candidate revisions, input hashes, seeds, feature profile
+   and toolchain instructions. This snapshot restores the historical harness;
+   it does not mean every measurement used its version of the engine.
+3. Obtain the documented vendor inputs and regenerate ignored prerequisites in
+   the report's required order. Use isolated environments and fresh output/database
+   paths. Run its independent oracle, failure controls and hash checks before
+   interpreting new measurements.
+
+Tracked scripts and committed receipts can be recovered from Git. Ignored models,
+arrays, databases, environments and uncommitted outputs cannot: regenerate them
+from the documented sources. Upstream assets/toolchains may become unavailable;
+new timings and other nondeterministic results may differ. The table below records
+historical results, not fresh experiment passes. Do not recreate old artifacts in
+the shared current checkout merely to inspect an archived result.
+
+## Results for all 18 completed experiments
+
+| Experiment | Recorded result and interpretation | Reproduction/details |
+| --- | --- | --- |
+| HNSW alpha pruning | The synthetic alpha=1.1 throughput claim did not generalize across GloVe/SIFT and paired timing. Keep alpha=1.0. | [2026-10-26-hnsw-alpha](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-hnsw-alpha/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-hnsw-alpha/REPORT.md) |
+| Metadata compression | Real stored-blob/codec probes round-tripped, but showed no SQL/query or production-size benefit. Defer general compression; narrow packing remains a hypothesis. | [2026-10-26-metadata-compression](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-metadata-compression/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-metadata-compression/REPORT.md) |
+| SciFact hybrid retrieval | Full-corpus nDCG@10 was vector 0.7127, FTS 0.6695, hybrid 0.7130. Hybrid-minus-vector uncertainty included zero; defaults stayed unchanged. | [2026-10-26-scifact-hybrid](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-scifact-hybrid/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-scifact-hybrid/REPORT.md) |
+| Scoped hybrid retrieval | Eligibility/lifecycle checks passed on controlled coordinates. Larger fusion budgets could reduce relevance; this did not establish real-model quality or a universal hybrid gain. | [2026-10-26-scoped-hybrid](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-scoped-hybrid/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-10-26-scoped-hybrid/REPORT.md) |
+| Filtered FTS | Correlated EXISTS preserved all measured tuples/metrics while reducing full/scoped keyword p50 from 1255.75/752.21 ms to 4.00/2.78 ms. Tiny-scope costs remained. | [2026-11-01-filtered-fts](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-01-filtered-fts/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-01-filtered-fts/REPORT.md) |
+| Adapter keyword SQL | Bundled-SQLite IN/EXISTS comparisons matched all 600 ordered results/BM25 doubles. Full/scoped p50 became 3.74/2.62 ms; EXISTS was adopted with small-scope tradeoffs. | [2026-11-02-adapter-fts](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-02-adapter-fts/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-02-adapter-fts/REPORT.md) |
+| Bounded witness indexing | Hash/list indexes and linear path output improved tested synthetic witness medians by 17.0–102.3 times while preserving path checks and budgets; index scratch increased some byte requirements. | [2026-11-03-bounded-witness](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-03-bounded-witness/README.md) |
+| Comparison follow-up | SQL IN materialization dominated a measured filtered case; sparse flat reads amplified copied bytes. Graph and engine controls motivated bounded-witness and sparse-read work, not a database migration. | [2026-11-03-comparison-followup](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-03-comparison-followup/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-03-comparison-followup/REPORT.md) |
+| Engine comparison | Fork and Zvec were competitive on small filtered workloads; Zvec was about 2.7 times faster on one SIFT 10%-eligible case. No engine won all shapes or justified a universal ranking. | [2026-11-03-engine-comparison](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-03-engine-comparison/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-03-engine-comparison/REPORT.md) |
+| Adaptive sparse flat reads | Held-out random-0.1% medians improved SIFT 2.478→1.700 ms and SciFact 0.514→0.390 ms. Dense/small-vector fallback prevented larger regressions; some cases still regressed slightly. | [2026-11-03-sparse-flat](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-03-sparse-flat/README.md) |
+| Local datastore packaging | Isolated C/Rust consumers, included-input invalidation, per-connection registration and default/IVF local bundles were checked on macOS arm64. This was not cross-platform release qualification. | [2026-11-07-local-datastore](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-07-local-datastore/README.md) |
+| Capture/history and Rust review | Session plus explicit request/revision metadata was selected for a prototype. Raw inverse changesets rewind revisions. Later writer/index prototypes and Rust review counterexamples are distinguished from shipped write tools. | [2026-11-07-write-history](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-07-write-history/README.md), [review](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-07-write-history/rust-review.md), [prototype](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-07-write-history/rust-prototype.md) |
+| Lance DROP repair | Dataset retention and failed-DROP lifetime fixes passed 70 hybrid tests and native/sanitizer controls. Seven existing Clippy diagnostics and formatting gaps remained. | [2026-11-08-lance-drop](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-08-lance-drop/README.md) |
+| Late interaction | Frozen SciFact reranking reduced nDCG@10 from selected dense 0.708804 to RRF+late 0.634724. Both relevance gates failed; native MaxSim was rejected for that configuration. | [2026-11-08-late-interaction](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-08-late-interaction/README.md), [report](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-08-late-interaction/REPORT.md), [protocol](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-08-late-interaction/SPEC.md) |
+| Full writer/history and synchronization | Fifteen task-only measured cases passed an independent oracle. Separate source/FTS5/vec0 synchronization acceptance passed; indexed performance/public transport and the existing cancellation-test failure remained open. | [2026-11-08-writer-sync](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-08-writer-sync/README.md), [acceptance](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-08-writer-sync/ACCEPTANCE.md) |
+| Lance identity/conversion | Final checks recorded 88 hybrid plus 66 native passes and four skips; actual conversion OOM controls returned SQLITE_NOMEM without staged writes. Seven existing Clippy findings remained. | [2026-11-10-lance-identity](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-10-lance-identity/README.md) |
+| Contributor onboarding | Two context-free agent trials completed native setup and priority recovery. Vendor fail-fast handling, host SIMD preservation and queue/provenance guidance were repaired; Python remained an optional wrapper over Make. | [2026-11-11-agent-onboarding](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) |
+| Dependency onboarding | A fresh agent built and relocated a separate consumer. Five installed-bundle checks passed; the retained live starter example fixed quoted backup paths and refuses disabled assertions. | [2026-11-11-dependency-onboarding](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md) |
+
+## Active work and cleanup boundaries
+
+Active BlitzRank work was excluded. Its owner copied 17 required files to its
+own ignored workspace, exercised the reader path and released the old paths;
+the cleanup owner verified copy hashes before and after removal. Additional active
+inputs may subsequently appear. Shared tool/model caches, development environments,
+current source examples and unrelated edits remain outside this retirement.
+
+The cleanup record reports 55,212 removed files and 10,118,213,899 logical bytes
+across retired outputs and builds. These are recorded logical sizes, not a new
+measurement of free disk space. Raw cleanup bookkeeping was intentionally not
+retained; the [text index](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/README.md) records scope, counts, exceptions and checks.
+
+Independent publication review confirmed the Markdown-only tree, 276 tracked
+archive-only deletions, all 420 result-table lines preserved across 39 records,
+87 historical Git targets and 188 local links. All ten bootstrap boundary tests
+and four manifest/failure tests passed. Offline locked Cargo metadata resolves the
+normal adapter library/binary; only its retired keyword-profile example was removed.
+No live experiment, native build or full Rust/Lance/platform suite was rerun for
+this review. The cleanup owner's historical HNSW/late-interaction verifier results
+and initial missing-NumPy failure are recorded separately in the index.
+
+## Follow the project hygiene skill
+
+The [experiment-hygiene skill](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/.agents/skills/experiment-hygiene/SKILL.md) covers run planning, explicit keep/remove
+inventories, active-owner coordination, copy/hash/reader checks, pinned recovery,
+Markdown-only completed records, constrained teardown, interruption/retry handling
+and verification. Its AGENTS.md link makes it discoverable in the repository.
+It is text guidance, not deletion authority or an automatic cleanup service.
+Obtain task authorization, preserve uncertain/unique data, avoid symlink traversal
+and broad clean/reset operations, and publish only reviewed paths.

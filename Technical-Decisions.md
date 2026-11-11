@@ -1,6 +1,6 @@
 # Technical decisions and rationales
 
-Status is relative to development snapshot `4c5a5d1`, 11 November 2026.
+Status is relative to development snapshot `812a5a3`, 11 November 2026.
 **Implemented** means present in this development branch; **prototype** means
 isolated experimental scope; **deferred** means it is not an enabled capability.
 
@@ -8,7 +8,7 @@ isolated experimental scope; **deferred** means it is not an enabled capability.
 
 | Decision | Rationale and consequence | Status / evidence |
 |---|---|---|
-| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/ARCHITECTURE.md) |
+| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/ARCHITECTURE.md) |
 | Implement A0 before a general GraphIR compiler | A runnable describe → search → traverse → fetch journey establishes contracts and direct-SQL parity before adding a language. | Implemented: [adapter](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/README.md) |
 | Share handlers across CLI JSON/JSONL and stdio MCP | Two transports should not duplicate ranking, scope, validation or error policy. Persistent connections preserve connection-local state. | Implemented: [host implementation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/src/lib.rs) |
 | Keep agent access read-only by default | Read-only open flags, query_only and an authorizer enforce the boundary; trusted host configuration fixes database and extension paths. Writes need a separate explicit protocol. | Implemented; public write tools deferred |
@@ -40,7 +40,7 @@ For contributor provenance, record Git HEAD and working-tree status. The native
 vec_debug Commit label follows the last VERSION change and can precede checkout
 HEAD; bundle manifests separately identify their compiled input revision/hashes.
 [Trial, fixes and alternatives](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) ·
-[Current onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/docs/agent-onboarding.md).
+[Current onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/docs/agent-onboarding.md).
 
 ### Dependency onboarding: reuse the bundle and retain a checked consumer
 
@@ -58,8 +58,23 @@ avoids interpolating apostrophe-containing paths into SQLite dot commands.
 The starter, guide and builder are copied from the invoking checkout and artifact-
 hashed separately from the bundle's compiled source revision. This adds a runnable
 teaching/verification fixture, not another installer, a model service or a generic
-ingestion API. [Guide and commands](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/docs/local-bundle.md#run-a-checked-example-project) ·
+ingestion API. [Guide and commands](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/docs/local-bundle.md#run-a-checked-example-project) ·
 [Fresh-project evidence](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md).
+
+### Completed-experiment retention
+
+Keep written protocols/results in completed directories; recover historical code,
+locks and committed receipts from the pinned pre-cleanup Git snapshot. Regenerate
+ignored downloads and outputs through the recorded recipe. This avoids keeping
+large, stale environments/builds beside current work while preserving decisions,
+negative outcomes and a recovery route. It does not promise recovery of ignored
+unique data or identical future timings.
+
+Active owners must receive and validate needed inputs before old copies are
+removed. Shared caches and current source/tools remain protected. The text-only
+[project hygiene skill](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/.agents/skills/experiment-hygiene/SKILL.md) requires explicit targets, authorization,
+copy/hash/reader checks, concurrent-state checks and scoped verification. It adds
+no daemon or automatic deletion. [All summaries and replay](Reproducing-Experiments).
 
 ## 2. Retrieval semantics and optimization
 
@@ -88,7 +103,7 @@ ingestion API. [Guide and commands](https://github.com/cercova-studios/sqlite-ve
 The DiskANN insert stall was a correctness defect: its fixed visited set could
 fill silently. Growth and error propagation replaced that behavior in `bc9f22e`.
 Allocation failure is reported rather than becoming an endless search loop.
-[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/ARCHITECTURE.md) ·
+[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/ARCHITECTURE.md) ·
 [Sparse-read evidence](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-03-sparse-flat/README.md).
 
 Metadata compression remains optional and unimplemented. The assessment found

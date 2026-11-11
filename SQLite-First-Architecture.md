@@ -30,7 +30,7 @@ flowchart TD
 The diagram shows runtime composition. The native C core has no link-time
 Rust/Lance dependency. The optional Rust hybrid build compiles the C core and
 registers its storage provider through an explicit ABI.
-[Build and storage boundaries](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/ARCHITECTURE.md).
+[Build and storage boundaries](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/ARCHITECTURE.md).
 
 ## Five constraints guide the design
 
@@ -85,4 +85,12 @@ writes or restored savepoint state.
 Resource limits belong where work occurs: an output LIMIT is not a traversal
 work bound, and a payload limit is not a process RSS guarantee. The bounded witness
 helper and legacy BFS therefore have separate contracts.
-[State and resource invariants](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/ARCHITECTURE.md).
+[State and resource invariants](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/ARCHITECTURE.md).
+
+## Research lifecycle
+
+Completed experiment directories retain written instructions and results; large
+outputs and generated tools are disposable. [Historical reproduction](Reproducing-Experiments)
+uses a pinned isolated checkout and regenerated inputs. Current source/tests and
+active experiments remain separate. This policy reduces development artifacts;
+it is not a claimed reduction in the engine's runtime memory or database size.
