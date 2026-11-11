@@ -1,1 +1,45 @@
-Welcome to the sqlite-vec wiki!
+# sqlite-vec: a local SQLite platform
+
+This fork extends SQLite for local application data, retrieval experiments and
+agent workflows. SQLite remains the SQL engine and transaction authority. Search,
+graph operations and host tools build on that foundation.
+
+**Development snapshot: 11 November 2026, `f9abe00`.** The combined work is on
+[`codex/dev-local-datastore`](https://github.com/cercova-studios/sqlite-vec/tree/codex/dev-local-datastore).
+The upstream-style `main` branch is unchanged. Development capabilities are not a
+stable release or a promise of compatibility with every existing database.
+
+## Start here
+
+| Page | What it explains |
+|---|---|
+| [SQLite-first architecture](SQLite-First-Architecture) | What stays in SQLite, where extensions fit, and which boundaries we preserve |
+| [Technical decisions](Technical-Decisions) | Decisions, alternatives, rationales and remaining costs |
+| [Evidence and experiments](Evidence-and-Experiments) | Measured outcomes, negative results and verification limits |
+| [Roadmap](Roadmap) | The original search curriculum, current priorities and gates for later work |
+
+## Current scope
+
+The development branch contains native vector/search and graph extensions, an
+optional read-only Rust CLI/MCP adapter, and optional Lance storage. A separate
+writer/history library demonstrates transactional writes and index synchronization
+on fresh fixtures; it is not exposed as a public agent write tool.
+
+The long-term target is a reusable local datastore, rather than a required server,
+model runtime or graph language. New engine machinery must earn its place through
+correctness checks and workload measurements.
+
+## Source of truth
+
+[ARCHITECTURE.md](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/ARCHITECTURE.md) describes implemented boundaries.
+[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/TODO.md) holds the detailed work queue;
+[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/HANDOFF.md) and the
+[development archive](https://github.com/cercova-studios/sqlite-vec/tree/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments)
+retain history and receipts. These wiki pages summarize that snapshot and explain
+why decisions were made. Their source links are pinned so future changes cannot
+silently change the evidence behind a decision.
+
+The older records' local-only publication instructions describe their original
+work boundaries. The development branch and this wiki were explicitly authorized
+for publication on 11 November. CI changes, release promotion and unfinished
+features remain outside this publication.

@@ -1,0 +1,7 @@
+**sqlite-vec development**
+
+- [Home](Home)
+- [SQLite-first architecture](SQLite-First-Architecture)
+- [Technical decisions](Technical-Decisions)
+- [Evidence and experiments](Evidence-and-Experiments)
+- [Roadmap](Roadmap)

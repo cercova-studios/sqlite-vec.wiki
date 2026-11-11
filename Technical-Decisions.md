@@ -1,0 +1,100 @@
+# Technical decisions and rationales
+
+Status is relative to development snapshot `f9abe00`, 11 November 2026.
+**Implemented** means present in this development branch; **prototype** means
+isolated experimental scope; **deferred** means it is not an enabled capability.
+
+## 1. Composition and interfaces
+
+| Decision | Rationale and consequence | Status / evidence |
+|---|---|---|
+| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/ARCHITECTURE.md) |
+| Implement A0 before a general GraphIR compiler | A runnable describe → search → traverse → fetch journey establishes contracts and direct-SQL parity before adding a language. | Implemented: [adapter](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/README.md) |
+| Share handlers across CLI JSON/JSONL and stdio MCP | Two transports should not duplicate ranking, scope, validation or error policy. Persistent connections preserve connection-local state. | Implemented: [host implementation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/src/lib.rs) |
+| Keep agent access read-only by default | Read-only open flags, query_only and an authorizer enforce the boundary; trusted host configuration fixes database and extension paths. Writes need a separate explicit protocol. | Implemented; public write tools deferred |
+| Keep graph ambitions incremental | Typed reachability and one bounded shortest witness solve concrete needs without promising general Cypher semantics or replacing SQLite's SQL planner. | G0/G1/G2 slices implemented; [graph contract](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/graph-semantics.md) |
+
+The original design memo rejected speculative Cypher/WCOJ work. The later GraphIR
+roadmap reopened a typed graph design target, with A0 first and measured kernels
+later. A specialized motif/join algorithm in a virtual-table scan is a design
+possibility; it is not an implemented general WCOJ optimizer or proof that SQLite
+must be forked. Full Cypher compatibility remains a separate, uncommitted goal.
+
+## 2. Retrieval semantics and optimization
+
+| Decision | Why it was chosen | Cost or limit |
+|---|---|---|
+| Filter eligibility inside both candidate branches before limits | Late global filtering can discard every shortlisted result even when valid records exist farther down the lists. | Caller/host must supply trusted scope; eligibility alone is not authorization. |
+| Use correlated EXISTS for keyword membership; retain IN in the vector branch | Profiling found repeated FTS setup per eligible rowid. EXISTS makes the measured keyword plan scan matches once; vector IN remains the KNN prefilter boundary. | Tiny scopes can favor rowid probes; [profile and tradeoff](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-01-filtered-fts/REPORT.md) and [adapter validation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-02-adapter-fts/README.md). |
+| Keep alpha=1.0, equal RRF weights/constant 60 and existing candidate defaults | Real-data measurements did not justify a general HNSW alpha change or a new ranking default. | Dataset-specific gains remain experiments, not universal tuning. |
+| Preserve score meaning and result domains | Accurate L2 distances do not prove ANN recall; bounded candidate fusion is not exhaustive corpus relevance. Stable ranks, ties and source IDs make results inspectable. | The adapter currently admits exact flat/L2 configurations only. |
+| Keep inference outside SQLite's C core | Embedding/model dependencies, preparation cost and model identity should remain explicit. | Natural-language query embedding is roadmap work; the adapter accepts vectors or stored embedding references today. |
+
+[Scoped recipe](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/site/guides/hybrid-search.md) ·
+[HNSW alpha decision](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-10-26-hnsw-alpha/REPORT.md) ·
+[Labelled hybrid evaluation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-10-26-scifact-hybrid/REPORT.md).
+
+## 3. Storage and maintenance
+
+| Decision | Rationale | Boundaries |
+|---|---|---|
+| Batch index writes at transaction-safe points | Repeated neighbor/cell/vector writes can be coalesced while cache/buffer state preserves own reads. | HNSW dirty neighbors, IVF up to 64 cells / 8 MiB, flat vectors up to 64 KiB per column; rollback and flush failures remain visible. |
+| Persist conservative numeric/Boolean zone maps | Bounds can prove that chunks cannot match without changing predicate results. | Missing/invalid stats use normal filtering; TEXT compression/pruning is separate. Older writers that do not maintain stats need the compatibility procedure in the architecture. |
+| Use adaptive sparse flat reads | Read surviving contiguous vector ranges when that is cheaper than whole chunks. | Dense fallback remains; measurements include small regressions and copied-byte costs, not a universal speedup. |
+| Make Lance vector indexing opt-in through optimize | Storage maintenance should not silently change exact candidate selection into approximate search during ordinary writes. | lance0 builds IVF_HNSW_SQ at 16,384 rows; original-vector reranking preserves distance units, not exact neighbor recall. |
+| Retain external files/versions until cleanup is proven safe | SQLite rollback cannot restore deleted filesystem data; active readers may still need an older version. | Storage retention is deliberate; safe garbage collection remains separate work. |
+
+The DiskANN insert stall was a correctness defect: its fixed visited set could
+fill silently. Growth and error propagation replaced that behavior in `bc9f22e`.
+Allocation failure is reported rather than becoming an endless search loop.
+[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/ARCHITECTURE.md) ·
+[Sparse-read evidence](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-03-sparse-flat/README.md).
+
+Metadata compression remains optional and unimplemented. The assessment found
+compressible metadata but exposed point-read/update costs, format negotiation and
+older-reader hazards. A codec dependency or silent optimize-time conversion is
+not justified by synthetic payload savings alone.
+[Assessment](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-10-26-metadata-compression/REPORT.md).
+
+## 4. History and managed writes
+
+| Decision | Rationale | Status / limitation |
+|---|---|---|
+| Prototype SQLite Session plus an explicit request/revision ledger | Session supplies typed net changes; the ledger supplies attribution, retries and monotonic identity. Neither alone is a complete history engine. | Fresh-fixture Rust prototype; [capture comparison](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-07-write-history/README.md). |
+| Treat undo as a new validated write | Raw inversion can rewind revision metadata and permit stale identities to look current again. | New revision, tombstones and strict intervening-write conflicts; [contract](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-07-write-history/write-contract.md). |
+| Commit canonical source, FTS5 and vec0 projections together | Search must not observe text from one source epoch and a vector from another. Undo reconstructs projections from saved canonical vectors. | Implemented in the isolated indexed prototype, not public writer transports or Lance integration. |
+| Compute prepared embeddings before acquiring the write lock | Model execution must not occupy SQLite's single writer slot. Source/model identity is revalidated when publishing. | Model execution remains an explicit host responsibility. |
+| Keep the prototype's dependency split visible | Its Session dependency could resolve on rusqlite 0.40.2 while the adapter's 0.41 Session build dependency could not. | Temporary isolation, with integration blocker and removal condition documented; not a compatibility layer to hide. |
+
+[Prototype API and limits](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/write-prototype/README.md) ·
+[Atomic synchronization checks](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-07-write-history/rust-sync.md).
+
+## 5. What we borrowed, and what we did not adopt
+
+The original search curriculum emphasized relevance baselines, sparse/lexical
+query understanding, multivector scoring, rerankers and agent evaluation. Luxir
+inspired parent-aware ranking, candidate-domain diagnostics and adaptive filtered
+search as mechanisms to evaluate. Ladybug/Cypher informed explicit graph semantics
+and measured adjacency kernels. Toolbox informed named configured tools and shared
+handlers. These are sources of ideas, not dependencies or evidence of parity.
+
+The 7 November Omnigraph review reinforced five methods: one authoritative
+publication boundary; execution-path/work assertions with deliberately unsafe
+prefilter controls; explicit bounded-versus-exhaustive ranking; focused dependency
+contract tests; and operation-pair/dry-run matrices for future merges. SQLite's
+transaction is our publication boundary; we did not import a second manifest
+protocol, Omnigraph's runtime or its version-specific workarounds. Different
+candidate domains do not imply equivalent rankings.
+
+The selected sources were inspected, not runtime-benchmarked. Upstream default-
+branch links are mutable and identify the ideas, not a pinned compatibility claim:
+[publication invariants](https://github.com/modernrelay/omnigraph/blob/main/docs/dev/invariants.md),
+[prefilter controls](https://github.com/modernrelay/omnigraph/blob/main/crates/omnigraph/tests/integration/rrf_prefilter_gate.rs),
+[dependency guards](https://github.com/modernrelay/omnigraph/blob/main/docs/dev/lance.md),
+[merge matrices](https://github.com/modernrelay/omnigraph/blob/main/crates/omnigraph/tests/integration/merge_truth_table.rs).
+
+Late interaction earned a bounded reference experiment before any native MaxSim
+kernel. Its frozen configuration reduced relevance and failed the quality gates,
+so native scoring and production integration were stopped for that configuration.
+That result does not reject every late-interaction model.
+[Experiment and gates](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-08-late-interaction/REPORT.md).
