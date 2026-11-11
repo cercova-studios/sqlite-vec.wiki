@@ -1,7 +1,8 @@
 # Reproducing completed experiments
 
 The development tree retains **written instructions, protocols and results only**
-for the original 18 completed experiments and the later BlitzRank evaluation.
+for the original 18 completed experiments, the later BlitzRank evaluation and
+the Nix onboarding comparison.
 The original cleanup retained 39 historical Markdown records plus the
 [experiment index](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/README.md). Executable harnesses, lockfiles, raw receipts,
 figures, traces, downloads, databases, environments and compiled outputs were
@@ -37,7 +38,7 @@ new timings and other nondeterministic results may differ. The table below recor
 historical results, not fresh experiment passes. Do not recreate old artifacts in
 the shared current checkout merely to inspect an archived result.
 
-## Results for all 19 published completed experiments
+## Results for all 20 published completed experiments
 
 | Experiment | Recorded result and interpretation | Reproduction/details |
 | --- | --- | --- |
@@ -60,6 +61,7 @@ the shared current checkout merely to inspect an archived result.
 | Contributor onboarding | Two context-free agent trials completed native setup and priority recovery. Vendor fail-fast handling, host SIMD preservation and queue/provenance guidance were repaired; Python remained an optional wrapper over Make. | [2026-11-11-agent-onboarding](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) |
 | Dependency onboarding | A fresh agent built and relocated a separate consumer. Five installed-bundle checks passed; the retained live starter example fixed quoted backup paths and refuses disabled assertions. | [2026-11-11-dependency-onboarding](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md) |
 | SciFact BlitzRank, 150 queries | RRF + BlitzRank 0.798189 vs dense 0.708804 nDCG@10; +0.089385, paired 95% interval [+0.042886,+0.138554]. Relevance gate passed; defaults unchanged. | [Result, limits and verified recovery](BlitzRank-Evaluation) |
+| Pinned native Nix onboarding | Both fresh-agent routes passed native checks. Acquisition plus first entry was 40.523 s ordinary vs 43.247 s Nix; no speed advantage established. The integrated Nix route passed independent Linux arm64 verification. | [Setup, evidence and reproduction](Nix-Onboarding) |
 
 ## Replay BlitzRank from its own recovery snapshot
 
@@ -71,6 +73,16 @@ independent replay checks. The current summary commit descends from that recover
 object, so a normal clone of the development branch contains the required history.
 Replay needs no native library, database, model weights, API key or model calls;
 obtaining pinned Python packages may require registry access.
+
+## Reproduce the Nix onboarding comparison
+
+The maintained flake and lockfile stay with the source; the completed experiment
+keeps its text-only protocol and measurements. Use the [Nix page](Nix-Onboarding)
+and its pinned report for the original baseline revision, Debian image digest,
+separate ordinary/Nix container commands, timing boundaries and independent SQL
+oracle. Original temporary checkouts, environments and logs were retired rather
+than preserved in a recovery commit. Regenerate them from the documented inputs;
+do not present new timings as identical historical measurements.
 
 ## Historical cleanup boundaries
 

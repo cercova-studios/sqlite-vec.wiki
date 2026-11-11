@@ -9,3 +9,5 @@
 Research: [Summaries and reproduction](Reproducing-Experiments)
 
 [BlitzRank evaluation](BlitzRank-Evaluation)
+
+[Nix onboarding](Nix-Onboarding)

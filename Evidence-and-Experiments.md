@@ -140,6 +140,25 @@ Linux/Windows, cold caches, IVF/Lance, every MCP method and production data rema
 outside this trial. Workstation-specific raw reports were not published.
 [Retained dependency evidence](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md).
 
+## Pinned native Nix onboarding
+
+The [Nix comparison and publication review](Nix-Onboarding) keep two kinds of
+evidence distinct. The original single trial per route found acquisition plus
+first entry at 40.523 seconds for ordinary tools versus 43.247 seconds for Nix;
+native bootstrap took 53.881 versus 79.520 seconds with different compilers.
+Three warm samples per route were roughly 0.2 seconds. This establishes no speedup.
+
+Independent integration review passed ten bootstrap boundary tests, four-platform
+flake evaluation, Linux arm64 C-unit/KNN/FTS5 bootstrap, an independent exact-distance
+and FTS fixture, vendor/lock identities and intentional exit-code propagation.
+The lock and runtime sources stayed unchanged; no fresh-agent timing comparison
+was repeated. Review-owned container/image artifacts were removed, six original
+images preserved and the initially stopped VM restored to stopped.
+
+The decision is an optional pinned tool environment alongside existing host setup,
+without a Nix dependency in the C core. Actual macOS/x86_64 Nix builds and broader
+profile qualification remain open. Main, CI and ranking defaults are unchanged.
+
 ## Initial publication checks on 11 November 2026 (f2098a1)
 
 Fresh checks before publication passed: 40 adapter Python tests, all 23

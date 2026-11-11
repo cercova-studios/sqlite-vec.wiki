@@ -1,6 +1,6 @@
 # Technical decisions and rationales
 
-Status is relative to development snapshot `788ce61`, 11 November 2026.
+Status is relative to development snapshot `c8b8e2e`, 11 November 2026.
 **Implemented** means present in this development branch; **prototype** means
 isolated experimental scope; **deferred** means it is not an enabled capability.
 
@@ -8,7 +8,7 @@ isolated experimental scope; **deferred** means it is not an enabled capability.
 
 | Decision | Rationale and consequence | Status / evidence |
 |---|---|---|
-| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/ARCHITECTURE.md) |
+| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/ARCHITECTURE.md) |
 | Implement A0 before a general GraphIR compiler | A runnable describe → search → traverse → fetch journey establishes contracts and direct-SQL parity before adding a language. | Implemented: [adapter](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/README.md) |
 | Share handlers across CLI JSON/JSONL and stdio MCP | Two transports should not duplicate ranking, scope, validation or error policy. Persistent connections preserve connection-local state. | Implemented: [host implementation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/src/lib.rs) |
 | Keep agent access read-only by default | Read-only open flags, query_only and an authorizer enforce the boundary; trusted host configuration fixes database and extension paths. Writes need a separate explicit protocol. | Implemented; public write tools deferred |
@@ -40,7 +40,20 @@ For contributor provenance, record Git HEAD and working-tree status. The native
 vec_debug Commit label follows the last VERSION change and can precede checkout
 HEAD; bundle manifests separately identify their compiled input revision/hashes.
 [Trial, fixes and alternatives](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) ·
-[Current onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/docs/agent-onboarding.md).
+[Current onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/docs/agent-onboarding.md).
+
+### Nix pins optional native tools; Make still builds the project
+
+Keep one native contributor flake and lockfile, alongside the ordinary host-tool
+route. The shell supplies tools without changing the engine, bootstrap interface
+or dependency-consumer requirements. It does not fetch SQLite vendor inputs on
+entry, install optional Rust/model tooling, or isolate dirty working-tree sources.
+
+The fresh-agent comparison passed both routes but established no speed advantage.
+Nix is retained for pinned tool identity and explicit, repeatable commands. A stable
+26.05 pin evaluates Intel macOS as well as the other declared systems; actual native
+runtime checks cover Linux arm64. Maintainers must review platform support and native
+checks when changing the lock. [Measured evidence and setup](Nix-Onboarding).
 
 ### Dependency onboarding: reuse the bundle and retain a checked consumer
 
@@ -104,7 +117,7 @@ no daemon or automatic deletion. [All summaries and replay](Reproducing-Experime
 The DiskANN insert stall was a correctness defect: its fixed visited set could
 fill silently. Growth and error propagation replaced that behavior in `bc9f22e`.
 Allocation failure is reported rather than becoming an endless search loop.
-[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/ARCHITECTURE.md) ·
+[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/ARCHITECTURE.md) ·
 [Sparse-read evidence](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-03-sparse-flat/README.md).
 
 Metadata compression remains optional and unimplemented. The assessment found

@@ -4,14 +4,14 @@ This fork extends SQLite for local application data, retrieval experiments and
 agent workflows. SQLite remains the SQL engine and transaction authority. Search,
 graph operations and host tools build on that foundation.
 
-**Development snapshot: 11 November 2026, `788ce61`.** The combined work is on
+**Development snapshot: 11 November 2026, `c8b8e2e`.** The combined work is on
 [`codex/dev-local-datastore`](https://github.com/cercova-studios/sqlite-vec/tree/codex/dev-local-datastore).
 The upstream-style `main` branch is unchanged. Development capabilities are not a
 stable release or a promise of compatibility with every existing database.
 
 ## Start here
 
-**New contributor or agent:** start with the [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/docs/agent-onboarding.md).
+**New contributor or agent:** start with the [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/docs/agent-onboarding.md).
 It covers dependency use, contributor bootstrapping and project history without
 requiring Codex. `python3 scripts/bootstrap.py` reports prerequisites without
 installing tools or downloading data. The guide distinguishes native-core checks
@@ -25,6 +25,7 @@ from profile-specific regression suites.
 | [Roadmap](Roadmap) | The original search curriculum, current priorities and gates for later work |
 | [Reproducing experiments](Reproducing-Experiments) | Retained summaries, historical recovery and experiment hygiene |
 | [BlitzRank evaluation](BlitzRank-Evaluation) | The positive 150-query relevance result, offline replay and limits on adoption |
+| [Nix onboarding](Nix-Onboarding) | Optional pinned native tools, verified setup and the limits of the timing comparison |
 
 The [fresh-agent follow-up](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) tested setup and priority discovery without
 chat context. It repaired vendor-download failure handling, preserved Make's host
@@ -34,6 +35,9 @@ remains the optional structured wrapper; the guide also provides a direct Make p
 For a working dependency project, use the [checked bundle starter](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/docs/local-bundle.md#run-a-checked-example-project).
 It checks vector results, transaction behavior and backup/restore from outside the
 source checkout, including after relocation.
+
+Contributors who already use Nix can follow the [optional pinned native route](Nix-Onboarding).
+It reuses Make/bootstrap; ordinary host tools and dependency bundles remain available.
 
 Completed experiments now retain text only. [Reproducing experiments](Reproducing-Experiments)
 collects every result summary and the isolated historical-checkout procedure.
@@ -56,14 +60,14 @@ correctness checks and workload measurements.
 
 ## Source of truth
 
-[ARCHITECTURE.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/ARCHITECTURE.md) describes implemented boundaries.
+[ARCHITECTURE.md](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/ARCHITECTURE.md) describes implemented boundaries.
 [TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/TODO.md) holds the detailed work queue;
 [HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/HANDOFF.md) and the
-[retained experiment index](https://github.com/cercova-studios/sqlite-vec/blob/788ce610dd045708ddc7feaa04dd7c0f3dd1fd65/benchmarks-ann/experiments/README.md)
+[retained experiment index](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/benchmarks-ann/experiments/README.md)
 retain written history and results. Historical receipts/harnesses are in pinned
 Git history, with regeneration instructions for ignored inputs. Earlier runtime/evaluation links pin their `f9abe00`
-baseline; unchanged architecture, queue and onboarding links pin `812a5a3`.
-BlitzRank evidence and the updated index pin `788ce61`. These wiki pages summarize that work and explain
+baseline; the unchanged queue pins `812a5a3`. BlitzRank evidence pins `788ce61`;
+current architecture, onboarding and the updated index pin `c8b8e2e`. These wiki pages summarize that work and explain
 why decisions were made. Their source links are pinned so future changes cannot
 silently change the evidence behind a decision.
 

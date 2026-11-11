@@ -1,6 +1,6 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 11 November 2026 for development snapshot `788ce61`. This is a delivery
+Updated 11 November 2026 for development snapshot `c8b8e2e`. This is a delivery
 sequence with acceptance gates, not a deadline or permission to implement every
 research candidate. The detailed queue remains
 [TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/TODO.md); completed slices and limitations are in
@@ -36,7 +36,7 @@ the storage engine.
 
 | Priority | Established slice | Remaining acceptance gate |
 |---|---|---|
-| P1: Reliable local consumption | C/Rust staging, per-connection registration, isolated macOS arm64 local bundles, portable onboarding/bootstrap guidance and a checked standalone consumer; Lance DROP and identity/conversion repairs | Fix schema qualification/collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
+| P1: Reliable local consumption | C/Rust staging, per-connection registration, isolated macOS arm64 local bundles, portable onboarding/bootstrap guidance, an optional pinned native Nix shell and a checked standalone consumer; Lance DROP and identity/conversion repairs | Fix schema qualification/collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
 | P2: Plain-text semantic/hybrid queries | Explicit-vector/reference read-only adapter and relevance baselines | Add one explicit host-configured local embedding path; pin model/preprocessing identity and verify missing-model/cancel/retry cases. |
 | P3: Expose existing strategies | Exact flat/L2 adapter; scoped ranking contracts; filtered-search profiling | Admit trusted HNSW/IVF/rescore only after resource/quality checks; profile shared HNSW metadata eligibility and test held-out selectivity/insertion orders. |
 | P4: Ingestion and safe writes | Isolated fresh-fixture writer, full task-only measurements, independent atomic source/FTS5/vec0 acceptance | Measure indexed writes; resolve integration dependencies; test schema/recovery/enrollment before explicitly opted-in public write tools. Read-only defaults stay intact. |
@@ -64,6 +64,12 @@ a real new-project consumer; the bundle now carries the checked starter and its
 installed copy/run instructions. Relocation and source independence are verified
 on the prepared macOS host. This completes that onboarding slice, while wider
 platform/cold-cache qualification and the remaining datastore features stay open.
+
+The [optional Nix route](Nix-Onboarding) is now integrated and independently
+verified on Linux arm64, with all four platform declarations evaluated. Keep the
+ordinary host-tool route and make no startup-speed claim. Native macOS/x86_64
+Nix builds and repeated/cold-platform qualification remain open; this setup slice
+does not complete the other P1 correctness or public-write gates.
 
 ## Versioning: four distinct stages
 
@@ -113,7 +119,7 @@ integration. Ranking defaults stay unchanged.
 
 ## Experiment lifecycle
 
-The completed archive is text-only; [the original 18 summaries, BlitzRank and recovery instructions](Reproducing-Experiments)
+The completed archive is text-only; [the original 18 summaries, BlitzRank, Nix and reproduction instructions](Reproducing-Experiments)
 remain available. New research should follow the [project hygiene skill](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/.agents/skills/experiment-hygiene/SKILL.md),
 keep active inputs isolated, and retire outputs only with authorization and verified
 recovery. BlitzRank was excluded while active. Its final summaries now point to
@@ -122,7 +128,7 @@ separately pending an authorized disposal decision.
 
 ## Promotion rules
 
-The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/docs/agent-onboarding.md) now provides dependency, contribution,
+The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/docs/agent-onboarding.md) now provides dependency, contribution,
 research and wiki-handoff routes for any agent host. The bootstrap automates the
 native starting checks; it does not implement the remaining P1–P5 features or
 replace their regression gates.
