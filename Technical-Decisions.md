@@ -1,6 +1,6 @@
 # Technical decisions and rationales
 
-Status is relative to development snapshot `812a5a3`, 11 November 2026.
+Status is relative to development snapshot `788ce61`, 11 November 2026.
 **Implemented** means present in this development branch; **prototype** means
 isolated experimental scope; **deferred** means it is not an enabled capability.
 
@@ -85,6 +85,7 @@ no daemon or automatic deletion. [All summaries and replay](Reproducing-Experime
 | Keep alpha=1.0, equal RRF weights/constant 60 and existing candidate defaults | Real-data measurements did not justify a general HNSW alpha change or a new ranking default. | Dataset-specific gains remain experiments, not universal tuning. |
 | Preserve score meaning and result domains | Accurate L2 distances do not prove ANN recall; bounded candidate fusion is not exhaustive corpus relevance. Stable ranks, ties and source IDs make results inspectable. | The adapter currently admits exact flat/L2 configurations only. |
 | Keep inference outside SQLite's C core | Embedding/model dependencies, preparation cost and model identity should remain explicit. | Natural-language query embedding is roadmap work; the adapter accepts vectors or stored embedding references today. |
+| Keep BlitzRank experimental despite its positive relevance gate | The fixed SciFact run improved relevance, but reused examined training queries and took roughly 19 seconds per reranked request. | [Measured result and next gate](BlitzRank-Evaluation); fresh workload and explicit cost/latency requirements precede any opt-in host integration. Defaults stay unchanged. |
 
 [Scoped recipe](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/site/guides/hybrid-search.md) ·
 [HNSW alpha decision](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-10-26-hnsw-alpha/REPORT.md) ·

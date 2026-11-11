@@ -1,7 +1,8 @@
 # Reproducing completed experiments
 
 The development tree retains **written instructions, protocols and results only**
-for 18 completed experiments: 39 historical Markdown records plus the
+for the original 18 completed experiments and the later BlitzRank evaluation.
+The original cleanup retained 39 historical Markdown records plus the
 [experiment index](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/README.md). Executable harnesses, lockfiles, raw receipts,
 figures, traces, downloads, databases, environments and compiled outputs were
 retired from that working tree. Current application examples, tests and reusable
@@ -36,7 +37,7 @@ new timings and other nondeterministic results may differ. The table below recor
 historical results, not fresh experiment passes. Do not recreate old artifacts in
 the shared current checkout merely to inspect an archived result.
 
-## Results for all 18 completed experiments
+## Results for all 19 published completed experiments
 
 | Experiment | Recorded result and interpretation | Reproduction/details |
 | --- | --- | --- |
@@ -58,10 +59,22 @@ the shared current checkout merely to inspect an archived result.
 | Lance identity/conversion | Final checks recorded 88 hybrid plus 66 native passes and four skips; actual conversion OOM controls returned SQLITE_NOMEM without staged writes. Seven existing Clippy findings remained. | [2026-11-10-lance-identity](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-10-lance-identity/README.md) |
 | Contributor onboarding | Two context-free agent trials completed native setup and priority recovery. Vendor fail-fast handling, host SIMD preservation and queue/provenance guidance were repaired; Python remained an optional wrapper over Make. | [2026-11-11-agent-onboarding](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) |
 | Dependency onboarding | A fresh agent built and relocated a separate consumer. Five installed-bundle checks passed; the retained live starter example fixed quoted backup paths and refuses disabled assertions. | [2026-11-11-dependency-onboarding](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md) |
+| SciFact BlitzRank, 150 queries | RRF + BlitzRank 0.798189 vs dense 0.708804 nDCG@10; +0.089385, paired 95% interval [+0.042886,+0.138554]. Relevance gate passed; defaults unchanged. | [Result, limits and verified recovery](BlitzRank-Evaluation) |
 
-## Active work and cleanup boundaries
+## Replay BlitzRank from its own recovery snapshot
 
-Active BlitzRank work was excluded. Its owner copied 17 required files to its
+BlitzRank postdates the original cleanup and is **not** in `4c5a5d1`.
+Its immutable executable recovery commit is
+`d502752999b6dad2812e89b85c801380676b499b`. Follow the [BlitzRank page](BlitzRank-Evaluation)
+for its pinned reproduction guide, package prerequisites, measured outcome and
+independent replay checks. The current summary commit descends from that recovery
+object, so a normal clone of the development branch contains the required history.
+Replay needs no native library, database, model weights, API key or model calls;
+obtaining pinned Python packages may require registry access.
+
+## Historical cleanup boundaries
+
+At the original cleanup, active BlitzRank work was excluded. Its owner copied 17 required files to its
 own ignored workspace, exercised the reader path and released the old paths;
 the cleanup owner verified copy hashes before and after removal. Additional active
 inputs may subsequently appear. Shared tool/model caches, development environments,

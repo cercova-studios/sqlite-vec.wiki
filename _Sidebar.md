@@ -7,3 +7,5 @@
 - [Roadmap](Roadmap)
 
 Research: [Summaries and reproduction](Reproducing-Experiments)
+
+[BlitzRank evaluation](BlitzRank-Evaluation)

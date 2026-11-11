@@ -52,6 +52,25 @@ generalization.
 [Report](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-08-late-interaction/REPORT.md) ·
 [Protocol](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-08-late-interaction/SPEC.md).
 
+## BlitzRank: positive relevance, separate adoption decision
+
+The full [150-query BlitzRank evaluation](BlitzRank-Evaluation) completed all
+450 query/method requests across 1,622 hosted model calls. RRF + BlitzRank reached
+0.798189 nDCG@10 versus dense alone at 0.708804: +0.089385, paired 95% interval
+[+0.042886, +0.138554]. The unchanged relevance gate passed.
+
+The 30-query pilot was inconclusive; expansion followed its observed outcome.
+Both phases reuse previously examined SciFact training queries, so this is an
+exploratory positive result rather than fresh blind confirmation. Added-query
+p95 was about 19 seconds under three workers; sequential pilot latency is reported
+separately. Estimated all-run API cost is $1.386508, with $1.677428 conservative
+accounting under the original $5 cap. No ranking default or native dependency changed.
+
+Independent integration review reproduced scores, bootstrap and accounting, then
+replayed the recovery Git object without original assets, API credentials or model
+calls. Ten tests and all 450 ranking/1,622-call checks passed. The linked page records
+reproduction, attribution, limitations and the next workload/cost/latency gate.
+
 ## Correctness comes before speed claims
 
 Transactional counterexamples drove repairs for HNSW flush retry, IVF/flat

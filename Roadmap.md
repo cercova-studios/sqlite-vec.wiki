@@ -1,6 +1,6 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 11 November 2026 for development snapshot `812a5a3`. This is a delivery
+Updated 11 November 2026 for development snapshot `788ce61`. This is a delivery
 sequence with acceptance gates, not a deadline or permission to implement every
 research candidate. The detailed queue remains
 [TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/TODO.md); completed slices and limitations are in
@@ -104,13 +104,21 @@ workload evidence. Do not enable them from a paper title or synthetic gain.
 Keep alpha=1.0. The failed frozen late-interaction configuration does not advance
 to native MaxSim; a new model/protocol would be a separately reviewed experiment.
 
+The [full BlitzRank experiment](BlitzRank-Evaluation) is complete and passed its
+fixed relevance gate. It remains experimental: evaluation expanded after an
+observed pilot, uses previously examined training queries, and takes roughly
+19 seconds per reranked request. A separately authorized fresh labelled workload
+with explicit cost/latency requirements is the next gate before any opt-in host
+integration. Ranking defaults stay unchanged.
+
 ## Experiment lifecycle
 
-The completed archive is text-only; [all 18 summaries and recovery instructions](Reproducing-Experiments)
+The completed archive is text-only; [the original 18 summaries, BlitzRank and recovery instructions](Reproducing-Experiments)
 remain available. New research should follow the [project hygiene skill](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/.agents/skills/experiment-hygiene/SKILL.md),
 keep active inputs isolated, and retire outputs only with authorization and verified
-recovery. Active BlitzRank work is excluded from the completed-experiment cleanup;
-its presence is not a completed result or an invitation to stage/publish it.
+recovery. BlitzRank was excluded while active. Its final summaries now point to
+an independently replayed recovery commit; large ignored inputs remain protected
+separately pending an authorized disposal decision.
 
 ## Promotion rules
 
