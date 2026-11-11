@@ -50,7 +50,35 @@ results through an independent consumer, including deliberate corruption and
 failure controls. Process-exit recovery is not a power-loss durability test.
 [Independent acceptance](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-08-writer-sync/ACCEPTANCE.md).
 
-## Publication checks on 11 November 2026
+## Fresh-agent onboarding follow-up
+
+Two independent agents started without prior chat history or copied ignored
+vendor/header/build inputs. Both completed native setup and identified the current
+priorities; the repaired candidate recovered them from the local queue and receipts
+without consulting the wiki. These are fresh project checkouts on a prepared macOS
+arm64 host, not fresh operating systems or evidence for every agent/platform.
+
+The baseline exposed cascading vendor errors, stale next-step wording and disabled
+SIMD. Candidate 0af4072 repaired those issues; final c1fde29 adds evidence/provenance
+clarifications without changing the tested executable or test bytes. Baseline and
+candidate timing scopes differ, so the trials do not establish an onboarding speedup.
+
+The independent integration review found no blocking issue. All ten boundary tests
+passed on Python 3.9.6 and 3.15.2; the cold candidate agent also reported ten passes
+on 3.14.5. A separate integration clone downloaded the actual pinned SQLite,
+generated the missing header and passed native C unit, exact KNN and FTS5 checks.
+Its build log and actual vec_debug output confirm NEON. Actual Make dry runs show
+why command-line CFLAGS lost the platform additions and environment flags preserve
+them. Shell syntax, final source-byte identity, changed-range whitespace and the
+absence of CI-file changes were checked before publication.
+
+The review used source inspection and executed checks. Full Python/Rust/Lance,
+Linux/Windows, fresh-OS/tool installation and dependency-bundle builds were not
+repeated for this follow-up. The public report retains the sanitized trial summary
+and language rationale; workstation-specific raw reports were not published.
+[Retained onboarding evidence](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md).
+
+## Initial publication checks on 11 November 2026 (f2098a1)
 
 Fresh checks before publication passed: 40 adapter Python tests, all 23
 warning-strict late-interaction tests, seven bootstrap boundary tests, the read-only

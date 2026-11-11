@@ -1,6 +1,6 @@
 # Technical decisions and rationales
 
-Status is relative to development snapshot `f9abe00`, 11 November 2026.
+Status is relative to development snapshot `c1fde29`, 11 November 2026.
 **Implemented** means present in this development branch; **prototype** means
 isolated experimental scope; **deferred** means it is not an enabled capability.
 
@@ -8,7 +8,7 @@ isolated experimental scope; **deferred** means it is not an enabled capability.
 
 | Decision | Rationale and consequence | Status / evidence |
 |---|---|---|
-| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/ARCHITECTURE.md) |
+| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/ARCHITECTURE.md) |
 | Implement A0 before a general GraphIR compiler | A runnable describe → search → traverse → fetch journey establishes contracts and direct-SQL parity before adding a language. | Implemented: [adapter](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/README.md) |
 | Share handlers across CLI JSON/JSONL and stdio MCP | Two transports should not duplicate ranking, scope, validation or error policy. Persistent connections preserve connection-local state. | Implemented: [host implementation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/src/lib.rs) |
 | Keep agent access read-only by default | Read-only open flags, query_only and an authorizer enforce the boundary; trusted host configuration fixes database and extension paths. Writes need a separate explicit protocol. | Implemented; public write tools deferred |
@@ -19,6 +19,28 @@ roadmap reopened a typed graph design target, with A0 first and measured kernels
 later. A specialized motif/join algorithm in a virtual-table scan is a design
 possibility; it is not an implemented general WCOJ optimizer or proof that SQLite
 must be forked. Full Cypher compatibility remains a separate, uncommitted goal.
+
+### Bootstrap language and setup contract
+
+Keep Python 3.9+ with its standard library for the optional agent-facing wrapper.
+It supplies structured JSON, argument validation, argv-based subprocesses, retained
+logs and bounded waits without new packages. Make remains the native build authority
+and the direct path when Python is unavailable. A compiled Rust/Go/C bootstrap helper
+would add a helper build or platform-binary distribution step before setup; no
+observed requirement justifies that cost. This is a maintenance decision, not a
+measured language-performance ranking.
+
+A two-agent cold-project trial justified concrete repairs. Vendor setup now stages
+download/extraction in a temporary directory and stops on the first failure before
+copying into vendor/. The wrapper supplies CFLAGS through the environment so Make
+can append host SIMD flags. The local queue now agrees with completed writer receipts.
+The trials used installed host tools, not freshly provisioned operating systems.
+
+For contributor provenance, record Git HEAD and working-tree status. The native
+vec_debug Commit label follows the last VERSION change and can precede checkout
+HEAD; bundle manifests separately identify their compiled input revision/hashes.
+[Trial, fixes and alternatives](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) ·
+[Current onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/docs/agent-onboarding.md).
 
 ## 2. Retrieval semantics and optimization
 
@@ -47,7 +69,7 @@ must be forked. Full Cypher compatibility remains a separate, uncommitted goal.
 The DiskANN insert stall was a correctness defect: its fixed visited set could
 fill silently. Growth and error propagation replaced that behavior in `bc9f22e`.
 Allocation failure is reported rather than becoming an endless search loop.
-[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/ARCHITECTURE.md) ·
+[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/ARCHITECTURE.md) ·
 [Sparse-read evidence](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-03-sparse-flat/README.md).
 
 Metadata compression remains optional and unimplemented. The assessment found

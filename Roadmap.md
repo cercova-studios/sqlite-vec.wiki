@@ -1,10 +1,10 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 11 November 2026 for development snapshot `f2098a1`. This is a delivery
+Updated 11 November 2026 for development snapshot `c1fde29`. This is a delivery
 sequence with acceptance gates, not a deadline or permission to implement every
 research candidate. The detailed queue remains
-[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/TODO.md); completed slices and limitations are in
-[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/HANDOFF.md).
+[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/TODO.md); completed slices and limitations are in
+[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/HANDOFF.md).
 
 ## Where the roadmap came from
 
@@ -47,10 +47,17 @@ qualify the indexed writer path before exposing writes to important project data
 P2/P3 work builds on explicit model/source identity. P5 checks run throughout.
 Retain negative controls, rollback cases and independent oracles.
 
-The task-only complete-path baseline and atomic synchronization are complete;
-older queue prose that still describes them as the next prototype step must be
-read with the later receipts. Indexed performance, transport integration and
-existing-data migration are still open.
+The task-only complete-path baseline and atomic synchronization are complete.
+The onboarding follow-up reconciles the local queue with those receipts; qualifying
+selective undo means testing/promoting the existing prototype rather than rebuilding
+it. Indexed performance, transport integration and existing-data migration remain
+open.
+
+The [fresh-agent onboarding follow-up](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) is complete: cold-project setup
+and priority discovery passed, with failure handling, SIMD flags, queue wording and
+source-provenance guidance repaired. Keep Python as an optional standard-library
+wrapper over Make; other platforms and complete profile-specific suites remain
+separate validation work.
 
 ## Versioning: four distinct stages
 
@@ -93,7 +100,7 @@ to native MaxSim; a new model/protocol would be a separately reviewed experiment
 
 ## Promotion rules
 
-The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/f2098a17eb8cff81c04024b8576dfa144eee0d6e/docs/agent-onboarding.md) now provides dependency, contribution,
+The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/docs/agent-onboarding.md) now provides dependency, contribution,
 research and wiki-handoff routes for any agent host. The bootstrap automates the
 native starting checks; it does not implement the remaining P1–P5 features or
 replace their regression gates.
