@@ -37,7 +37,7 @@ Use a new output directory for every bootstrap attempt. For interactive work, ru
 `nix develop --no-update-lock-file` and use the existing Make targets. Before runtime
 qualification, evaluate all declarations with
 `nix flake check --all-systems --no-build --no-update-lock-file`.
-The [maintained onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/docs/agent-onboarding.md#optional-pinned-tools-with-nix)
+The [maintained onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/e499938acab28496297ebad0cedbf94ba399c116/docs/agent-onboarding.md#optional-pinned-tools-with-nix)
 includes prerequisites and the ordinary host-tool route.
 
 ## What the original comparison showed
@@ -87,3 +87,15 @@ Actual Nix runtime qualification remains Linux arm64. Evaluation of four platfor
 derivations does not establish successful native builds on the other three.
 Repeated onboarding trials, macOS Nix execution and full Rust/Lance/packaging
 regressions remain separate work. Main, CI and ranking defaults are unchanged.
+
+## Later CLI build repair
+
+The timing comparison above used the old Make recipes, which built the CLI twice
+and rebuilt it on incremental checks. The [native CLI repair](Native-CLI-Build)
+now uses one output target and reuses unchanged CLI inputs; C-unit checks still
+compile and execute. It preserves the old final binary's compiler/linker flags.
+Use a fresh output directory after changing compiler flags or feature profiles.
+
+The repair passed macOS arm64 packaging/bootstrap and native KNN/FTS checks.
+It does not repeat the paired Nix timing experiment or qualify post-repair Nix
+runtime on Linux. Keep the original measurements as historical results.

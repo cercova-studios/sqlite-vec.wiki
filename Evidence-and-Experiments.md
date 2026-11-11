@@ -177,3 +177,17 @@ manually dispatched.
 
 Use the [roadmap](Roadmap) to find the next acceptance gates rather than treating
 publication as proof that every experimental surface is ready for important data.
+
+## Native CLI build repair
+
+The pre-fix regression observed two compiler/linker writes to `dist/sqlite3`.
+The repair produces one fresh CLI build and none for unchanged inputs. An
+integrated publication checkout passed all four packaging and ten bootstrap
+boundary tests, the actual native C-unit/KNN/FTS bootstrap and an independent
+3-4-5-distance/FTS oracle. Incremental verification recorded only a C-unit compiler
+invocation, observed its execution marker and preserved CLI bytes/mtime.
+
+The final direct recipe's flags remain unchanged. WebAssembly recipes/build paths
+were preserved and dry-run checked; actual Linux/Windows/Nix/WebAssembly, full
+Rust/Lance and complete bundles were not rerun. [Result and reproduction](https://github.com/cercova-studios/sqlite-vec/blob/e499938acab28496297ebad0cedbf94ba399c116/benchmarks-ann/experiments/2026-11-11-cli-build/README.md)
+explain the macOS arm64 scope and temporary-output teardown.

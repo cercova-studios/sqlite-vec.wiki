@@ -2,7 +2,7 @@
 
 The development tree retains **written instructions, protocols and results only**
 for the original 18 completed experiments, the later BlitzRank evaluation and
-the Nix onboarding comparison.
+the Nix onboarding comparison and native CLI build verification.
 The original cleanup retained 39 historical Markdown records plus the
 [experiment index](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/README.md). Executable harnesses, lockfiles, raw receipts,
 figures, traces, downloads, databases, environments and compiled outputs were
@@ -62,6 +62,7 @@ the shared current checkout merely to inspect an archived result.
 | Dependency onboarding | A fresh agent built and relocated a separate consumer. Five installed-bundle checks passed; the retained live starter example fixed quoted backup paths and refuses disabled assertions. | [2026-11-11-dependency-onboarding](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md) |
 | SciFact BlitzRank, 150 queries | RRF + BlitzRank 0.798189 vs dense 0.708804 nDCG@10; +0.089385, paired 95% interval [+0.042886,+0.138554]. Relevance gate passed; defaults unchanged. | [Result, limits and verified recovery](BlitzRank-Evaluation) |
 | Pinned native Nix onboarding | Both fresh-agent routes passed native checks. Acquisition plus first entry was 40.523 s ordinary vs 43.247 s Nix; no speed advantage established. The integrated Nix route passed independent Linux arm64 verification. | [Setup, evidence and reproduction](Nix-Onboarding) |
+| Native CLI build verification | The baseline wrote the CLI twice. The repair builds it once, reuses unchanged inputs and still executes C-unit/KNN/FTS checks; 14 integration tests passed on macOS arm64. | [Build contract, checks and reproduction](Native-CLI-Build) |
 
 ## Replay BlitzRank from its own recovery snapshot
 
@@ -115,3 +116,14 @@ and verification. Its AGENTS.md link makes it discoverable in the repository.
 It is text guidance, not deletion authority or an automatic cleanup service.
 Obtain task authorization, preserve uncertain/unique data, avoid symlink traversal
 and broad clean/reset operations, and publish only reviewed paths.
+
+## Reproduce native CLI build verification
+
+The [CLI repair page](Native-CLI-Build) and [pinned text receipt](https://github.com/cercova-studios/sqlite-vec/blob/e499938acab28496297ebad0cedbf94ba399c116/benchmarks-ann/experiments/2026-11-11-cli-build/README.md)
+record the failing pre-fix source, maintained regression, vendor hashes, exact
+bootstrap/Make commands, independent SQL oracle and platform limits. The current
+packaging test verifies one fresh CLI compilation, no repeat compilation and
+source/header dependency invalidation. It also retains static and Rust-staged C
+consumer checks. No raw trial scripts or generated binaries are kept in the
+completed archive; rebuild in a disposable checkout with a fresh output directory.
+The Nix timing comparison predates this repair.

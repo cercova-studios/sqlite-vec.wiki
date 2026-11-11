@@ -40,7 +40,7 @@ For contributor provenance, record Git HEAD and working-tree status. The native
 vec_debug Commit label follows the last VERSION change and can precede checkout
 HEAD; bundle manifests separately identify their compiled input revision/hashes.
 [Trial, fixes and alternatives](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) ·
-[Current onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/docs/agent-onboarding.md).
+[Current onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/e499938acab28496297ebad0cedbf94ba399c116/docs/agent-onboarding.md).
 
 ### Nix pins optional native tools; Make still builds the project
 
@@ -54,6 +54,15 @@ Nix is retained for pinned tool identity and explicit, repeatable commands. A st
 26.05 pin evaluates Intel macOS as well as the other declared systems; actual native
 runtime checks cover Linux arm64. Maintainers must review platform support and native
 checks when changing the lock. [Measured evidence and setup](Nix-Onboarding).
+
+### One CLI output target; required checks remain explicit
+
+Use a file target for the native SQLite CLI, preserving the old final direct C
+recipe. The redundant archive-based build and overwrite added work without
+changing the final artifact. Unchanged source/header inputs reuse the CLI;
+`test-unit` remains an explicit compile-and-execute check. Changed compiler flags
+or profiles require a fresh output directory. Keep the WebAssembly build helper
+that has a live consumer. [Verification and limits](Native-CLI-Build).
 
 ### Dependency onboarding: reuse the bundle and retain a checked consumer
 

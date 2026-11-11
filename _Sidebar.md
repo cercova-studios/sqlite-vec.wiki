@@ -11,3 +11,5 @@ Research: [Summaries and reproduction](Reproducing-Experiments)
 [BlitzRank evaluation](BlitzRank-Evaluation)
 
 [Nix onboarding](Nix-Onboarding)
+
+[Native CLI builds](Native-CLI-Build)
