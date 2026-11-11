@@ -78,6 +78,34 @@ repeated for this follow-up. The public report retains the sanitized trial summa
 and language rationale; workstation-specific raw reports were not published.
 [Retained onboarding evidence](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md).
 
+## Fresh-project dependency onboarding
+
+One no-chat-context agent followed the dependency path from an isolated source
+clone, downloaded the documented SQLite input and built the full default bundle
+with a fresh Cargo target. The prepared macOS arm64 host had tools and a populated
+Cargo source cache. The guide worked; no baseline installer defect blocked setup.
+
+The agent created a standalone consumer and verified it after relocation/source
+independence. We retained it as a packaged starter in candidate 60877e8. Final
+4c5a5d1 adds the receipt without changing tested executable/test bytes. During
+preservation, an apostrophe-containing project path exposed and drove a fix for
+backup/restore command interpolation. The test journey now includes spaces and
+apostrophes and checks that optimized Python refuses to disable assertions.
+
+The integrator independently verified installed artifact/source hashes and reran
+all five bundle checks with no skips, including CLI queries, rollback/restore,
+MCP initialization/discovery, static-library and amalgamated C consumers, and
+manifest failure controls. The copied app also passed on Python 3.9.6 from outside
+its own project. Its four IDs and L2 distances are checked against math.dist;
+this is a small exact fixture, not ANN quality or production-data validation.
+
+The recorded 40.242-second candidate build is one observation with warm Cargo
+source dependencies, not a cold-install promise. Independent acceptance reused
+the hash-verified candidate bundle rather than claiming another fresh full build.
+Linux/Windows, cold caches, IVF/Lance, every MCP method and production data remain
+outside this trial. Workstation-specific raw reports were not published.
+[Retained dependency evidence](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md).
+
 ## Initial publication checks on 11 November 2026 (f2098a1)
 
 Fresh checks before publication passed: 40 adapter Python tests, all 23

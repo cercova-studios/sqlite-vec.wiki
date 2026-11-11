@@ -1,10 +1,10 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 11 November 2026 for development snapshot `c1fde29`. This is a delivery
+Updated 11 November 2026 for development snapshot `4c5a5d1`. This is a delivery
 sequence with acceptance gates, not a deadline or permission to implement every
 research candidate. The detailed queue remains
-[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/TODO.md); completed slices and limitations are in
-[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/HANDOFF.md).
+[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/TODO.md); completed slices and limitations are in
+[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/HANDOFF.md).
 
 ## Where the roadmap came from
 
@@ -36,7 +36,7 @@ the storage engine.
 
 | Priority | Established slice | Remaining acceptance gate |
 |---|---|---|
-| P1: Reliable local consumption | C/Rust staging, per-connection registration, isolated macOS arm64 local bundles and portable onboarding/bootstrap guidance; Lance DROP and identity/conversion repairs | Fix schema qualification/collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
+| P1: Reliable local consumption | C/Rust staging, per-connection registration, isolated macOS arm64 local bundles, portable onboarding/bootstrap guidance and a checked standalone consumer; Lance DROP and identity/conversion repairs | Fix schema qualification/collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
 | P2: Plain-text semantic/hybrid queries | Explicit-vector/reference read-only adapter and relevance baselines | Add one explicit host-configured local embedding path; pin model/preprocessing identity and verify missing-model/cancel/retry cases. |
 | P3: Expose existing strategies | Exact flat/L2 adapter; scoped ranking contracts; filtered-search profiling | Admit trusted HNSW/IVF/rescore only after resource/quality checks; profile shared HNSW metadata eligibility and test held-out selectivity/insertion orders. |
 | P4: Ingestion and safe writes | Isolated fresh-fixture writer, full task-only measurements, independent atomic source/FTS5/vec0 acceptance | Measure indexed writes; resolve integration dependencies; test schema/recovery/enrollment before explicitly opted-in public write tools. Read-only defaults stay intact. |
@@ -58,6 +58,12 @@ and priority discovery passed, with failure handling, SIMD flags, queue wording 
 source-provenance guidance repaired. Keep Python as an optional standard-library
 wrapper over Make; other platforms and complete profile-specific suites remain
 separate validation work.
+
+The [dependency-path trial](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/benchmarks-ann/experiments/2026-11-11-dependency-onboarding/README.md) is also complete. The existing guide enabled
+a real new-project consumer; the bundle now carries the checked starter and its
+installed copy/run instructions. Relocation and source independence are verified
+on the prepared macOS host. This completes that onboarding slice, while wider
+platform/cold-cache qualification and the remaining datastore features stay open.
 
 ## Versioning: four distinct stages
 
@@ -100,7 +106,7 @@ to native MaxSim; a new model/protocol would be a separately reviewed experiment
 
 ## Promotion rules
 
-The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/docs/agent-onboarding.md) now provides dependency, contribution,
+The [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/docs/agent-onboarding.md) now provides dependency, contribution,
 research and wiki-handoff routes for any agent host. The bootstrap automates the
 native starting checks; it does not implement the remaining P1–P5 features or
 replace their regression gates.
