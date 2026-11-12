@@ -1,6 +1,6 @@
 # Technical decisions and rationales
 
-Status is relative to development snapshot `c8b8e2e`, 11 November 2026.
+Status is relative to development snapshot `af71877`, 11 November 2026.
 **Implemented** means present in this development branch; **prototype** means
 isolated experimental scope; **deferred** means it is not an enabled capability.
 
@@ -8,7 +8,7 @@ isolated experimental scope; **deferred** means it is not an enabled capability.
 
 | Decision | Rationale and consequence | Status / evidence |
 |---|---|---|
-| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/ARCHITECTURE.md) |
+| Keep the native C core independent of Rust, Lance and model runtimes | Applications can retain a small embedded build. Optional hosts/providers carry their own dependency and deployment costs. | Implemented: [architecture](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/ARCHITECTURE.md) |
 | Implement A0 before a general GraphIR compiler | A runnable describe → search → traverse → fetch journey establishes contracts and direct-SQL parity before adding a language. | Implemented: [adapter](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/README.md) |
 | Share handlers across CLI JSON/JSONL and stdio MCP | Two transports should not duplicate ranking, scope, validation or error policy. Persistent connections preserve connection-local state. | Implemented: [host implementation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/examples/search-lab/src/lib.rs) |
 | Keep agent access read-only by default | Read-only open flags, query_only and an authorizer enforce the boundary; trusted host configuration fixes database and extension paths. Writes need a separate explicit protocol. | Implemented; public write tools deferred |
@@ -126,7 +126,7 @@ no daemon or automatic deletion. [All summaries and replay](Reproducing-Experime
 The DiskANN insert stall was a correctness defect: its fixed visited set could
 fill silently. Growth and error propagation replaced that behavior in `bc9f22e`.
 Allocation failure is reported rather than becoming an endless search loop.
-[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/ARCHITECTURE.md) ·
+[Maintenance contracts](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/ARCHITECTURE.md) ·
 [Sparse-read evidence](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-03-sparse-flat/README.md).
 
 Metadata compression remains optional and unimplemented. The assessment found
@@ -134,6 +134,18 @@ compressible metadata but exposed point-read/update costs, format negotiation an
 older-reader hazards. A codec dependency or silent optimize-time conversion is
 not justified by synthetic payload savings alone.
 [Assessment](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-10-26-metadata-compression/REPORT.md).
+
+### Qualify Lance metadata at its shared store boundary
+
+Keep the SQLite database name alongside the shadow-table name in `LanceStore`.
+Both entrypoints already receive this name from SQLite; discarding it allowed
+unqualified metadata SQL to address another database's table. One shared fix
+covers create/open, version publication, provider rename and DROP without new
+transaction machinery or a storage-format change. Tests use same-named tables
+and independently check rows, distances and rollback. [Evidence and limits](Lance-Schema-Isolation).
+
+Existing misplaced metadata is not automatically relocated because ownership is
+ambiguous. Collation and dataset cleanup remain separate decisions.
 
 ## 4. History and managed writes
 

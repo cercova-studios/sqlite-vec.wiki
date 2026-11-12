@@ -159,6 +159,22 @@ The decision is an optional pinned tool environment alongside existing host setu
 without a Nix dependency in the C core. Actual macOS/x86_64 Nix builds and broader
 profile qualification remain open. Main, CI and ranking defaults are unchanged.
 
+## Lance schema isolation and Make integration
+
+The [Lance repair](Lance-Schema-Isolation) addresses the recorded attached-schema
+collision through the common store used by both entrypoints. The original repair
+failed five baseline configurations on missing attached metadata, then passed all
+114 hybrid tests, including 26 namespace, transaction and lifecycle regressions.
+The linked page separates those checks from subsequent combined-tree verification
+with the published Make repair. Formatting and the seven known Clippy diagnostics
+remain failures; this is a behavioral repair, not a clean lint gate.
+
+The combined tree passed all 114 hybrid tests, four packaging tests, ten bootstrap
+tests and the fresh/incremental native checks. Five published pre-fix namespace
+configurations reproduced the missing-metadata failure; the integrated library
+reopened their five main databases correctly. The shared dirty checkout remained
+unchanged. Test/command details and exclusions are in the pinned integration report.
+
 ## Initial publication checks on 11 November 2026 (f2098a1)
 
 Fresh checks before publication passed: 40 adapter Python tests, all 23
@@ -170,7 +186,7 @@ were checked. No models or experiments were retrained/rerun to improve a result.
 The complete engine/Rust/Lance/platform matrix was not rerun for publication.
 Prior recorded failures remain failures: the adapter's scheduling-dependent Rust
 cancellation test, existing lint/format findings, legacy Rust input invalidation,
-Lance attached-schema/collation behavior and binding lock reproducibility need
+Lance collation behavior and binding lock reproducibility need
 follow-up. The history-wide whitespace check also flags archived generated SVG
 paths and a summary CSV; frozen evidence was preserved. CI was not added or
 manually dispatched.

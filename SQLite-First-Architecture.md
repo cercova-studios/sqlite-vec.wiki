@@ -30,7 +30,7 @@ flowchart TD
 The diagram shows runtime composition. The native C core has no link-time
 Rust/Lance dependency. The optional Rust hybrid build compiles the C core and
 registers its storage provider through an explicit ABI.
-[Build and storage boundaries](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/ARCHITECTURE.md).
+[Build and storage boundaries](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/ARCHITECTURE.md).
 
 The [optional Nix contributor environment](Nix-Onboarding) supplies pinned build
 tools outside this runtime diagram. Make/bootstrap remain the build contract,
@@ -72,10 +72,13 @@ available for rollback/readers. DROP removes SQLite metadata while retaining
 external files, because filesystem deletion cannot be undone by SQLite rollback.
 This costs retained storage and requires a separately designed cleanup policy.
 
-Lance attached-schema qualification and collation semantics still have open
-follow-ups. A passing fresh-fixture test is not certification for unrestricted
-writes to existing datasets.
-[Storage implementation](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/lance/src/store.rs) ·
+The [schema-isolation repair](Lance-Schema-Isolation) keeps each virtual table's
+version metadata in its owning SQLite database, including attached schemas and
+`temp`. Database and table identifiers are quoted separately; reconnecting under
+a different attachment alias uses that connection's schema identity.
+Collation semantics and recovery of metadata misplaced by older builds remain
+separate work. Fresh-fixture tests do not certify unrestricted existing-data writes.
+[Storage implementation](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/lance/src/store.rs) ·
 [DROP repair](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-08-lance-drop/README.md) ·
 [Current identity/conversion repair](https://github.com/cercova-studios/sqlite-vec/blob/f9abe0018512bd2c48db6b72e362c6e16ec04aaa/benchmarks-ann/experiments/2026-11-10-lance-identity/README.md).
 
@@ -90,7 +93,7 @@ writes or restored savepoint state.
 Resource limits belong where work occurs: an output LIMIT is not a traversal
 work bound, and a payload limit is not a process RSS guarantee. The bounded witness
 helper and legacy BFS therefore have separate contracts.
-[State and resource invariants](https://github.com/cercova-studios/sqlite-vec/blob/c8b8e2edcfe486ed008364c1ab435aa7aa9bc846/ARCHITECTURE.md).
+[State and resource invariants](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/ARCHITECTURE.md).
 
 ## Research lifecycle
 

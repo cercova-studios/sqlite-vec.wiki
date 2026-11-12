@@ -2,7 +2,7 @@
 
 The development tree retains **written instructions, protocols and results only**
 for the original 18 completed experiments, the later BlitzRank evaluation and
-the Nix onboarding comparison and native CLI build verification.
+the Nix onboarding comparison, native CLI build verification and Lance schema repair.
 The original cleanup retained 39 historical Markdown records plus the
 [experiment index](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/benchmarks-ann/experiments/README.md). Executable harnesses, lockfiles, raw receipts,
 figures, traces, downloads, databases, environments and compiled outputs were
@@ -38,7 +38,7 @@ new timings and other nondeterministic results may differ. The table below recor
 historical results, not fresh experiment passes. Do not recreate old artifacts in
 the shared current checkout merely to inspect an archived result.
 
-## Results for all 20 published completed experiments
+## Results for all 22 published completed experiments
 
 | Experiment | Recorded result and interpretation | Reproduction/details |
 | --- | --- | --- |
@@ -63,6 +63,7 @@ the shared current checkout merely to inspect an archived result.
 | SciFact BlitzRank, 150 queries | RRF + BlitzRank 0.798189 vs dense 0.708804 nDCG@10; +0.089385, paired 95% interval [+0.042886,+0.138554]. Relevance gate passed; defaults unchanged. | [Result, limits and verified recovery](BlitzRank-Evaluation) |
 | Pinned native Nix onboarding | Both fresh-agent routes passed native checks. Acquisition plus first entry was 40.523 s ordinary vs 43.247 s Nix; no speed advantage established. The integrated Nix route passed independent Linux arm64 verification. | [Setup, evidence and reproduction](Nix-Onboarding) |
 | Native CLI build verification | The baseline wrote the CLI twice. The repair builds it once, reuses unchanged inputs and still executes C-unit/KNN/FTS checks; 14 integration tests passed on macOS arm64. | [Build contract, checks and reproduction](Native-CLI-Build) |
+| Lance schema isolation | Both entrypoints resolve metadata in the owning database. The original fixed suite passed 114 tests, including 26 namespace/rollback cases; integration preserves the published Make contract. | [Repair, integration and reproduction](Lance-Schema-Isolation) |
 
 ## Replay BlitzRank from its own recovery snapshot
 
@@ -84,6 +85,16 @@ separate ordinary/Nix container commands, timing boundaries and independent SQL
 oracle. Original temporary checkouts, environments and logs were retired rather
 than preserved in a recovery commit. Regenerate them from the documented inputs;
 do not present new timings as identical historical measurements.
+
+## Reproduce Lance schema isolation
+
+Use the maintained hybrid test file and the [schema-isolation report](Lance-Schema-Isolation).
+The source commit retains runnable regressions beside the code; its completed
+experiment directory contains only the text receipt. Supply vendor inputs,
+`protoc`, the locked Cargo dependencies and Python test packages explicitly.
+Keep the C-only collection library separate from the hybrid artifact under test.
+The report records the original negative control and later Make/Lance integration
+checks without treating retired binaries or local scratch as required inputs.
 
 ## Historical cleanup boundaries
 

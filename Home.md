@@ -4,7 +4,7 @@ This fork extends SQLite for local application data, retrieval experiments and
 agent workflows. SQLite remains the SQL engine and transaction authority. Search,
 graph operations and host tools build on that foundation.
 
-**Development snapshot: 11 November 2026, `e499938`.** The combined work is on
+**Development snapshot: 11 November 2026, `af71877`.** The combined work is on
 [`codex/dev-local-datastore`](https://github.com/cercova-studios/sqlite-vec/tree/codex/dev-local-datastore).
 The upstream-style `main` branch is unchanged. Development capabilities are not a
 stable release or a promise of compatibility with every existing database.
@@ -27,6 +27,7 @@ from profile-specific regression suites.
 | [BlitzRank evaluation](BlitzRank-Evaluation) | The positive 150-query relevance result, offline replay and limits on adoption |
 | [Nix onboarding](Nix-Onboarding) | Optional pinned native tools, verified setup and the limits of the timing comparison |
 | [Native CLI builds](Native-CLI-Build) | One CLI compilation, unchanged-input reuse and required checks |
+| [Lance schema isolation](Lance-Schema-Isolation) | Correct metadata ownership across attached databases, with rollback and Make integration evidence |
 
 The [fresh-agent follow-up](https://github.com/cercova-studios/sqlite-vec/blob/c1fde29d23c12efcdf7d66e8f315f8ca49f5ef02/benchmarks-ann/experiments/2026-11-11-agent-onboarding/README.md) tested setup and priority discovery without
 chat context. It repaired vendor-download failure handling, preserved Make's host
@@ -50,6 +51,10 @@ on the examined SciFact split. Reranking remains experimental, with roughly
 
 ## Current scope
 
+The [Lance schema-isolation repair](Lance-Schema-Isolation) keeps metadata with
+the owning main/attached/temp database and preserves rollback. Its integration
+retains the [published native CLI build contract](Native-CLI-Build).
+
 The development branch contains native vector/search and graph extensions, an
 optional read-only Rust CLI/MCP adapter, and optional Lance storage. A separate
 writer/history library demonstrates transactional writes and index synchronization
@@ -61,14 +66,15 @@ correctness checks and workload measurements.
 
 ## Source of truth
 
-[ARCHITECTURE.md](https://github.com/cercova-studios/sqlite-vec/blob/e499938acab28496297ebad0cedbf94ba399c116/ARCHITECTURE.md) describes implemented boundaries.
-[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/TODO.md) holds the detailed work queue;
-[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/HANDOFF.md) and the
-[retained experiment index](https://github.com/cercova-studios/sqlite-vec/blob/e499938acab28496297ebad0cedbf94ba399c116/benchmarks-ann/experiments/README.md)
+[ARCHITECTURE.md](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/ARCHITECTURE.md) describes implemented boundaries.
+[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/TODO.md) holds the detailed work queue;
+[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/HANDOFF.md) and the
+[retained experiment index](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/benchmarks-ann/experiments/README.md)
 retain written history and results. Historical receipts/harnesses are in pinned
 Git history, with regeneration instructions for ignored inputs. Earlier runtime/evaluation links pin their `f9abe00`
-baseline; the unchanged queue pins `812a5a3`. BlitzRank evidence pins `788ce61`;
-Nix review evidence pins `c8b8e2e`; current architecture, onboarding, the index and the CLI build repair pin `e499938`. These wiki pages summarize that work and explain
+baseline. BlitzRank evidence pins `788ce61`, Nix review evidence pins `c8b8e2e`,
+and the unchanged onboarding/CLI repair pins `e499938`. Current architecture, queue,
+handoff, index and Lance integration pin `af71877`. These wiki pages summarize that work and explain
 why decisions were made. Their source links are pinned so future changes cannot
 silently change the evidence behind a decision.
 

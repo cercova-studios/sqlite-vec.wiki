@@ -59,3 +59,9 @@ the pre-fix recipes, not current incremental-build latency.
 Review clones, compiler recorders, raw logs/receipts, vendor copies and generated
 outputs are disposable; the linked text receipt retains results and reproduction.
 Main, CI configuration and ranking behavior remain unchanged.
+
+The later [Lance schema integration](Lance-Schema-Isolation) reran the four packaging
+and ten bootstrap tests, native bootstrap/incremental oracle and all 114 hybrid
+tests on the combined tree. That adds current Lance integration evidence without
+changing the historical Make or Nix measurements above; it does not qualify other
+platforms, Nix execution or the complete Rust/bundle matrix.

@@ -1,10 +1,10 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 11 November 2026 for development snapshot `c8b8e2e`. This is a delivery
+Updated 11 November 2026 for development snapshot `af71877`. This is a delivery
 sequence with acceptance gates, not a deadline or permission to implement every
 research candidate. The detailed queue remains
-[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/TODO.md); completed slices and limitations are in
-[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/812a5a38d710cdf492a430e85fcaf3da62ef1b4c/HANDOFF.md).
+[TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/TODO.md); completed slices and limitations are in
+[HANDOFF.md](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/HANDOFF.md).
 
 ## Where the roadmap came from
 
@@ -36,11 +36,16 @@ the storage engine.
 
 | Priority | Established slice | Remaining acceptance gate |
 |---|---|---|
-| P1: Reliable local consumption | C/Rust staging, per-connection registration, isolated macOS arm64 local bundles, portable onboarding/bootstrap guidance, an optional pinned native Nix shell and a checked standalone consumer; Lance DROP and identity/conversion repairs | Fix schema qualification/collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
+| P1: Reliable local consumption | C/Rust staging, per-connection registration, isolated macOS arm64 local bundles, portable onboarding/bootstrap guidance, an optional pinned native Nix shell and a checked standalone consumer; Lance DROP, identity/conversion and schema-isolation repairs | Fix collation, legacy build-input tracking, binding lock and lint/format gaps; make cancellation testing deterministic; qualify other hosts. |
 | P2: Plain-text semantic/hybrid queries | Explicit-vector/reference read-only adapter and relevance baselines | Add one explicit host-configured local embedding path; pin model/preprocessing identity and verify missing-model/cancel/retry cases. |
 | P3: Expose existing strategies | Exact flat/L2 adapter; scoped ranking contracts; filtered-search profiling | Admit trusted HNSW/IVF/rescore only after resource/quality checks; profile shared HNSW metadata eligibility and test held-out selectivity/insertion orders. |
 | P4: Ingestion and safe writes | Isolated fresh-fixture writer, full task-only measurements, independent atomic source/FTS5/vec0 acceptance | Measure indexed writes; resolve integration dependencies; test schema/recovery/enrollment before explicitly opted-in public write tools. Read-only defaults stay intact. |
 | P5: Real proving workloads | Controlled/public retrieval evaluations and transactional fixtures | Integrate one real project and a task/dependency journey; measure relevance, recall, p50/p95, memory, update cost and agent outcomes under churn/concurrency. |
+
+The [Lance schema-isolation repair](Lance-Schema-Isolation) closes the attached
+metadata namespace finding. Collation, legacy build tracking, deterministic
+cancellation and binding/lint reproducibility remain follow-ups. Indexed-write
+performance and public-write qualification are still separate gates.
 
 **Immediate order:** resolve the remaining correctness/reproducibility gaps and
 qualify the indexed writer path before exposing writes to important project data.

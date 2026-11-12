@@ -8,6 +8,8 @@
 
 Research: [Summaries and reproduction](Reproducing-Experiments)
 
+[Lance schema isolation](Lance-Schema-Isolation)
+
 [BlitzRank evaluation](BlitzRank-Evaluation)
 
 [Nix onboarding](Nix-Onboarding)
