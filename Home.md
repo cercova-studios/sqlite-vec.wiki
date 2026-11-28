@@ -22,7 +22,9 @@ from profile-specific regression suites.
 | [SQLite-first architecture](SQLite-First-Architecture) | What stays in SQLite, where extensions fit, and which boundaries we preserve |
 | [Technical decisions](Technical-Decisions) | Decisions, alternatives, rationales and remaining costs |
 | [Evidence and experiments](Evidence-and-Experiments) | Measured outcomes, negative results and verification limits |
-| [Roadmap](Roadmap) | The original search curriculum, current priorities and gates for later work |
+| [Roadmap](Roadmap) | The original search curriculum, current priorities, detailed work queue (`TODO.md` archive) and gates |
+| [Development handoff archive](Development-Handoff-Archive) | Full historical handoff log migrated from `HANDOFF.md` (commit `91a410e`) |
+| [GitHub Issues & Artifacts](https://github.com/cercova-studios/sqlite-vec/issues) | Tracked experiments (`label:experiment`), open fuzzing findings (`#4`), and roadmap tracker (`#5`) with attached `gh issue artifact` documents |
 | [Reproducing experiments](Reproducing-Experiments) | Retained summaries, historical recovery and experiment hygiene |
 | [BlitzRank evaluation](BlitzRank-Evaluation) | The positive 150-query relevance result, offline replay and limits on adoption |
 | [Nix onboarding](Nix-Onboarding) | Optional pinned native tools, verified setup and the limits of the timing comparison |
@@ -63,6 +65,15 @@ on fresh fixtures; it is not exposed as a public agent write tool.
 The long-term target is a reusable local datastore, rather than a required server,
 model runtime or graph language. New engine machinery must earn its place through
 correctness checks and workload measurements.
+
+## Branch cleanup (2026-11-28)
+
+On branch `ann-hnsw` (starting from commit `91a410e`), granular markdown documentation and completed experiment records were moved out of the repository so the codebase holds code and contributor instructions only:
+
+- **Handoff archive:** [Development handoff archive](Development-Handoff-Archive) (migrated from `HANDOFF.md`)
+- **Work queue / Roadmap:** [Roadmap](Roadmap) + [Issue #5](https://github.com/cercova-studios/sqlite-vec/issues/5) (migrated from `TODO.md`)
+- **Fuzzing UBSAN tracker:** [Issue #4](https://github.com/cercova-studios/sqlite-vec/issues/4) (migrated from `tests/fuzz/TODO.md`)
+- **Completed experiments (23 issues, #6–#28):** tracked as [GitHub Issues (`label:experiment`)](https://github.com/cercova-studios/sqlite-vec/issues?q=label%3Aexperiment) with every report, protocol, and receipt attached via `gh issue artifact`. See [Reproducing experiments](Reproducing-Experiments) for the full table and CLI commands.
 
 ## Source of truth
 

@@ -9,6 +9,52 @@ figures, traces, downloads, databases, environments and compiled outputs were
 retired from that working tree. Current application examples, tests and reusable
 benchmark tools remain. This is artifact hygiene, not a change to SQLite behavior.
 
+## Experiment Issues and Artifacts (`gh issue artifact`)
+
+Completed experiment reports, protocols, and receipts from branch `ann-hnsw` (pre-cleanup commit `91a410e`) are tracked in GitHub Issues with their original documents attached via `gh issue artifact`:
+
+```sh
+# List all recorded experiments
+gh issue list -R cercova-studios/sqlite-vec --label experiment --state all
+
+# Inspect or download artifacts attached to an experiment issue
+gh issue artifact list 23 -R cercova-studios/sqlite-vec
+gh issue artifact view 23 REPORT.md -R cercova-studios/sqlite-vec
+gh issue artifact download 23 -R cercova-studios/sqlite-vec
+```
+
+Related tracking issues:
+- **Fuzzing UBSAN findings** (from `tests/fuzz/TODO.md`): [#4](https://github.com/cercova-studios/sqlite-vec/issues/4)
+- **Open roadmap tracker** (from `TODO.md`): [#5](https://github.com/cercova-studios/sqlite-vec/issues/5)
+
+| Experiment | Issue | Attached Artifacts (`gh issue artifact`) |
+| --- | --- | --- |
+| `2026-10-26-hnsw-alpha` | [#6](https://github.com/cercova-studios/sqlite-vec/issues/6) | `README.md`, `REPORT.md`, `recorded-REPORT-original.md` |
+| `2026-10-26-metadata-compression` | [#7](https://github.com/cercova-studios/sqlite-vec/issues/7) | `README.md`, `REPORT.md`, `recorded-REPORT-original.md` |
+| `2026-10-26-scifact-hybrid` | [#8](https://github.com/cercova-studios/sqlite-vec/issues/8) | `README.md`, `REPORT.md`, `recorded-guide.md` |
+| `2026-10-26-scoped-hybrid` | [#9](https://github.com/cercova-studios/sqlite-vec/issues/9) | `README.md`, `REPORT.md`, `recorded-guide.md` |
+| `2026-11-01-filtered-fts` | [#10](https://github.com/cercova-studios/sqlite-vec/issues/10) | `README.md`, `REPORT.md`, `recorded-baseline-guide.md`, `recorded-candidate-guide.md` |
+| `2026-11-02-adapter-fts` | [#11](https://github.com/cercova-studios/sqlite-vec/issues/11) | `README.md`, `REPORT.md` |
+| `2026-11-03-bounded-witness` | [#12](https://github.com/cercova-studios/sqlite-vec/issues/12) | `README.md` |
+| `2026-11-03-comparison-followup` | [#13](https://github.com/cercova-studios/sqlite-vec/issues/13) | `README.md`, `REPORT.md` |
+| `2026-11-03-engine-comparison` | [#14](https://github.com/cercova-studios/sqlite-vec/issues/14) | `README.md`, `REPORT.md` |
+| `2026-11-03-sparse-flat` | [#15](https://github.com/cercova-studios/sqlite-vec/issues/15) | `README.md` |
+| `2026-11-07-local-datastore` | [#16](https://github.com/cercova-studios/sqlite-vec/issues/16) | `README.md` |
+| `2026-11-07-write-history` | [#17](https://github.com/cercova-studios/sqlite-vec/issues/17) | `README.md`, `rust-prototype.md`, `rust-review.md`, `rust-sync.md`, `write-contract.md` |
+| `2026-11-08-lance-drop` | [#18](https://github.com/cercova-studios/sqlite-vec/issues/18) | `README.md` |
+| `2026-11-08-late-interaction` | [#19](https://github.com/cercova-studios/sqlite-vec/issues/19) | `README.md`, `REPORT.md`, `SPEC.md` |
+| `2026-11-08-writer-sync` | [#20](https://github.com/cercova-studios/sqlite-vec/issues/20) | `ACCEPTANCE.md`, `README.md` |
+| `2026-11-10-lance-identity` | [#21](https://github.com/cercova-studios/sqlite-vec/issues/21) | `README.md` |
+| `2026-11-11-agent-onboarding` | [#22](https://github.com/cercova-studios/sqlite-vec/issues/22) | `README.md` |
+| `2026-11-11-blitzrank` | [#23](https://github.com/cercova-studios/sqlite-vec/issues/23) | `DATA-PROVENANCE.md`, `PROTOCOL.md`, `README.md`, `RECOVERY.md`, `REPORT.md` |
+| `2026-11-11-cli-build` | [#24](https://github.com/cercova-studios/sqlite-vec/issues/24) | `README.md` |
+| `2026-11-11-dependency-onboarding` | [#25](https://github.com/cercova-studios/sqlite-vec/issues/25) | `README.md` |
+| `2026-11-11-nix-onboarding` | [#26](https://github.com/cercova-studios/sqlite-vec/issues/26) | `README.md` |
+| `2026-11-26-cross-file` | [#27](https://github.com/cercova-studios/sqlite-vec/issues/27) | `EXPANSION-PROTOCOL.md`, `EXPANSION.md`, `PACKING-CONTROLS-PROTOCOL.md`, `PACKING-CONTROLS.md`, `README.md`, `REPLAY.md`, `REPORT.md`, `TARGETED-PROTOCOL.md`, `TARGETED.md` |
+| `search-lab-2026-10-27-rust-port` | [#28](https://github.com/cercova-studios/sqlite-vec/issues/28) | `VALIDATION.md`, `measurements.json` |
+
+---
+
 ## Reproduce safely in isolation
 
 The last complete pre-cleanup source snapshot is

@@ -7,6 +7,10 @@ source links below preserve the recorded evidence at pinned revisions. Recover
 harnesses/committed receipts in isolation and regenerate ignored inputs through
 [the reproduction procedure](Reproducing-Experiments).
 
+## Issue-based experiment tracking (2026-11-28)
+
+All 23 committed experiment records have been migrated out of the repository tree into [GitHub Issues (`label:experiment`)](https://github.com/cercova-studios/sqlite-vec/issues?q=label%3Aexperiment) (`#6`–`#28`) with their full markdown reports, protocols, and receipts attached via `gh issue artifact`. See [Reproducing experiments](Reproducing-Experiments) for the full issue directory and CLI replay commands. Historical Git commit links below remain valid at their pinned SHAs.
+
 ## Current archive retention
 
 Cleanup `70da036` retired completed artifacts while preserving 18 experiment

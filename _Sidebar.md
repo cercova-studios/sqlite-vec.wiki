@@ -5,13 +5,15 @@
 - [Technical decisions](Technical-Decisions)
 - [Evidence and experiments](Evidence-and-Experiments)
 - [Roadmap](Roadmap)
+- [Development handoff archive](Development-Handoff-Archive)
 
-Research: [Summaries and reproduction](Reproducing-Experiments)
+Research & Tracking:
+- [Reproducing experiments](Reproducing-Experiments)
+- [Experiment Issues](https://github.com/cercova-studios/sqlite-vec/issues?q=label%3Aexperiment)
+- [Open Issues](https://github.com/cercova-studios/sqlite-vec/issues)
 
-[Lance schema isolation](Lance-Schema-Isolation)
-
-[BlitzRank evaluation](BlitzRank-Evaluation)
-
-[Nix onboarding](Nix-Onboarding)
-
-[Native CLI builds](Native-CLI-Build)
+Deep dives:
+- [Lance schema isolation](Lance-Schema-Isolation)
+- [BlitzRank evaluation](BlitzRank-Evaluation)
+- [Nix onboarding](Nix-Onboarding)
+- [Native CLI builds](Native-CLI-Build)
