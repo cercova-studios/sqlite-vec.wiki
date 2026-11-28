@@ -184,3 +184,21 @@ source/header dependency invalidation. It also retains static and Rust-staged C
 consumer checks. No raw trial scripts or generated binaries are kept in the
 completed archive; rebuild in a disposable checkout with a fresh output directory.
 The Nix timing comparison predates this repair.
+
+---
+
+## Recovering Retired Benchmark & Utility Python Scripts (`5549df6`)
+
+On 28 November 2026, standalone benchmark runners, one-off A/B timing scripts, and manual-only upstream Python harnesses were removed from `ann-hnsw` so the repository retains only core code, active tests, and contributor tooling. All retired scripts remain recoverable in full from commit `5549df6`:
+
+```sh
+# Recover the ANN benchmark/profiling harness (bench.py, profile.py, faiss_kmeans.py, ground_truth.py, A/B scripts)
+git checkout 5549df6 -- benchmarks-ann/
+
+# Recover retired utility/verification scripts individually
+git checkout 5549df6 -- tests/generate_legacy_db.py
+git checkout 5549df6 -- examples/search-lab/measure.py
+git checkout 5549df6 -- tests/afbd/ tests/correctness/
+```
+
+The committed `tests/fixtures/legacy-v0.1.6.db` fixture remains in the repository; `tests/generate_legacy_db.py` is only needed if regenerating that legacy database from scratch with `sqlite-vec` v0.1.6.
