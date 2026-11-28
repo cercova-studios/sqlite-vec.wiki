@@ -17,3 +17,4 @@ Deep dives:
 - [BlitzRank evaluation](BlitzRank-Evaluation)
 - [Nix onboarding](Nix-Onboarding)
 - [Native CLI builds](Native-CLI-Build)
+- [Hybrid search guide](Hybrid-Search-Guide)
