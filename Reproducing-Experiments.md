@@ -11,7 +11,8 @@ benchmark tools remain. This is artifact hygiene, not a change to SQLite behavio
 
 ## Experiment Issues and Artifacts (`gh issue artifact`)
 
-Completed experiment reports, protocols, and receipts from branch `ann-hnsw` (pre-cleanup commit `91a410e`) are tracked in GitHub Issues with their original documents attached via `gh issue artifact`:
+GitHub Issues hold the experiment reports, protocols, and receipts. The index
+includes the earlier `ann-hnsw` archive from `91a410e` and newer experiment records.
 
 ```sh
 # List all recorded experiments
@@ -52,6 +53,21 @@ Related tracking issues:
 | `2026-11-11-nix-onboarding` | [#26](https://github.com/cercova-studios/sqlite-vec/issues/26) | `README.md` |
 | `2026-11-26-cross-file` | [#27](https://github.com/cercova-studios/sqlite-vec/issues/27) | `EXPANSION-PROTOCOL.md`, `EXPANSION.md`, `PACKING-CONTROLS-PROTOCOL.md`, `PACKING-CONTROLS.md`, `README.md`, `REPLAY.md`, `REPORT.md`, `TARGETED-PROTOCOL.md`, `TARGETED.md` |
 | `search-lab-2026-10-27-rust-port` | [#28](https://github.com/cercova-studios/sqlite-vec/issues/28) | `VALIDATION.md`, `measurements.json` |
+| `2026-11-18-wands` | [#33](https://github.com/cercova-studios/sqlite-vec/issues/33) | `CASCADE-DEPTHS.md`, `CASCADE.md`, `CONCURRENT-LOAD.md`, `DEPTH-SWEEP.md`, `FEATURE-RANKERS.md`, `LIVE-DEPTHS.md`, `README.md`, `REPORT.md`, [Replay ZIP artifact](https://github.com/cercova-studios/sqlite-vec/issues/33/artifacts/9) |
+| `2026-11-21-bookmarkdrop-cascade` | [#34](https://github.com/cercova-studios/sqlite-vec/issues/34) | `PUBLIC-ADAPTER.md`, `README.md`, [Replay ZIP artifact](https://github.com/cercova-studios/sqlite-vec/issues/34/artifacts/3) |
+| `2026-11-21-two-hop` | [#35](https://github.com/cercova-studios/sqlite-vec/issues/35) | `ANSWER-PROTOCOL.md`, `ANSWERS.md`, `CONTROL-PROTOCOL.md`, `CONTROLS.md`, `PACKING-PROTOCOL.md`, `PACKING.md`, `QUESTIONS.md`, `README.md`, `REPORT.md`, [Replay ZIP artifact](https://github.com/cercova-studios/sqlite-vec/issues/35/artifacts/10) |
+| `2026-11-22-bookmarkdrop-wide` | [#36](https://github.com/cercova-studios/sqlite-vec/issues/36) | `README.md`, `REPORT.md`, `UNION-PROTOCOL.md`, `UNION-RESULTS.md`, [Replay ZIP artifact](https://github.com/cercova-studios/sqlite-vec/issues/36/artifacts/5) |
+| `2026-11-27-cold-search` | [#37](https://github.com/cercova-studios/sqlite-vec/issues/37) | `cold-switch.md`, `cold-topk.md`, `scifact-cold-selector.md`, `scifact-continue-gap.md`, `scifact-cutoff.md`, `scifact-decode-profile.md`, `scifact-late-gap.md`, `scifact-mixed-integration.md`, [Replay ZIP artifact](https://github.com/cercova-studios/sqlite-vec/issues/37/artifacts/9) |
+
+### Shared `ann-hnsw` replay ZIP
+
+The [verified replay ZIP](https://github.com/user-attachments/files/35562566/sqlite-vec-ann-hnsw-experiment-replay.zip)
+contains the reports and replay harnesses for issues #33–#37. Extract it in a
+fresh directory and run `shasum -a 256 -c SHA256SUMS`. Follow the included
+`README.md` and each report's pinned revision and input requirements. Exact
+BookmarkDrop replay requires the original private catalog projection and judgments.
+
+ZIP SHA-256 `cc74e90f64f0f7c06cea3539ab76d6e256d123a5d5b559a96a89689acec65717`.
 
 ---
 
@@ -84,7 +100,7 @@ new timings and other nondeterministic results may differ. The table below recor
 historical results, not fresh experiment passes. Do not recreate old artifacts in
 the shared current checkout merely to inspect an archived result.
 
-## Results for all 22 published completed experiments
+## Historical results for 22 experiments
 
 | Experiment | Recorded result and interpretation | Reproduction/details |
 | --- | --- | --- |
