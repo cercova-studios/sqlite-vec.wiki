@@ -1,6 +1,6 @@
 # Agent trace analytics
 
-Next up is [A2, an isolated columnar prototype](https://github.com/cercova-studios/sqlite-vec/issues/43). [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) found a broad-scan gap on synthetic events. At 1M ordered rows, a SQLite rewrite reduced the median full token summary from about 64 ms to 33 ms in the diagnostic runs. DuckDB took about 9 ms in the primary matrix. Indexed SQLite won single-run lookups. Carry both SQLite formulations into A2. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
+[A2](https://github.com/cercova-studios/sqlite-vec/issues/43) accelerated two fixed summaries with native grouping. Returning individual rows to SQLite was slower than tuned SQL. The original append path missed its limit. A separate batched trial passed once per fixture. Keep indexed SQL as the default. Before considering adoption, repeat committed writes under contention and test unclustered timestamps, wider dictionaries and partial batches. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
 
 ## What parity means
 
@@ -12,12 +12,12 @@ Keep the default native dependency budget at SQLite plus this extension. SQLite 
 
 ## Experiment sequence
 
-A1 is complete at 100K and 1M events. The scratch limit excluded 10M and 100M. A2 is planned. Open a separate experiment record when a follow-up is justified. Freeze its input, oracle, resource budget, failure cases and rejection criterion before running it. Preserve negative results. Later numbers identify research questions.
+A1 is complete at 100K and 1M events. The scratch limit excluded 10M and 100M. A2 remains experimental. Open a separate experiment record when a follow-up is justified. Freeze its input, oracle, resource budget, failure cases and rejection criterion before running it. Preserve negative results. Later numbers identify research questions.
 
 | ID | Question | Decision gate |
 |---|---|---|
 | [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) | Where does indexed SQLite lose on trace scans, retries, joins, point reads and updates? | Verify results independently. Apply the protocol's scan threshold or keep tuned SQLite. |
-| A2 | Can a derived native columnar virtual table reduce work? | Compare projected reads, chunk skipping, compression, rebuild, disk and write costs. Verify scope, rollback, savepoints and read-your-writes against ordinary tables. |
+| [A2](https://github.com/cercova-studios/sqlite-vec/issues/43) | Can a derived native columnar virtual table reduce work? | Compare projected reads, chunk skipping, compression, rebuild, disk and write costs. Verify scope, rollback, savepoints and read-your-writes against ordinary tables. |
 | A3 | Can selection vectors and late payload reads reduce CPU? | Compare scalar and batch filters on dense and sparse selections, NULLs and partial chunks. Keep a portable scalar path. |
 | A4 | Is SQLite row handoff or grouping the bottleneck? | Test explicit batch aggregation. Check overflow, NULLs, grouping and collation. Do not assume a virtual table can replace an arbitrary aggregate or join plan. |
 | A5 | When should the host choose a row or column path? | Compare fixed paths and a simple rule on held-out selectivity and insertion orders. Explain the choice and retain exact fallback. |

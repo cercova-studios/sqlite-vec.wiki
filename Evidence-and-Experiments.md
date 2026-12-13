@@ -9,7 +9,7 @@ harnesses/committed receipts in isolation and regenerate ignored inputs through
 
 ## Trace analytics comparisons
 
-[A1](https://github.com/cercova-studios/sqlite-vec/issues/42) matched independent answers across 48 runs. DuckDB won broad summaries and indexed SQLite won selective lookups on these synthetic traces. [A2](https://github.com/cercova-studios/sqlite-vec/issues/43) will test whether projected reads justify their costs. See the [trace analytics plan](Trace-Analytics) for limits and follow-up gates.
+[A1](https://github.com/cercova-studios/sqlite-vec/issues/42) matched independent answers across 48 runs. DuckDB won broad summaries and indexed SQLite won selective lookups on these synthetic traces. [A2](https://github.com/cercova-studios/sqlite-vec/issues/43) found gains from native aggregation on two fixed summaries. The original append path exceeded the budget. Batched inserts need repeated qualification. See the [trace analytics plan](Trace-Analytics) for limits and follow-up gates.
 
 ## Issue-based experiment tracking (2026-11-28)
 
