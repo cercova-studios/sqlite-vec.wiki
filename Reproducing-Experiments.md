@@ -4,9 +4,11 @@
 
 | Issue | Protocol | Decision |
 |---|---|---|
-| [#42 — A1 trace baseline](https://github.com/cercova-studios/sqlite-vec/issues/42) | `gh issue artifact view 42 1 -R cercova-studios/sqlite-vec` | Compare tuned SQLite with DuckDB before pursuing [A2](Trace-Analytics). No results yet. |
+| [#43 — A2 projected scans](https://github.com/cercova-studios/sqlite-vec/issues/43) | Pending candidate and protocol | Compare with both indexed SQL formulations from A1. |
 
 ## Completed experiments
+
+[A1 trace baseline #42](https://github.com/cercova-studios/sqlite-vec/issues/42) qualified an isolated A2 trial at 100K and 1M synthetic events. Read the report with `gh issue artifact view 42 15 -R cercova-studios/sqlite-vec`. Artifacts 1–3 provide the protocol, manifest and replay source. Artifacts 4–14 contain timing, plans and profiling controls. The scratch budget excluded 10M and 100M.
 
 The development tree retains **written instructions, protocols and results only**
 for the original 18 completed experiments, the later BlitzRank evaluation and

@@ -7,9 +7,9 @@ source links below preserve the recorded evidence at pinned revisions. Recover
 harnesses/committed receipts in isolation and regenerate ignored inputs through
 [the reproduction procedure](Reproducing-Experiments).
 
-## Planned trace analytics comparisons
+## Trace analytics comparisons
 
-[A1](https://github.com/cercova-studios/sqlite-vec/issues/42) separates answer correctness, scan cost and interactive performance. The [trace analytics plan](Trace-Analytics) defines follow-up gates. Archive benchmark results only after verification.
+[A1](https://github.com/cercova-studios/sqlite-vec/issues/42) matched independent answers across 48 runs. DuckDB won broad summaries and indexed SQLite won selective lookups on these synthetic traces. [A2](https://github.com/cercova-studios/sqlite-vec/issues/43) will test whether projected reads justify their costs. See the [trace analytics plan](Trace-Analytics) for limits and follow-up gates.
 
 ## Issue-based experiment tracking (2026-11-28)
 

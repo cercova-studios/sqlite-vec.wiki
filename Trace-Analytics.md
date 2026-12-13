@@ -1,6 +1,6 @@
 # Agent trace analytics
 
-Start with [A1, the SQLite and DuckDB baseline](https://github.com/cercova-studios/sqlite-vec/issues/42). The decision is whether a measured scan bottleneck justifies a columnar prototype. This page describes proposals. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
+Next up is [A2, an isolated columnar prototype](https://github.com/cercova-studios/sqlite-vec/issues/43). [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) found a broad-scan gap on synthetic events. At 1M ordered rows, a SQLite rewrite reduced the median full token summary from about 64 ms to 33 ms in the diagnostic runs. DuckDB took about 9 ms in the primary matrix. Indexed SQLite won single-run lookups. Carry both SQLite formulations into A2. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
 
 ## What parity means
 
@@ -12,7 +12,7 @@ Keep the default native dependency budget at SQLite plus this extension. SQLite 
 
 ## Experiment sequence
 
-Only A1 is scheduled. Open a separate experiment record when a follow-up is justified. Freeze its input, oracle, resource budget, failure cases and rejection criterion before running it. Preserve negative results. Later numbers identify questions, not a requirement to build every component.
+A1 is complete at 100K and 1M events. The scratch limit excluded 10M and 100M. A2 is planned. Open a separate experiment record when a follow-up is justified. Freeze its input, oracle, resource budget, failure cases and rejection criterion before running it. Preserve negative results. Later numbers identify research questions.
 
 | ID | Question | Decision gate |
 |---|---|---|
