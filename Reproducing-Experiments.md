@@ -2,7 +2,10 @@
 
 ## Completed experiments
 
-[A2 projected scans #43](https://github.com/cercova-studios/sqlite-vec/issues/43) accelerated two fixed summaries. The original append path failed its budget. A separate batched confirmation remains preliminary. Read the decision with `gh issue artifact view 43 17 -R cercova-studios/sqlite-vec`. Artifacts 1–5 contain protocols and corrections, 6 contains replay source, and 7–16 hold the matrix and raw timings.
+- [A3 selection vectors #45](https://github.com/cercova-studios/sqlite-vec/issues/45). Read artifact 9 for the scoped result. Artifacts 1–2 contain the protocol and replay, 3–4 the matrix and decisions, and 5–8 the raw samples.
+- [A2 repeated commits #44](https://github.com/cercova-studios/sqlite-vec/issues/44). Read artifact 13 for the original correction failure and checkpoint follow-up. Artifacts 1–4 contain the protocols, monitor correction and replay. Artifacts 5–12 contain summary tables and raw trials.
+
+[A2 projected scans #43](https://github.com/cercova-studios/sqlite-vec/issues/43) accelerated two fixed summaries. The original append path failed its budget. See #44 for the subsequent repeated trials. Read the decision with `gh issue artifact view 43 17 -R cercova-studios/sqlite-vec`. Artifacts 1–5 contain protocols and corrections, 6 contains replay source, and 7–16 hold the matrix and raw timings.
 
 [A1 trace baseline #42](https://github.com/cercova-studios/sqlite-vec/issues/42) qualified an isolated A2 trial at 100K and 1M synthetic events. Read the report with `gh issue artifact view 42 15 -R cercova-studios/sqlite-vec`. Artifacts 1–3 provide the protocol, manifest and replay source. Artifacts 4–14 contain timing, plans and profiling controls. The scratch budget excluded 10M and 100M.
 

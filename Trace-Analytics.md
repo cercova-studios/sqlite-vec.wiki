@@ -1,6 +1,10 @@
 # Agent trace analytics
 
-[A2](https://github.com/cercova-studios/sqlite-vec/issues/43) accelerated two fixed summaries with native grouping. Returning individual rows to SQLite was slower than tuned SQL. The original append path missed its limit. A separate batched trial passed once per fixture. Keep indexed SQL as the default. Before considering adoption, repeat committed writes under contention and test unclustered timestamps, wider dictionaries and partial batches. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
+[A2](https://github.com/cercova-studios/sqlite-vec/issues/43) accelerated two fixed summaries through native grouping. Returning individual rows to SQLite was slower than tuned SQL. Keep indexed SQL as the default. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
+
+[Repeated writes #44](https://github.com/cercova-studios/sqlite-vec/issues/44) met the append budget. The default 1M ordered WAL run missed the 10 ms correction p95 limit at 12 ms. A separately measured passive checkpoint after the reader released its snapshot moved that work earlier. Test persistent readers and sustained writes before relying on this schedule.
+
+[A3 #45](https://github.com/cercova-studios/sqlite-vec/issues/45) found that gathering selected row positions met both speed gates in four of 16 nonempty 1M configurations. All four involved scattered timestamps at nominal 10% or 50% selectivity. Keep the scalar path. Test a decision rule against held-out layouts before automatic switching. This in-memory aggregate did not measure disk I/O savings.
 
 ## What parity means
 
@@ -18,7 +22,7 @@ A1 is complete at 100K and 1M events. The scratch limit excluded 10M and 100M. A
 |---|---|---|
 | [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) | Where does indexed SQLite lose on trace scans, retries, joins, point reads and updates? | Verify results independently. Apply the protocol's scan threshold or keep tuned SQLite. |
 | [A2](https://github.com/cercova-studios/sqlite-vec/issues/43) | Can a derived native columnar virtual table reduce work? | Compare projected reads, chunk skipping, compression, rebuild, disk and write costs. Verify scope, rollback, savepoints and read-your-writes against ordinary tables. |
-| A3 | Can selection vectors and late payload reads reduce CPU? | Compare scalar and batch filters on dense and sparse selections, NULLs and partial chunks. Keep a portable scalar path. |
+| [A3](https://github.com/cercova-studios/sqlite-vec/issues/45) | Can selection vectors and late payload reads reduce CPU? | Compare scalar and batch filters on dense and sparse selections, NULLs and partial chunks. Keep a portable scalar path. |
 | A4 | Is SQLite row handoff or grouping the bottleneck? | Test explicit batch aggregation. Check overflow, NULLs, grouping and collation. Do not assume a virtual table can replace an arbitrary aggregate or join plan. |
 | A5 | When should the host choose a row or column path? | Compare fixed paths and a simple rule on held-out selectivity and insertion orders. Explain the choice and retain exact fallback. |
 | A6 | Would bounded parallel scans or spilling help? | Test only measured CPU or memory limits. Compare single-thread execution and exercise cancellation, disk pressure, concurrent writes and cleanup. |
