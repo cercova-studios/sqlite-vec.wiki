@@ -2,6 +2,9 @@
 
 ## Completed experiments
 
+- [A6 bounded scans #51](https://github.com/cercova-studios/sqlite-vec/issues/51) includes the setup correction in artifact 2. Read protocol 1, replay 3, table 4, samples 5 and decision 6.
+- [A5 skew and drift #50](https://github.com/cercova-studios/sqlite-vec/issues/50) and [WAL backpressure #49](https://github.com/cercova-studios/sqlite-vec/issues/49) each include protocol 1, replay 2, table 3, samples 4 and decision 5.
+
 - [A5 adaptive execution #48](https://github.com/cercova-studios/sqlite-vec/issues/48), [A4 batch grouping #47](https://github.com/cercova-studios/sqlite-vec/issues/47) and [sustained WAL #46](https://github.com/cercova-studios/sqlite-vec/issues/46) share an artifact order. Read decisions 8, 6 and 5 respectively. In each issue, artifact 1 freezes the protocol, 2 supplies replay source, 3 summarizes timings and 4 through the penultimate artifact contain raw records.
 
 - [A3 selection vectors #45](https://github.com/cercova-studios/sqlite-vec/issues/45). Read artifact 9 for the scoped result. Artifacts 1–2 contain the protocol and replay, 3–4 the matrix and decisions, and 5–8 the raw samples.
