@@ -41,7 +41,7 @@ the storage engine.
 | P3: Expose existing strategies | Exact flat/L2 adapter; scoped ranking contracts; filtered-search profiling | Admit trusted HNSW/IVF/rescore only after resource/quality checks; profile shared HNSW metadata eligibility and test held-out selectivity/insertion orders. |
 | P4: Ingestion and safe writes | Isolated fresh-fixture writer, full task-only measurements, independent atomic source/FTS5/vec0 acceptance | Measure indexed writes; resolve integration dependencies; test schema/recovery/enrollment before explicitly opted-in public write tools. Read-only defaults stay intact. |
 | P5: Real proving workloads | Controlled/public retrieval evaluations and transactional fixtures | Integrate one real project and a task/dependency journey; measure relevance, recall, p50/p95, memory, update cost and agent outcomes under churn/concurrency. |
-| [Agent trace analytics](Trace-Analytics) | [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) broad-scan gap reproduced at 1M synthetic events | Test long-lived readers and held-out filter distributions after [#44](https://github.com/cercova-studios/sqlite-vec/issues/44) and [#45](https://github.com/cercova-studios/sqlite-vec/issues/45). Preserve the SQLite-only native dependency budget. |
+| [Agent trace analytics](Trace-Analytics) | [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) broad-scan gap reproduced at 1M synthetic events | Test backpressure after [#46](https://github.com/cercova-studios/sqlite-vec/issues/46) and validate [adaptive grouping](https://github.com/cercova-studios/sqlite-vec/issues/48) on new distributions. Preserve the SQLite-only native dependency budget. |
 
 The [Lance schema-isolation repair](Lance-Schema-Isolation) closes the attached
 metadata namespace finding. Collation, legacy build tracking, deterministic
@@ -278,7 +278,8 @@ These are existing defects/gaps, not changes made by the task writer prototype.
 - [x] Run the [A1 trace baseline](https://github.com/cercova-studios/sqlite-vec/issues/42) independently of public writes. Record exact answer parity and costs per workload.
 - [x] Test projected reads in [A2](https://github.com/cercova-studios/sqlite-vec/issues/43).
 - [x] Measure batched commit contention and selection vectors on clustered and scattered numeric fixtures.
-- [ ] Qualify checkpoint scheduling under sustained writes and validate any selection rule on held-out layouts. Use the [A2–A9 gates](Trace-Analytics) to decide which follow-ups to open.
+- [x] Measure sustained writes, [batch aggregation](https://github.com/cercova-studios/sqlite-vec/issues/47) and adaptive routing. Pinned readers exceeded the WAL limit. Both read experiments passed their synthetic gates.
+- [ ] Bound WAL growth without evicting readers. Test adaptive execution under skew, drift and invalidation. Use the [A2–A9 gates](Trace-Analytics) to decide which follow-ups to open.
 - [ ] Test an agent investigation from scoped event import through a reproducible report. Check source citations, denominator choice and recovery outcomes separately from query speed. Keep the task/dependency journey as a separate gate.
 
 - [ ] Integrate one real project and a small Beads-like task/dependency workflow:

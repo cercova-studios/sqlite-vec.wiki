@@ -2,6 +2,8 @@
 
 ## Completed experiments
 
+- [A5 adaptive execution #48](https://github.com/cercova-studios/sqlite-vec/issues/48), [A4 batch grouping #47](https://github.com/cercova-studios/sqlite-vec/issues/47) and [sustained WAL #46](https://github.com/cercova-studios/sqlite-vec/issues/46) share an artifact order. Read decisions 8, 6 and 5 respectively. In each issue, artifact 1 freezes the protocol, 2 supplies replay source, 3 summarizes timings and 4 through the penultimate artifact contain raw records.
+
 - [A3 selection vectors #45](https://github.com/cercova-studios/sqlite-vec/issues/45). Read artifact 9 for the scoped result. Artifacts 1–2 contain the protocol and replay, 3–4 the matrix and decisions, and 5–8 the raw samples.
 - [A2 repeated commits #44](https://github.com/cercova-studios/sqlite-vec/issues/44). Read artifact 13 for the original correction failure and checkpoint follow-up. Artifacts 1–4 contain the protocols, monitor correction and replay. Artifacts 5–12 contain summary tables and raw trials.
 
