@@ -16,6 +16,8 @@
 
 [A7 #54](https://github.com/cercova-studios/sqlite-vec/issues/54) preserved every MiniLM label while reducing cold inference by two-thirds on triplicated synthetic inputs. The reranker classified only 8 of 24 distinct cases correctly. Rules got 18 right and abstained on six. Require independent labels before relying on inferred outcomes. Keep observations, corrections and cached inferences separate.
 
+[A9 #55](https://github.com/cercova-studios/sqlite-vec/issues/55) reproduced a scripted retry investigation across plain SQLite, DuckDB and a scoped sqlite-vec host. All 976 initial failures and 26 displayed citations matched the source checks. In 1,200 synthetic runs, 461 of 742 unchanged retries recovered. The host reduced combined request and response size by 8% in MiniLM WordPieces. DuckDB had the lowest warm median. The graph witness fit its 4 KiB budget after limiting the graph to the cited run. Test a blind agent next. The scripted comparison cannot establish autonomous success or model cost.
+
 ## What parity means
 
 Target the same correct answers for named agent investigations. Measure latency, resource consumption and agent success separately. Report each workload as equivalent, different, unsupported or untested. Record data types, ordering, NULL behavior and exact versus approximate results. A fast query with different semantics fails.
@@ -38,7 +40,7 @@ A1 is complete at 100K and 1M events. The scratch limit excluded 10M and 100M. A
 | [A6](https://github.com/cercova-studios/sqlite-vec/issues/51) | Would bounded parallel scans or spilling help? | Test only measured CPU or memory limits. Compare single-thread execution and exercise cancellation, disk pressure, concurrent writes and cleanup. |
 | [A7](https://github.com/cercova-studios/sqlite-vec/issues/54) | Which model judgments can be reused safely? | Follow [#39](https://github.com/cercova-studios/sqlite-vec/issues/39). Compare deterministic rules, retrieval and batched classification on held-out labels. Reject stale evidence or cross-scope reuse. |
 | A8 | Which Parquet operations justify an optional reader? | Compare external conversion with projected local scans. Test type fidelity, damaged files, memory and binary size. Declare unsupported encodings. Defer remote access. |
-| A9 | Can an agent reproduce an investigation? | Compare the same task with plain SQLite, DuckDB and the proposed tools. Score correct conclusions, citation accuracy, tool calls, tokens, time, memory and cost. Retain counterexamples. |
+| [A9 #55](https://github.com/cercova-studios/sqlite-vec/issues/55) | Can an agent reproduce an investigation? | Compare the same task with plain SQLite, DuckDB and the proposed tools. Score correct conclusions, citation accuracy, tool calls, tokens, time, memory and cost. Retain counterexamples. |
 
 A7 and A9 can proceed on ordinary SQLite if the native experiments stop. Preserve the read-only retrieval CLI and MCP boundary. A separately authorized importer owns writes. An analytical tool must enforce scope before access and bound work, output and cancellation. Treat trace contents as untrusted data.
 

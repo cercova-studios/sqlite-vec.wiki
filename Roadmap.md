@@ -282,7 +282,8 @@ These are existing defects/gaps, not changes made by the task writer prototype.
 - [x] Test [backpressure](https://github.com/cercova-studios/sqlite-vec/issues/49), skew, invalidation and bounded parallel scans. All three experiments missed a performance gate.
 - [x] Measure [caller wait](https://github.com/cercova-studios/sqlite-vec/issues/52), [bounded probes](https://github.com/cercova-studios/sqlite-vec/issues/53) and [semantic reuse](https://github.com/cercova-studios/sqlite-vec/issues/54). Keep the defaults. Cache parity passed on synthetic data and classification quality failed.
 - [ ] Test shorter snapshots and sustainable arrival rates. Evaluate outcome labels independently and preserve abstentions. Use the [A2–A9 gates](Trace-Analytics) to decide which follow-ups to open.
-- [ ] Test an agent investigation from scoped event import through a reproducible report. Check source citations, denominator choice and recovery outcomes separately from query speed. Keep the task/dependency journey as a separate gate.
+- [x] Reproduce [A9 #55](https://github.com/cercova-studios/sqlite-vec/issues/55) with a scripted caller from scoped synthetic import through offline HTML and byte-level citations.
+- [ ] Test a blind agent on new fixtures under equal output budgets. Check source citations, denominator choice and recovery outcomes separately from query speed. Keep the task/dependency journey as a separate gate.
 
 - [ ] Integrate one real project and a small Beads-like task/dependency workflow:
   create records, find ready work, race two claims, update, search and fetch evidence.

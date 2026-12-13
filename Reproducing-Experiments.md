@@ -2,6 +2,8 @@
 
 ## Completed experiments
 
+- [A9 #55](https://github.com/cercova-studios/sqlite-vec/issues/55) covers a scripted retry investigation. Read decision 13 and download report 12. Restore the source from 6 and findings and timings from 7–8. Run `python3 verify.py` to regenerate the synthetic input and check citations with standard Python and SQLite. Run `python3 render.py` to rebuild the HTML. Protocol 1 and corrections 2–5 explain the SQL alias and graph budget failures. The accepted measurements are 9–11.
+
 - [A7 scoped reuse #54](https://github.com/cercova-studios/sqlite-vec/issues/54) and [independent arrivals #52](https://github.com/cercova-studios/sqlite-vec/issues/52) each have protocol 1, replay 2, table 3, raw measurements 4 and decision 5.
 - [A5.1 probes #53](https://github.com/cercova-studios/sqlite-vec/issues/53) has protocols 1–2, setup correction 3 and incomplete sample 4. Use replay 5, tables and corresponding samples 6–9 and decision 10. Keep the targeted diagnostic separate from the initial matrix.
 
