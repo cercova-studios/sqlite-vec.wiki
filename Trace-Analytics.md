@@ -1,0 +1,51 @@
+# Agent trace analytics
+
+Start with [A1, the SQLite and DuckDB baseline](https://github.com/cercova-studios/sqlite-vec/issues/42). The decision is whether a measured scan bottleneck justifies a columnar prototype. This page describes proposals. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
+
+## What parity means
+
+Target the same correct answers for named agent investigations. Measure latency, resource consumption and agent success separately. Report each workload as equivalent, different, unsupported or untested. Record data types, ordering, NULL behavior and exact versus approximate results. A fast query with different semantics fails.
+
+[DuckDB](https://github.com/duckdb/duckdb) is the external benchmark reference. Full SQL dialect, nested types, wire and client APIs, storage formats, connectors and extension compatibility are outside this track. Record missing capabilities when they block a real investigation.
+
+Keep the default native dependency budget at SQLite plus this extension. SQLite owns SQL semantics, canonical records, transactions and recovery. Keep external engines, columnar libraries, object storage, model runtimes and optional file readers outside the native core. Prefer existing SQL, indexes, views and host-side composition before adding native code. No SQLite fork is planned.
+
+## Experiment sequence
+
+Only A1 is scheduled. Open a separate experiment record when a follow-up is justified. Freeze its input, oracle, resource budget, failure cases and rejection criterion before running it. Preserve negative results. Later numbers identify questions, not a requirement to build every component.
+
+| ID | Question | Decision gate |
+|---|---|---|
+| [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) | Where does indexed SQLite lose on trace scans, retries, joins, point reads and updates? | Verify results independently. Apply the protocol's scan threshold or keep tuned SQLite. |
+| A2 | Can a derived native columnar virtual table reduce work? | Compare projected reads, chunk skipping, compression, rebuild, disk and write costs. Verify scope, rollback, savepoints and read-your-writes against ordinary tables. |
+| A3 | Can selection vectors and late payload reads reduce CPU? | Compare scalar and batch filters on dense and sparse selections, NULLs and partial chunks. Keep a portable scalar path. |
+| A4 | Is SQLite row handoff or grouping the bottleneck? | Test explicit batch aggregation. Check overflow, NULLs, grouping and collation. Do not assume a virtual table can replace an arbitrary aggregate or join plan. |
+| A5 | When should the host choose a row or column path? | Compare fixed paths and a simple rule on held-out selectivity and insertion orders. Explain the choice and retain exact fallback. |
+| A6 | Would bounded parallel scans or spilling help? | Test only measured CPU or memory limits. Compare single-thread execution and exercise cancellation, disk pressure, concurrent writes and cleanup. |
+| A7 | Which model judgments can be reused safely? | Follow [#39](https://github.com/cercova-studios/sqlite-vec/issues/39). Compare deterministic rules, retrieval and batched classification on held-out labels. Reject stale evidence or cross-scope reuse. |
+| A8 | Which Parquet operations justify an optional reader? | Compare external conversion with projected local scans. Test type fidelity, damaged files, memory and binary size. Declare unsupported encodings. Defer remote access. |
+| A9 | Can an agent reproduce an investigation? | Compare the same task with plain SQLite, DuckDB and the proposed tools. Score correct conclusions, citation accuracy, tool calls, tokens, time, memory and cost. Retain counterexamples. |
+
+A7 and A9 can proceed on ordinary SQLite if the native experiments stop. Preserve the read-only retrieval CLI and MCP boundary. A separately authorized importer owns writes. An analytical tool must enforce scope before access and bound work, output and cancellation. Treat trace contents as untrusted data.
+
+## Agent workflow to test
+
+1. Import synthetic JSONL first. For approved real inputs, start with a redacted journal. Map runs, ordered events, parent and retry links, tool calls, usage, outcomes and artifacts. Preserve stable source IDs, snapshot hashes and byte offsets. Retrying ingestion must leave counts unchanged. Surface gaps and conflicts.
+2. Ask which failed calls were repeated unchanged, which recovered and how many tokens elapsed before recovery. Define recovery and the observation window before counting. Keep abandoned, interrupted and unknown outcomes distinct. Use deterministic SQL first.
+3. Inspect examples with lexical, vector and graph retrieval. Compare complete counts with a seeded sample of runs. Ranked neighbors support examples only. Show the population, denominator, uncertainty and missing data for frequency estimates.
+4. Where interpretation is necessary, deduplicate eligible evidence and estimate cost before inference. Cache judgments by scope, input revision and content, model, prompt, preprocessing and decoding settings. Preserve human corrections and label model judgments separately from facts.
+5. Produce a disposable offline HTML report from bounded, escaped, redacted results. Keep the query, snapshot ID, parameters, versions, sample membership and evidence references so another agent can regenerate the findings without the HTML.
+
+## DuckDB ideas worth testing for agents
+
+Evaluate these as small host experiments alongside A1 and A9. Prefer explicit SQLite queries and structured tool outputs over new SQL syntax.
+
+| Upstream idea | Adaptation | How to falsify its value |
+|---|---|---|
+| [DESCRIBE and SUMMARIZE](https://duckdb.org/docs/sql/dialect/friendly_sql) | Return row meaning, keys, join cardinality, units, missingness and bounded examples. Label estimates. | Compare wrong joins, double counting and discovery tokens against schema alone. |
+| [File sniffing](https://duckdb.org/docs/stable/guides/performance/file_formats) and union by name | Preview a pinned import mapping and show changed types, missing fields and rejected rows before combining harness versions. | Inject renamed fields, mixed units and malformed lines. Fail on silent coercion or loss. |
+| [Query profiling](https://duckdb.org/docs/current/dev/profiling) | Separate a preflight estimate from a measured receipt with row counts, bytes, elapsed time, model work and truncation. Mark unavailable counters unknown. | Check predicted and actual work separately. Test a runaway join and cancellation. |
+| [As-of joins](https://duckdb.org/docs/stable/sql/query_syntax/from) | Resolve the last known configuration at an event within the same run and branch. Return the matched event ID and age. | Test tied clocks, branch changes, late records and absent predecessors. Reject future leakage. |
+| [Repeatable sampling](https://duckdb.org/docs/stable/sql/samples) | Sample whole runs with a seed, stratify by harness and retain exact inclusion IDs and weights. | Replay after row reordering and compare estimates to a known population with unequal run lengths. |
+
+Reuse the [query execution work in #38](https://github.com/cercova-studios/sqlite-vec/issues/38) as background. This track grants no permission to inspect private sessions, publish trace content, install dependencies or change the default build.

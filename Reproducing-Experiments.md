@@ -1,4 +1,12 @@
-# Reproducing completed experiments
+# Reproducing experiments
+
+## Planned experiments
+
+| Issue | Protocol | Decision |
+|---|---|---|
+| [#42 — A1 trace baseline](https://github.com/cercova-studios/sqlite-vec/issues/42) | `gh issue artifact view 42 1 -R cercova-studios/sqlite-vec` | Compare tuned SQLite with DuckDB before pursuing [A2](Trace-Analytics). No results yet. |
+
+## Completed experiments
 
 The development tree retains **written instructions, protocols and results only**
 for the original 18 completed experiments, the later BlitzRank evaluation and
