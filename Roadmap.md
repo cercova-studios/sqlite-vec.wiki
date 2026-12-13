@@ -280,7 +280,8 @@ These are existing defects/gaps, not changes made by the task writer prototype.
 - [x] Measure batched commit contention and selection vectors on clustered and scattered numeric fixtures.
 - [x] Measure sustained writes, [batch aggregation](https://github.com/cercova-studios/sqlite-vec/issues/47) and adaptive routing. Pinned readers exceeded the WAL limit. Both read experiments passed their synthetic gates.
 - [x] Test [backpressure](https://github.com/cercova-studios/sqlite-vec/issues/49), skew, invalidation and bounded parallel scans. All three experiments missed a performance gate.
-- [ ] Measure caller wait with independent reader lifetimes and compare a bounded index probe on new sparse layouts. Use the [A2–A9 gates](Trace-Analytics) to decide which follow-ups to open.
+- [x] Measure [caller wait](https://github.com/cercova-studios/sqlite-vec/issues/52), [bounded probes](https://github.com/cercova-studios/sqlite-vec/issues/53) and [semantic reuse](https://github.com/cercova-studios/sqlite-vec/issues/54). Keep the defaults. Cache parity passed on synthetic data and classification quality failed.
+- [ ] Test shorter snapshots and sustainable arrival rates. Evaluate outcome labels independently and preserve abstentions. Use the [A2–A9 gates](Trace-Analytics) to decide which follow-ups to open.
 - [ ] Test an agent investigation from scoped event import through a reproducible report. Check source citations, denominator choice and recovery outcomes separately from query speed. Keep the task/dependency journey as a separate gate.
 
 - [ ] Integrate one real project and a small Beads-like task/dependency workflow:

@@ -2,6 +2,9 @@
 
 ## Completed experiments
 
+- [A7 scoped reuse #54](https://github.com/cercova-studios/sqlite-vec/issues/54) and [independent arrivals #52](https://github.com/cercova-studios/sqlite-vec/issues/52) each have protocol 1, replay 2, table 3, raw measurements 4 and decision 5.
+- [A5.1 probes #53](https://github.com/cercova-studios/sqlite-vec/issues/53) has protocols 1–2, setup correction 3 and incomplete sample 4. Use replay 5, tables and corresponding samples 6–9 and decision 10. Keep the targeted diagnostic separate from the initial matrix.
+
 - [A6 bounded scans #51](https://github.com/cercova-studios/sqlite-vec/issues/51) includes the setup correction in artifact 2. Read protocol 1, replay 3, table 4, samples 5 and decision 6.
 - [A5 skew and drift #50](https://github.com/cercova-studios/sqlite-vec/issues/50) and [WAL backpressure #49](https://github.com/cercova-studios/sqlite-vec/issues/49) each include protocol 1, replay 2, table 3, samples 4 and decision 5.
 
