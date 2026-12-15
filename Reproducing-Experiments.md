@@ -2,6 +2,8 @@
 
 ## Completed experiments
 
+- [A7.1 labels #59](https://github.com/cercova-studios/sqlite-vec/issues/59), [A9.1 blind investigation #58](https://github.com/cercova-studios/sqlite-vec/issues/58), [A8 local Parquet #57](https://github.com/cercova-studios/sqlite-vec/issues/57) and [WAL rates #56](https://github.com/cercova-studios/sqlite-vec/issues/56) share protocol 1, replay 2, decision 3 and summary 4. Remaining artifacts contain inputs, samples or participant answers. For #58 restore the three query logs and regenerate the fixture before scoring. New agent sessions can produce different answers.
+
 - [A9 #55](https://github.com/cercova-studios/sqlite-vec/issues/55) covers a scripted retry investigation. Read decision 13 and download report 12. Restore the source from 6 and findings and timings from 7–8. Run `python3 verify.py` to regenerate the synthetic input and check citations with standard Python and SQLite. Run `python3 render.py` to rebuild the HTML. Protocol 1 and corrections 2–5 explain the SQL alias and graph budget failures. The accepted measurements are 9–11.
 
 - [A7 scoped reuse #54](https://github.com/cercova-studios/sqlite-vec/issues/54) and [independent arrivals #52](https://github.com/cercova-studios/sqlite-vec/issues/52) each have protocol 1, replay 2, table 3, raw measurements 4 and decision 5.
