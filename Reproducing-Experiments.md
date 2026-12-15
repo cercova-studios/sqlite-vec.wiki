@@ -1,5 +1,9 @@
 # Reproducing experiments
 
+## Planned experiments
+
+- [A10 #60](https://github.com/cercova-studios/sqlite-vec/issues/60) tests scoped conversation evidence. Download artifact 1 with `gh issue artifact download 60 1 -R cercova-studios/sqlite-vec`. Expected SHA-256 is `86419db55dd0f54e1039a395bec8c5d0c22d6a1c27d3010bc54f3f3f13f09f0c`. This is a protocol only. Revisions, inputs and independent annotations must be pinned before a run. See the [follow-up sequence](Trace-Analytics#from-traces-to-agent-memory).
+
 ## Completed experiments
 
 - [A7.1 labels #59](https://github.com/cercova-studios/sqlite-vec/issues/59), [A9.1 blind investigation #58](https://github.com/cercova-studios/sqlite-vec/issues/58), [A8 local Parquet #57](https://github.com/cercova-studios/sqlite-vec/issues/57) and [WAL rates #56](https://github.com/cercova-studios/sqlite-vec/issues/56) share protocol 1, replay 2, decision 3 and summary 4. Remaining artifacts contain inputs, samples or participant answers. For #58 restore the three query logs and regenerate the fixture before scoring. New agent sessions can produce different answers.

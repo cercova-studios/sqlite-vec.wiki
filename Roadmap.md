@@ -1,6 +1,6 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 12 December 2026 for the [agent trace analytics track](Trace-Analytics).
+Updated 15 December 2026 for the [agent trace analytics track](Trace-Analytics).
 The [open queue](https://github.com/cercova-studios/sqlite-vec/issues/5) tracks current work.
 The original November snapshot is preserved in
 [TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/TODO.md); completed slices and limitations are in
@@ -41,7 +41,7 @@ the storage engine.
 | P3: Expose existing strategies | Exact flat/L2 adapter; scoped ranking contracts; filtered-search profiling | Admit trusted HNSW/IVF/rescore only after resource/quality checks; profile shared HNSW metadata eligibility and test held-out selectivity/insertion orders. |
 | P4: Ingestion and safe writes | Isolated fresh-fixture writer, full task-only measurements, independent atomic source/FTS5/vec0 acceptance | Measure indexed writes; resolve integration dependencies; test schema/recovery/enrollment before explicitly opted-in public write tools. Read-only defaults stay intact. |
 | P5: Real proving workloads | Controlled/public retrieval evaluations and transactional fixtures | Integrate one real project and a task/dependency journey; measure relevance, recall, p50/p95, memory, update cost and agent outcomes under churn/concurrency. |
-| [Agent trace analytics](Trace-Analytics) | [A1](https://github.com/cercova-studios/sqlite-vec/issues/42) broad-scan gap reproduced at 1M synthetic events | Keep indexed SQL and one worker after [A5 stress tests](https://github.com/cercova-studios/sqlite-vec/issues/50) and [A6](https://github.com/cercova-studios/sqlite-vec/issues/51). Preserve the SQLite-only native dependency budget. |
+| [Agent trace analytics](Trace-Analytics) | A1–A9 pilots complete. [A10 #60](https://github.com/cercova-studios/sqlite-vec/issues/60) tests authorized conversation evidence next. | Keep indexed SQL and one worker after [A5 stress tests](https://github.com/cercova-studios/sqlite-vec/issues/50) and [A6](https://github.com/cercova-studios/sqlite-vec/issues/51). Preserve the SQLite-only native dependency budget. |
 
 The [Lance schema-isolation repair](Lance-Schema-Isolation) closes the attached
 metadata namespace finding. Collation, legacy build tracking, deterministic
@@ -275,6 +275,9 @@ These are existing defects/gaps, not changes made by the task writer prototype.
 
 ## P5 — Reusable proving workloads
 
+- [ ] Qualify source-backed windows in [A10 #60](https://github.com/cercova-studios/sqlite-vec/issues/60). Follow the [agent memory sequence](Trace-Analytics#from-traces-to-agent-memory) for A11 retrieval, A12 semantic execution and A13 reviewed memory. Keep inferred judgments separate from observed outcomes.
+- [ ] Test optional continuous collection against manual replay before changing the writer lifecycle. Do not expand read-only MCP permissions.
+
 - [x] Run the [A1 trace baseline](https://github.com/cercova-studios/sqlite-vec/issues/42) independently of public writes. Record exact answer parity and costs per workload.
 - [x] Test projected reads in [A2](https://github.com/cercova-studios/sqlite-vec/issues/43).
 - [x] Measure batched commit contention and selection vectors on clustered and scattered numeric fixtures.
@@ -381,4 +384,3 @@ The [old ANN plan](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb
 and [old core notes](https://github.com/cercova-studios/sqlite-vec/blob/4c5a5d1fcb3e97eaa5389761ca0df944c41cc2dd/benchmarks-ann/experiments/2026-11-07-local-datastore/legacy-core-todo.md)
 are preserved as history, including unresolved historical checkboxes. They are
 not instructions to publish, force-push, revive Annoy or change current defaults.
-

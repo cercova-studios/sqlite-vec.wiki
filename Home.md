@@ -23,7 +23,7 @@ from profile-specific regression suites.
 | [Technical decisions](Technical-Decisions) | Decisions, alternatives, rationales and remaining costs |
 | [Evidence and experiments](Evidence-and-Experiments) | Measured outcomes, negative results and verification limits |
 | [Roadmap](Roadmap) | The original search curriculum, current priorities, detailed work queue (`TODO.md` archive) and gates |
-| [Agent trace analytics](Trace-Analytics) | Proposed SQLite-first experiments, DuckDB comparisons and agent investigation criteria |
+| [Agent trace analytics](Trace-Analytics) | SQLite and DuckDB findings, scoped conversation evidence and agent memory experiments |
 | [Development handoff archive](Development-Handoff-Archive) | Full historical handoff log migrated from `HANDOFF.md` (commit `91a410e`) |
 | [GitHub Issues & Artifacts](https://github.com/cercova-studios/sqlite-vec/issues) | Tracked experiments (`label:experiment`), open fuzzing findings (`#4`), and roadmap tracker (`#5`) with attached `gh issue artifact` documents |
 | [Reproducing experiments](Reproducing-Experiments) | Retained summaries, historical recovery and experiment hygiene |

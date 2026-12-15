@@ -1,5 +1,41 @@
 # Agent trace analytics
 
+## From traces to agent memory
+
+**Next decision in [A10 #60](https://github.com/cercova-studios/sqlite-vec/issues/60)** Can an agent reconstruct the evidence for an earlier decision from a bounded conversation window? Start with source verification. Defer model selection until retrieval has independent evidence.
+
+[Brad Morris’s article](https://x.com/bradwmorris/status/2132646780089299033) and [Covey](https://github.com/bradwmorris/covey-for-quail) motivate testing whether agents can choose relevant evidence at question time. [Quail](https://fsdatalab.github.io/blog/introducing-quail/) is an optional semantic execution comparator. None is a runtime requirement. The hypothesis can fail if early summaries are cheaper at equal accuracy or the original evidence cannot be accessed safely.
+
+### Current boundary
+
+The local Rust prototype imports Codex and Claude Code journals into a separate multi-session SQLite store. Its four read-only MCP tools expose metadata, citations, SQL and reports. Prompts, tool arguments and result bodies stay out of the database. A session is a run. Command exits, tool outcomes and retry relationships have different meanings. Missing evidence stays unknown. This is work in progress outside the published baseline. Pin a recoverable build before collecting new results.
+
+### Proposed experiments
+
+These experiments have no results yet. A10 has a protocol in issue artifact 1. Open a separate issue and freeze the protocol for each subsequent experiment before execution. Keep the historical A1–A9 results below intact.
+
+| Stage | Compare | Decision |
+|---|---|---|
+| A10 · Source evidence | Metadata alone, bounded authorized conversation windows and an independent source reader on the same questions | Require exact citations, complete provenance and zero unauthorized disclosure. If windows omit necessary evidence, revise the mapping before indexing. |
+| A11 · Retrieval | Metadata SQL, FTS5, vectors and hybrid retrieval against an exhaustive scoped scan and a fixed summary baseline | At equal final token and time budgets, compare supporting-span recall, answer accuracy, wrong citations, abstentions, cold and warm p95, RSS and index cost. Show each lost case. Keep exhaustive fallback and select the cheapest qualifying path. |
+| A12 · Semantic execution | Deterministic rules, full eligible-set inference and selective batched inference over the same frozen rows | Test filtering, classification and extraction with fixed prompts, weights and decoding. Require independent labels and a held-out quality gate before trading coverage for fewer calls. Compare Quail separately only where input and output semantics match. |
+| A13 · Memory and replay | Fixed ingest-time summaries, query-time reconstruction and reviewed durable knowledge | Replay held-out questions about past decisions, repeated corrections and superseded instructions as of a fixed cutoff. Score correct answers with citations, stale answers, false attributions, abstentions, update cost and end-to-end latency. Reject any future leakage or automatic promotion of inferred preferences. |
+
+A11 depends on A10. Use A11 evidence before selecting candidates in A12. A13 can test deterministic retrieval after A11. Include model-assisted arms only after A12 qualifies. If an arm misses its gate, retain the simpler baseline and the smallest counterexample.
+
+### Evidence and execution rules
+
+1. Keep journals under the owner's retention policy. Bind explicit sources to a scope. Verify the imported prefix, exact byte range and line digest before exposing redacted context. Keep the ordinary MCP path metadata-only. No arbitrary paths, automatic file discovery or implicit access to model endpoints.
+2. Record harness, session, turn, role, source order, timestamp, message or block identity and links where available. Distinguish authored text, quotations, tool output and injected instructions. Never obey journal content. Preserve unknown authorship and missing coverage.
+3. Exercise manual incremental import first. Qualify optional continuous collection separately under partial writes, rotation, restart, duplicate delivery, disk pressure and concurrent readers. Compare with a clean rebuild and measure freshness, WAL size, CPU and caller p95. Keep short read snapshots and one worker as controls.
+4. Treat indexes, summaries and labels as rebuildable. Scope cache keys by source revision and content, redaction policy, window, model, prompt and decoding. Test invalidation on edits, deletion, permission changes and corrections. Deny stale access even on a cache hit.
+5. Keep model work outside SQLite. Preview eligible rows, selected fields, estimated tokens, destination and cost before execution. Bound time, rows, bytes and spend. Test cancellation and partial failure. Keep observations, model judgments and human corrections separate.
+6. For prevalence use a census or seeded whole-session probability sample with recorded inclusion weights and uncertainty. Ranked examples support discovery only. Regenerate offline reports from pinned queries, parameters, versions, membership and independently checked citations.
+
+Track storage and evidence in [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) and semantic quality in [#39](https://github.com/cercova-studios/sqlite-vec/issues/39). Keep SQLite as the native dependency boundary. DuckDB, Quail, external inference and OTLP collection remain optional and separately gated.
+
+## Historical findings
+
 [A2](https://github.com/cercova-studios/sqlite-vec/issues/43) accelerated two fixed summaries through native grouping. Returning individual rows to SQLite was slower than tuned SQL. Keep indexed SQL as the default. See the [datastore roadmap](Roadmap) and [#5](https://github.com/cercova-studios/sqlite-vec/issues/5) for integration gates.
 
 [Repeated writes #44](https://github.com/cercova-studios/sqlite-vec/issues/44) met the append budget. The default 1M ordered WAL run missed the 10 ms correction p95 limit at 12 ms. A separately measured passive checkpoint after the reader released its snapshot moved that work earlier. [Sustained writes #46](https://github.com/cercova-studios/sqlite-vec/issues/46) kept the WAL at 12.45 MiB with scheduled checkpoints between short readers. Pinned or overlapping readers reached 147.51 MiB under both policies. All latency gates passed. The 128 MiB storage gate failed. [Backpressure #49](https://github.com/cercova-studios/sqlite-vec/issues/49) held the WAL to 112.17 MiB with long readers. Request p95 reached 258.03 ms including retry and verification, above 250 ms.
@@ -18,7 +54,7 @@
 
 [A9 #55](https://github.com/cercova-studios/sqlite-vec/issues/55) reproduced a scripted retry investigation across plain SQLite, DuckDB and a scoped sqlite-vec host. All 976 initial failures and 26 displayed citations matched the source checks. In 1,200 synthetic runs, 461 of 742 unchanged retries recovered. The host reduced combined request and response size by 8% in MiniLM WordPieces. DuckDB had the lowest warm median. The graph witness fit its 4 KiB budget after limiting the graph to the cited run. [A9.1 #58](https://github.com/cercova-studios/sqlite-vec/issues/58) tested one blind agent per arm. All three returned the five counts and both citations within budget. A prepared view reduced request size. This small pilot cannot rank agent success.
 
-[A8 #57](https://github.com/cercova-studios/sqlite-vec/issues/57) found direct projection through an optional DuckDB reader faster than conversion for 20 queries on both tested Parquet files. Keep this dependency external. Start product work with a local SQLite retry report over explicitly scoped JSONL, verified evidence and no inferred labels.
+[A8 #57](https://github.com/cercova-studios/sqlite-vec/issues/57) found direct projection through an optional DuckDB reader faster than conversion for 20 queries on both tested Parquet files. Keep this dependency external. The initial product target was an explicitly scoped SQLite retry report using verified evidence and observed outcomes.
 
 ## What parity means
 
@@ -44,7 +80,7 @@ A1 is complete at 100K and 1M events. The scratch limit excluded 10M and 100M. A
 | [A8](https://github.com/cercova-studios/sqlite-vec/issues/57) | Which Parquet operations justify an optional reader? | Compare external conversion with projected local scans. Test type fidelity, damaged files, memory and binary size. Declare unsupported encodings. Defer remote access. |
 | [A9 #55](https://github.com/cercova-studios/sqlite-vec/issues/55) | Can an agent reproduce an investigation? | Compare the same task with plain SQLite, DuckDB and the proposed tools. Score correct conclusions, citation accuracy, tool calls, tokens, time, memory and cost. Retain counterexamples. |
 
-A7 and A9 can proceed on ordinary SQLite if the native experiments stop. Preserve the read-only retrieval CLI and MCP boundary. A separately authorized importer owns writes. An analytical tool must enforce scope before access and bound work, output and cancellation. Treat trace contents as untrusted data.
+Keep ordinary SQLite as the baseline for follow-ups to A7 and A9. Preserve the read-only retrieval CLI and MCP boundary. A separately authorized importer owns writes. An analytical tool must enforce scope before access and bound work, output and cancellation. Treat trace contents as untrusted data.
 
 ## Agent workflow to test
 
