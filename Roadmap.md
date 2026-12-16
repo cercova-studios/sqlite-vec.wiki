@@ -41,7 +41,7 @@ the storage engine.
 | P3: Expose existing strategies | Exact flat/L2 adapter; scoped ranking contracts; filtered-search profiling | Admit trusted HNSW/IVF/rescore only after resource/quality checks; profile shared HNSW metadata eligibility and test held-out selectivity/insertion orders. |
 | P4: Ingestion and safe writes | Isolated fresh-fixture writer, full task-only measurements, independent atomic source/FTS5/vec0 acceptance | Measure indexed writes; resolve integration dependencies; test schema/recovery/enrollment before explicitly opted-in public write tools. Read-only defaults stay intact. |
 | P5: Real proving workloads | Controlled/public retrieval evaluations and transactional fixtures | Integrate one real project and a task/dependency journey; measure relevance, recall, p50/p95, memory, update cost and agent outcomes under churn/concurrency. |
-| [Agent trace analytics](Trace-Analytics) | A1–A9 pilots complete. [A10 #60](https://github.com/cercova-studios/sqlite-vec/issues/60) tests authorized conversation evidence next. | Keep indexed SQL and one worker after [A5 stress tests](https://github.com/cercova-studios/sqlite-vec/issues/50) and [A6](https://github.com/cercova-studios/sqlite-vec/issues/51). Preserve the SQLite-only native dependency budget. |
+| [Agent trace analytics](Trace-Analytics) | A1–A11.4 pilots recorded. Automatic answers failed qualification in [A11.4](https://github.com/cercova-studios/sqlite-vec/issues/65). | Prioritize cross-session investigation, cited evidence and replayable offline reports. Keep indexed SQL, one worker and the SQLite-only native core. |
 
 The [Lance schema-isolation repair](Lance-Schema-Isolation) closes the attached
 metadata namespace finding. Collation, legacy build tracking, deterministic
@@ -275,7 +275,8 @@ These are existing defects/gaps, not changes made by the task writer prototype.
 
 ## P5 — Reusable proving workloads
 
-- [ ] Qualify source-backed windows in [A10 #60](https://github.com/cercova-studios/sqlite-vec/issues/60). Follow the [agent memory sequence](Trace-Analytics#from-traces-to-agent-memory) for A11 retrieval, A12 semantic execution and A13 reviewed memory. Keep inferred judgments separate from observed outcomes.
+- [x] Evaluate bounded source windows in [A10](https://github.com/cercova-studios/sqlite-vec/issues/60) and retrieval through [A11.4](https://github.com/cercova-studios/sqlite-vec/issues/65). Keep autonomous verification deferred.
+- [ ] Qualify the [cross-session investigation workflow](Trace-Analytics#product-priority) through CLI and MCP. Verify source citations and report replay under append and pagination. Keep retrieval optimization with [the search workstream](https://github.com/cercova-studios/sqlite-vec/issues/39).
 - [ ] Test optional continuous collection against manual replay before changing the writer lifecycle. Do not expand read-only MCP permissions.
 
 - [x] Run the [A1 trace baseline](https://github.com/cercova-studios/sqlite-vec/issues/42) independently of public writes. Record exact answer parity and costs per workload.

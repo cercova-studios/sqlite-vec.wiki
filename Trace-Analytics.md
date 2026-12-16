@@ -1,8 +1,25 @@
 # Agent trace analytics
 
+## Product priority
+
+Help an agent investigate a failure across Codex and Claude Code sessions, show the source events behind its conclusion and regenerate a local report. Keep indexed SQL, one worker, explicit imports and read-only metadata access. The host agent interprets the evidence. Keep automatic answers, inferred retry links and durable preference updates off the default path.
+
+The local Rust work in progress exposes four editable SQL examples through discovery. They cover tool health, confirmed errors, command exits and calls without results. Query export produces a bounded offline HTML page with the snapshot and replay arguments. SQL, bindings and selected values can be sensitive. A page is not a population estimate. Preserve explicit pagination, distinct unknowns and byte citations. This work has not shipped.
+
+### Next experiment · end-to-end investigation
+
+Extend [A9.1](https://github.com/cercova-studios/sqlite-vec/issues/58) with fresh, independently labeled tasks. Compare the current SQL-only workflow with discovery examples and query-page export on the same pinned inputs. Use both the CLI and MCP. Freeze the build, source bytes, allowed tools, task order, budgets and answer key in a separate issue before execution. Initial product regression tests are synthetic controls only.
+
+1. Import mixed-harness journals twice. Include duplicate IDs across runs, missing results, nonzero command exits and later appends. Require identical replay counts and no partial imports.
+2. Ask agents to identify affected tools and sessions, explain denominators and distinguish command exits from tool errors. Verify each cited event against independent source offsets and SHA-256. Count unknown outcomes separately.
+3. Export and regenerate a filtered, paginated report from saved arguments. Require identical ordered rows at a fixed snapshot. Reject changed snapshots and unauthorized reads. Test oversized pages, hostile values and cancellation.
+4. Measure completed investigations, wrong conclusions, missed failures, unsupported claims, calls, bytes, elapsed time and memory. Require no lost baseline successes, no unsupported claims, no scope leaks and exact citations. Evaluate approved real-project tasks separately before recommending deployment.
+
+Next, prioritize incremental collection reliability and session-level usage comparisons. Keep Codex cumulative snapshots separate from per-message Claude usage. Qualify optional continuous collection against manual import before enabling it. Use [the retrieval workstream](https://github.com/cercova-studios/sqlite-vec/issues/39) for ranking and inference budgets. Preserve scope, original order, stable IDs and source references through reranking. Test any integration on trace tasks separately. Isolate GPU workloads for latency claims.
+
 ## From traces to agent memory
 
-**Next decision in [A10 #60](https://github.com/cercova-studios/sqlite-vec/issues/60)** Can an agent reconstruct the evidence for an earlier decision from a bounded conversation window? Start with source verification. Defer model selection until retrieval has independent evidence.
+**Decision after [A11.4](https://github.com/cercova-studios/sqlite-vec/issues/65)** Keep source evidence available for review. Ranking quality alone cannot establish that the requested property is present. Defer A11.5 until a product task shows that autonomous verification is necessary.
 
 [Brad Morris’s article](https://x.com/bradwmorris/status/2132646780089299033) and [Covey](https://github.com/bradwmorris/covey-for-quail) motivate testing whether agents can choose relevant evidence at question time. [Quail](https://fsdatalab.github.io/blog/introducing-quail/) is an optional semantic execution comparator. None is a runtime requirement. The hypothesis can fail if early summaries are cheaper at equal accuracy or the original evidence cannot be accessed safely.
 
@@ -10,18 +27,16 @@
 
 The local Rust prototype imports Codex and Claude Code journals into a separate multi-session SQLite store. Its four read-only MCP tools expose metadata, citations, SQL and reports. Prompts, tool arguments and result bodies stay out of the database. A session is a run. Command exits, tool outcomes and retry relationships have different meanings. Missing evidence stays unknown. This is work in progress outside the published baseline. Pin a recoverable build before collecting new results.
 
-### Proposed experiments
+### Evidence decisions and deferred work
 
-These experiments have no results yet. A10 has a protocol in issue artifact 1. Open a separate issue and freeze the protocol for each subsequent experiment before execution. Keep the historical A1–A9 results below intact.
-
-| Stage | Compare | Decision |
+| Stage | Synthetic evidence | Decision |
 |---|---|---|
-| A10 · Source evidence | Metadata alone, bounded authorized conversation windows and an independent source reader on the same questions | Require exact citations, complete provenance and zero unauthorized disclosure. If windows omit necessary evidence, revise the mapping before indexing. |
-| A11 · Retrieval | Metadata SQL, FTS5, vectors and hybrid retrieval against an exhaustive scoped scan and a fixed summary baseline | At equal final token and time budgets, compare supporting-span recall, answer accuracy, wrong citations, abstentions, cold and warm p95, RSS and index cost. Show each lost case. Keep exhaustive fallback and select the cheapest qualifying path. |
-| A12 · Semantic execution | Deterministic rules, full eligible-set inference and selective batched inference over the same frozen rows | Test filtering, classification and extraction with fixed prompts, weights and decoding. Require independent labels and a held-out quality gate before trading coverage for fewer calls. Compare Quail separately only where input and output semantics match. |
-| A13 · Memory and replay | Fixed ingest-time summaries, query-time reconstruction and reviewed durable knowledge | Replay held-out questions about past decisions, repeated corrections and superseded instructions as of a fixed cutoff. Score correct answers with citations, stale answers, false attributions, abstentions, update cost and end-to-end latency. Reject any future leakage or automatic promotion of inferred preferences. |
+| [A10](https://github.com/cercova-studios/sqlite-vec/issues/60) | 48 exact pairs and 48 expected refusals | The bounded source reader passed its synthetic gate. Keep ordinary MCP metadata-only. |
+| [A11](https://github.com/cercova-studios/sqlite-vec/issues/61) and [A11.1](https://github.com/cercova-studios/sqlite-vec/issues/62) | Dense top five retained 72/72 supports on each panel. The calibrated MiniLM rule kept 15/72 in A11.1. | No automatic answer policy qualified. |
+| [A11.2](https://github.com/cercova-studios/sqlite-vec/issues/63) | Qwen picked 71/72 versus 68/72 for MiniLM on the same packets. Only 12 Qwen answers survived refusal. | Preserve candidate identity. A rank is not proof of support. |
+| [A11.3](https://github.com/cercova-studios/sqlite-vec/issues/64) and [A11.4](https://github.com/cercova-studios/sqlite-vec/issues/65) | On the fresh A11.3 panel the calibrated support check kept 7/72. On its replay the three A11.4 checks kept 0, 0 and 1. | Preserve the negative results. A11.4 reused A11.3 data. Treat overlapping GPU timings as provisional. |
 
-A11 depends on A10. Use A11 evidence before selecting candidates in A12. A13 can test deterministic retrieval after A11. Include model-assisted arms only after A12 qualifies. If an arm misses its gate, retain the simpler baseline and the smallest counterexample.
+A12 semantic execution remains conditional on a demonstrated need and independent labels. Compare deterministic rules, full inference and selective batching on identical eligible rows. A13 reviewed memory remains deferred. Evaluate corrections and superseded decisions at a fixed cutoff before testing persistence. No automatic preference promotion.
 
 ### Evidence and execution rules
 
