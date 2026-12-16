@@ -6,9 +6,11 @@ Help an agent investigate a failure across Codex and Claude Code sessions, show 
 
 The local Rust work in progress exposes four editable SQL examples through discovery. They cover tool health, confirmed errors, command exits and calls without results. Query export produces a bounded offline HTML page with the snapshot and replay arguments. SQL, bindings and selected values can be sensitive. A page is not a population estimate. Preserve explicit pagination, distinct unknowns and byte citations. This work has not shipped.
 
-### Next experiment · end-to-end investigation
+### End-to-end investigation
 
-Extend [A9.1](https://github.com/cercova-studios/sqlite-vec/issues/58) with fresh, independently labeled tasks. Compare the current SQL-only workflow with discovery examples and query-page export on the same pinned inputs. Use both the CLI and MCP. Freeze the build, source bytes, allowed tools, task order, budgets and answer key in a separate issue before execution. Initial product regression tests are synthetic controls only.
+[A9.2](https://github.com/cercova-studios/sqlite-vec/issues/66) extended [A9.1](https://github.com/cercova-studios/sqlite-vec/issues/58) with an independently labeled synthetic task. All four investigators matched the key and replayed their second page. Guided discovery and HTML export preserved baseline correctness but used more response bytes. Keep export optional. One task and one investigator per arm cannot establish generalization or a speed advantage.
+
+For further qualification, repeat the comparison on independent tasks and freeze the build, source bytes, tools, budgets and answer key before execution.
 
 1. Import mixed-harness journals twice. Include duplicate IDs across runs, missing results, nonzero command exits and later appends. Require identical replay counts and no partial imports.
 2. Ask agents to identify affected tools and sessions, explain denominators and distinguish command exits from tool errors. Verify each cited event against independent source offsets and SHA-256. Count unknown outcomes separately.

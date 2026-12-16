@@ -1,10 +1,8 @@
 # Reproducing experiments
 
-## Planned experiments
-
-- [End-to-end trace investigation](Trace-Analytics#product-priority) is planned. Freeze a separate protocol before collecting results.
-
 ## Completed experiments
+
+- [A9.2 independent trace investigations #66](https://github.com/cercova-studios/sqlite-vec/issues/66) compared CLI and MCP with and without guided discovery on one synthetic task. Artifact 1 records hashes, 2 contains synthetic replay files and 3 gives the decision and audit commands. The offline audit needs no product binary. A live replay requires matching local builds.
 
 - [A11.4 matched verification](https://github.com/cercova-studios/sqlite-vec/issues/65) uses the frozen [A11.3](https://github.com/cercova-studios/sqlite-vec/issues/64) packets. Artifact 3 gives the decision and restoration commands for both studies. Artifact 1 lists digests and 2 contains the replay.
 - [A11.2 matched ranking](https://github.com/cercova-studios/sqlite-vec/issues/63) and [A11.3 explicit support verification](https://github.com/cercova-studios/sqlite-vec/issues/64) each have hashes in artifact 1, replay parts 2–8 and the decision in 9. GPU timing overlapped another workload. Recheck latency in isolation.
