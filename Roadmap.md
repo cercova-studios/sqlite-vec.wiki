@@ -1,6 +1,6 @@
 # Roadmap: from search lab to reusable local datastore
 
-Updated 15 December 2026 for the [agent trace analytics track](Trace-Analytics).
+Updated 16 December 2026. The [trace analytics roadmap](Trace-Analytics#evidence-primitives) adds five proposed studies on execution lineage, evidence coverage, cost accounting, regrading and selective inference. Start with model-free recovery analysis. The two inference-related studies remain conditional.
 The [open queue](https://github.com/cercova-studios/sqlite-vec/issues/5) tracks current work.
 The original November snapshot is preserved in
 [TODO.md](https://github.com/cercova-studios/sqlite-vec/blob/af718775a9bdd649fe75666a483e22eac3d42854/TODO.md); completed slices and limitations are in

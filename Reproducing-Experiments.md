@@ -1,5 +1,12 @@
 # Reproducing experiments
 
+## Planned trace experiments
+
+Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`. Results and replay builds are pending.
+
+- Model-free investigation — [A9.3 #73](https://github.com/cercova-studios/sqlite-vec/issues/73) lineage, [A9.4 #74](https://github.com/cercova-studios/sqlite-vec/issues/74) evidence windows and [A9.5 #75](https://github.com/cercova-studios/sqlite-vec/issues/75) execution receipts.
+- Conditional on a demonstrated need and independent labels — [A12.1 #76](https://github.com/cercova-studios/sqlite-vec/issues/76) regrading and [A12.2 #77](https://github.com/cercova-studios/sqlite-vec/issues/77) selective predicates.
+
 ## Completed experiments
 
 - [A9.2 independent trace investigations #66](https://github.com/cercova-studios/sqlite-vec/issues/66) compared CLI and MCP with and without guided discovery on one synthetic task. Artifact 1 records hashes, 2 contains synthetic replay files and 3 gives the decision and audit commands. The offline audit needs no product binary. A live replay requires matching local builds.

@@ -19,6 +19,28 @@ For further qualification, repeat the comparison on independent tasks and freeze
 
 Next, prioritize incremental collection reliability and session-level usage comparisons. Keep Codex cumulative snapshots separate from per-message Claude usage. Qualify optional continuous collection against manual import before enabling it. Use [the retrieval workstream](https://github.com/cercova-studios/sqlite-vec/issues/39) for ranking and inference budgets. Preserve scope, original order, stable IDs and source references through reranking. Test any integration on trace tasks separately. Isolate GPU workloads for latency claims.
 
+## Evidence primitives
+
+**Planned experiments.** Start with one investigation. Which failed calls did an agent repeat unchanged without gathering new diagnostic evidence? Of those, how many recovered, and what token usage can we account for?
+
+Count each original failed call once. Require explicit retry links and matching requests for the unchanged-retry cohort. Report unlinked calls, incomplete histories and unknown usage separately. A missing diagnostic event in a partial record cannot establish that the agent gathered no evidence. Use a census or a weighted sample of whole sessions for rates. Ranked examples illustrate findings.
+
+| Order | Experiment | What would justify the primitive? |
+|---|---|---|
+| 1 | [A9.3 #73](https://github.com/cercova-studios/sqlite-vec/issues/73) · Execution lineage | Reconstruct explicit links and the configuration in force at each event without crossing branches, sessions or sibling trajectories. Compare indexed SQL with a derived edge view and DuckDB. |
+| 2 | [A9.4 #74](https://github.com/cercova-studios/sqlite-vec/issues/74) · Evidence windows | Preserve ordered citations and identify coverage gaps under byte limits. Verify ranges independently, including a later repair outside the first window. |
+| 3 | [A9.5 #75](https://github.com/cercova-studios/sqlite-vec/issues/75) · Execution receipts | Reconcile estimated and actual work, recovery denominators and usage against an independent reader. Measure profiling overhead and distinguish incomplete totals. |
+| 4 | [A12.1 #76](https://github.com/cercova-studios/sqlite-vec/issues/76) · Judgment reuse | Match clean recomputation after appends, corrections and policy changes. Retain earlier scores when a new verifier regrades the same evidence. |
+| 5 | [A12.2 #77](https://github.com/cercova-studios/sqlite-vec/issues/77) · Selective predicates | Compare rules, full inference and guarded batches against blind labels. Measure cache savings separately. Test SQL null handling and exact candidate identity before evaluating model quality. |
+
+[Datastore work #5](https://github.com/cercova-studios/sqlite-vec/issues/5) owns the first three model-free studies alongside incremental import and usage checks. [Quail work #39](https://github.com/cercova-studios/sqlite-vec/issues/39) owns the last two. Keep A12 deferred until a real workflow demonstrates a gap in rules and independent labels exist. A12.1 uses recorded judgments. A12.2 requires a separate inference budget and approval. Keep automatic answers and durable memory outside this decision.
+
+### Evidence boundaries
+
+Borrow [Harbor’s trajectory identities](https://github.com/harbor-framework/harbor/blob/main/src/harbor/models/trajectories/trajectory.py) and [independent verification](https://docs.harborframework.com/tasks/separate-verifier). A single trial may contain several trajectories and simulation episodes. Preserve their distinct IDs and explicit links. Keep the experimental outcome, investigator score and [AutoFA-style behavioral verdict](https://github.com/NVIDIA/AutoFA/blob/main/docs/modular-detectors.md) separate. A failed experiment can support a correct diagnosis. A behavioral association alone cannot establish a cause.
+
+Use scoped, ordered evidence from a pinned snapshot. Keep the original bytes or an approved immutable fixture for replay. A digest can detect changes but cannot prove completeness. Coordinate with [artifact identity #69](https://github.com/cercova-studios/sqlite-vec/issues/69), [missing observations #71](https://github.com/cercova-studios/sqlite-vec/issues/71) and [temporal drift #72](https://github.com/cercova-studios/sqlite-vec/issues/72). Keep all new execution in optional host experiments. No new SQL syntax, native dependency or MCP payload access is assumed.
+
 ## From traces to agent memory
 
 **Decision after [A11.4](https://github.com/cercova-studios/sqlite-vec/issues/65)** Keep source evidence available for review. Ranking quality alone cannot establish that the requested property is present. Defer A11.5 until a product task shows that autonomous verification is necessary.
