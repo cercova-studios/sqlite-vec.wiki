@@ -6,10 +6,12 @@ Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue 
 
 For #73 and #74, read the [identity, cutoff and recovery rules](Trace-Analytics#evidence-identity-cutoff-and-recovery) before freezing the oracle. Record the artifact version and hash with the input manifest. Replay each verified source prefix before comparing links or packets.
 
-- Model-free investigation — [A9.3 #73](https://github.com/cercova-studios/sqlite-vec/issues/73) lineage, [A9.4 #74](https://github.com/cercova-studios/sqlite-vec/issues/74) evidence windows and [A9.5 #75](https://github.com/cercova-studios/sqlite-vec/issues/75) execution receipts.
+- Model-free investigation — [A9.3 #73](https://github.com/cercova-studios/sqlite-vec/issues/73) lineage and [A9.4 #74](https://github.com/cercova-studios/sqlite-vec/issues/74) evidence windows.
 - Conditional on a demonstrated need and independent labels — [A12.1 #76](https://github.com/cercova-studios/sqlite-vec/issues/76) regrading and [A12.2 #77](https://github.com/cercova-studios/sqlite-vec/issues/77) selective predicates.
 
 ## Completed experiments
+
+- [A9.5 execution receipts #75](https://github.com/cercova-studios/sqlite-vec/issues/75) passed both 10% overhead limits for the experimental SQLite host on frozen lineage and static packets. Use the [replay bundle](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/2) and [measurements and audit](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/3). The timing excludes window selection, guard checks and durable writes.
 
 - [A9.2 independent trace investigations #66](https://github.com/cercova-studios/sqlite-vec/issues/66) compared CLI and MCP with and without guided discovery on one synthetic task. Artifact 1 records hashes, 2 contains synthetic replay files and 3 gives the decision and audit commands. The offline audit needs no product binary. A live replay requires matching local builds.
 
