@@ -4,6 +4,8 @@
 
 Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`. Results and replay builds are pending.
 
+For #73 and #74, read the [identity, cutoff and recovery rules](Trace-Analytics#evidence-identity-cutoff-and-recovery) before freezing the oracle. Record the artifact version and hash with the input manifest. Replay each verified source prefix before comparing links or packets.
+
 - Model-free investigation — [A9.3 #73](https://github.com/cercova-studios/sqlite-vec/issues/73) lineage, [A9.4 #74](https://github.com/cercova-studios/sqlite-vec/issues/74) evidence windows and [A9.5 #75](https://github.com/cercova-studios/sqlite-vec/issues/75) execution receipts.
 - Conditional on a demonstrated need and independent labels — [A12.1 #76](https://github.com/cercova-studios/sqlite-vec/issues/76) regrading and [A12.2 #77](https://github.com/cercova-studios/sqlite-vec/issues/77) selective predicates.
 

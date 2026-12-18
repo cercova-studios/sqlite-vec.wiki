@@ -35,6 +35,17 @@ Count each original failed call once. Require explicit retry links and matching 
 
 [Datastore work #5](https://github.com/cercova-studios/sqlite-vec/issues/5) owns the first three model-free studies alongside incremental import and usage checks. [Quail work #39](https://github.com/cercova-studios/sqlite-vec/issues/39) owns the last two. Keep A12 deferred until a real workflow demonstrates a gap in rules and independent labels exist. A12.1 uses recorded judgments. A12.2 requires a separate inference budget and approval. Keep automatic answers and durable memory outside this decision.
 
+### Evidence identity, cutoff and recovery
+
+Use these rules for [A9.3 lineage](https://github.com/cercova-studios/sqlite-vec/issues/73) and [A9.4 windows](https://github.com/cercova-studios/sqlite-vec/issues/74). They define acceptance criteria for the planned experiments.
+
+1. **Identify observations.** Within one snapshot use `(scope, snapshot, run, event ID)`. Across snapshots or rebuilds, recheck authorized scope, harness, session, source byte offset, length and digest, then identify the specific observation within the record by kind and position. Local IDs may change or repeat. A shared byte range alone cannot identify an observation.
+2. **Freeze the cutoff.** For each source, record its harness, session, import format/version, byte length through the last eligible complete record and SHA-256 of that prefix. Use availability order. Retain the authorized bytes for replay. Reject mismatched prefixes and boundaries inside records. Admit all observations from a record together before deriving links. Use the existing importer on verified prefixes as the reference. Filtering the latest links by ID or timestamp cannot restore a revoked link.
+3. **Separate coverage from outcome.** A complete packet can leave status `unknown`. Keep `ok`, `error` and `unknown` separate from coverage. A failed child establishes only the child failure. Require independent evidence for the parent outcome. Missing or truncated required evidence blocks a negative claim.
+4. **Verify recovery.** Require an explicit link from a corrective attempt to the original failure and verified success of that attempt by the cutoff. Otherwise abstain. A later success, similar arguments or parent success alone cannot establish recovery. For the unchanged-retry cohort also require matching requests and count each original failure once.
+
+**Example.** A parent dispatches a command that fails. The parent output and the command receipt share one line. Preserve four event IDs and count three distinct source ranges. Measure serialized packet bytes separately. An unrelated success leaves recovery unknown. A duplicate completion can invalidate the link at a later cutoff. Rebuild the earlier prefix to recover the earlier association.
+
 ### Evidence boundaries
 
 Borrow [Harbor’s trajectory identities](https://github.com/harbor-framework/harbor/blob/main/src/harbor/models/trajectories/trajectory.py) and [independent verification](https://docs.harborframework.com/tasks/separate-verifier). A single trial may contain several trajectories and simulation episodes. Preserve their distinct IDs and explicit links. Keep the experimental outcome, investigator score and [AutoFA-style behavioral verdict](https://github.com/NVIDIA/AutoFA/blob/main/docs/modular-detectors.md) separate. A failed experiment can support a correct diagnosis. A behavioral association alone cannot establish a cause.
