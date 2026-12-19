@@ -21,7 +21,7 @@ Next, prioritize incremental collection reliability and session-level usage comp
 
 ## Evidence primitives
 
-**Planned experiments.** Start with one investigation. Which failed calls did an agent repeat unchanged without gathering new diagnostic evidence? Of those, how many recovered, and what token usage can we account for?
+Start with one investigation. Which failed calls did an agent repeat unchanged without gathering new diagnostic evidence? Of those, how many recovered, and what token usage can we account for?
 
 Count each original failed call once. Require explicit retry links and matching requests for the unchanged-retry cohort. Report unlinked calls, incomplete histories and unknown usage separately. A missing diagnostic event in a partial record cannot establish that the agent gathered no evidence. Use a census or a weighted sample of whole sessions for rates. Ranked examples illustrate findings.
 
@@ -35,9 +35,24 @@ Count each original failed call once. Require explicit retry links and matching 
 
 [Datastore work #5](https://github.com/cercova-studios/sqlite-vec/issues/5) owns the first three model-free studies alongside incremental import and usage checks. [Quail work #39](https://github.com/cercova-studios/sqlite-vec/issues/39) owns the last two. Keep A12 deferred until a real workflow demonstrates a gap in rules and independent labels exist. A12.1 uses recorded judgments. A12.2 requires a separate inference budget and approval. Keep automatic answers and durable memory outside this decision.
 
+### Guarded evidence windows
+
+[A9.4 #74](https://github.com/cercova-studios/sqlite-vec/issues/74) qualifies the checked reader for indexed and legacy v4 stores and direct citation delivery for requests that fit. The [synthetic results and replay](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/6) describe local release builds. Qualification does not imply release.
+
+Use a checked window to inspect coverage, omitted ranges and outcomes. Use `trace-store cite` when the client needs complete ordered citations. It validates the window in Rust before returning the citation document. Missing or truncated evidence blocks direct delivery. The synthetic child failure left parent status and recovery unknown.
+
+| Synthetic journey at 1 KiB | Bytes counted | Decision |
+|---|---:|---|
+| Direct JSONL | 48 argv + 145 input + 488 output = **681** | Qualified for requests that fit, including both newlines. Longer paths count. |
+| Compact MCP with client projection | 144 outer request + 738 exchange + 487 final = **1,369** | **Open.** The full journey exceeds the budget by 345 bytes. |
+
+The reader rechecks evidence on every request. Legacy stores need no migration. A cold read builds an in-memory index of record positions. Writes and eviction can repeat that cost. Bounding the index by memory fixed repeated eviction across nine synthetic sessions. Warm MCP p95 fell from 1.373 / 1.347 ms to 0.117 / 0.121 ms across two runs. Peak MCP memory grew at most 6.4% over fetch in the 5,000-pair controls.
+
+Keep #74 open until the same investigations fit the cumulative MCP budget with exact citations and mandatory validation. Count all messages, framing, retries, continuations and final delivery. Record refusals, startup and discovery separately. Repeat at 1, 4 and 16 KiB.
+
 ### Evidence identity, cutoff and recovery
 
-Use these rules for [A9.3 lineage](https://github.com/cercova-studios/sqlite-vec/issues/73) and [A9.4 windows](https://github.com/cercova-studios/sqlite-vec/issues/74). They define acceptance criteria for the planned experiments.
+Use these rules for [A9.3 lineage](https://github.com/cercova-studios/sqlite-vec/issues/73) and [A9.4 windows](https://github.com/cercova-studios/sqlite-vec/issues/74).
 
 1. **Identify observations.** Within one snapshot use `(scope, snapshot, run, event ID)`. Across snapshots or rebuilds, recheck authorized scope, harness, session, source byte offset, length and digest, then identify the specific observation within the record by kind and position. Local IDs may change or repeat. A shared byte range alone cannot identify an observation.
 2. **Freeze the cutoff.** For each source, record its harness, session, import format/version, byte length through the last eligible complete record and SHA-256 of that prefix. Use availability order. Retain the authorized bytes for replay. Reject mismatched prefixes and boundaries inside records. Admit all observations from a record together before deriving links. Use the existing importer on verified prefixes as the reference. Filtering the latest links by ID or timestamp cannot restore a revoked link.

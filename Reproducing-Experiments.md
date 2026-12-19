@@ -1,8 +1,21 @@
 # Reproducing experiments
 
-## Planned trace experiments
+## Trace experiments
 
-Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`. Results and replay builds are pending.
+Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`.
+
+### A9.4 guarded windows
+
+The [qualification decision](Trace-Analytics#guarded-evidence-windows) covers the mandatory reader and direct citation delivery. [Issue #74](https://github.com/cercova-studios/sqlite-vec/issues/74) remains open for the cumulative 1 KiB MCP budget. Use [artifact 6](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/6) for the synthetic fixture, build hashes, direct replay commands and raw paired samples. Artifact 5 covers the earlier pilot.
+
+```sh
+gh issue artifact download 74 6 -R cercova-studios/sqlite-vec -O windows.md
+shasum -a 256 windows.md
+```
+
+Expect SHA-256 `0917cbd34928a4cf8c4c4def51e32bb00834e2db0fb560048b90236782123f65`. The direct replay should return the same 487-byte citation document. Include actual argument lengths and framing when comparing total bytes.
+
+### Related experiments
 
 For #73 and #74, read the [identity, cutoff and recovery rules](Trace-Analytics#evidence-identity-cutoff-and-recovery) before freezing the oracle. Record the artifact version and hash with the input manifest. Replay each verified source prefix before comparing links or packets.
 
