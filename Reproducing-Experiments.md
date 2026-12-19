@@ -24,6 +24,14 @@ For #73 and #74, read the [identity, cutoff and recovery rules](Trace-Analytics#
 
 ## Completed experiments
 
+The following search experiments used [9de54f4](https://github.com/cercova-studios/sqlite-vec/tree/9de54f401c8d223aeb258c181b2b136d0add7393). They left the runtime defaults unchanged.
+
+| Experiment | Result | Reproduction |
+| --- | --- | --- |
+| [E1 · Shared hybrid eligibility #83](https://github.com/cercova-studios/sqlite-vec/issues/83) | Sharing eligible IDs reduced the geometric mean of cell p95s by 7.52% on synthetic data, below the 10% target. | [Harness](https://github.com/cercova-studios/sqlite-vec/issues/83/artifacts/3) · [Repeat measurements](https://github.com/cercova-studios/sqlite-vec/issues/83/artifacts/5) |
+| [E2 · Exact search by eligible row count #84](https://github.com/cercova-studios/sqlite-vec/issues/84) | Fixed flat `MATCH` with scalar fallback on cutoff ties beat the adaptive policy overall. The policy also exceeded the per-cell regression limit. | [Harness](https://github.com/cercova-studios/sqlite-vec/issues/84/artifacts/3) · [Repeat measurements](https://github.com/cercova-studios/sqlite-vec/issues/84/artifacts/5) |
+| [E2.1 · Rust adapter qualification #86](https://github.com/cercova-studios/sqlite-vec/issues/86) | Guarded `MATCH` reduced warm p95 by 36.85% across cells. All three methods agreed, but two queries failed the independent float64 ordering check. See [strict retrieval #68](https://github.com/cercova-studios/sqlite-vec/issues/68). | [Replay and offline analysis](https://github.com/cercova-studios/sqlite-vec/issues/86/artifacts/7) · [Counterexamples](https://github.com/cercova-studios/sqlite-vec/issues/86/artifacts/6) · [Results](https://github.com/cercova-studios/sqlite-vec/issues/86/artifacts/8) |
+
 - [A9.5 execution receipts #75](https://github.com/cercova-studios/sqlite-vec/issues/75) passed both 10% overhead limits for the experimental SQLite host on frozen lineage and static packets. Use the [replay bundle](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/2) and [measurements and audit](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/3). The timing excludes window selection, guard checks and durable writes.
 
 - [A9.2 independent trace investigations #66](https://github.com/cercova-studios/sqlite-vec/issues/66) compared CLI and MCP with and without guided discovery on one synthetic task. Artifact 1 records hashes, 2 contains synthetic replay files and 3 gives the decision and audit commands. The offline audit needs no product binary. A live replay requires matching local builds.
