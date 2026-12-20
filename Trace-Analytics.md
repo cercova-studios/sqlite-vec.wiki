@@ -35,6 +35,19 @@ Count each original failed call once. Require explicit retry links and matching 
 
 [Datastore work #5](https://github.com/cercova-studios/sqlite-vec/issues/5) owns the first three model-free studies alongside incremental import and usage checks. [Quail work #39](https://github.com/cercova-studios/sqlite-vec/issues/39) owns the last two. Keep A12 deferred until a real workflow demonstrates a gap in rules and independent labels exist. A12.1 uses recorded judgments. A12.2 requires a separate inference budget and approval. Keep automatic answers and durable memory outside this decision.
 
+### Recovery and diagnostic novelty
+
+The [multi-session discovery study](https://github.com/cercova-studios/sqlite-vec/issues/95) found 60 failed Codex commands and 14 Claude Code tool errors across five real sessions. Two follow-ups reused those failures. Both reached the same decision about automation. Keep the evidence visible and abstain when a required link is missing.
+
+| Question | Observation | Supported conclusion |
+|---|---|---|
+| [Did the operation recover?](https://github.com/cercova-studios/sqlite-vec/issues/97/artifacts/2) | Every failure had a later success. One known Claude Code operation had a verified prerequisite read, a changed write request and a confirmed result on the same target. | One operation-level correction, 73 unknown. No explicit retry recovery established. All 15 earlier cutoffs and 11 mutations withheld confirmation. |
+| [Did the agent gather new diagnostics?](https://github.com/cercova-studios/sqlite-vec/issues/98/artifacts/2) | Eight Codex command matches and one Claude Code tool match. Seven intervals had completed activity. The reader could not establish a diagnostic target for any of the nine. | All nine unknown. The 65 unmatched failures have no comparison interval. The changed write above falls outside this cohort. |
+
+The same-target read in the changed-request case was the first observed in the visible lineage. It cannot establish prior ignorance or whole-task success. The case informed the rule, so it provides no held-out accuracy estimate.
+
+Before evaluating automatic detectors, hold out entire sessions from each harness. Independently label corrective links, targets and outcomes. Include failed corrections, missing observations, duplicate output, changed output and unrelated successes. Keep #76 and #77 deferred until the labels and a concrete need for semantic evaluation exist.
+
 ### Guarded evidence windows
 
 [A9.4 #74](https://github.com/cercova-studios/sqlite-vec/issues/74) qualifies the checked reader for indexed and legacy v4 stores and direct citation delivery for requests that fit. The [synthetic results and replay](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/6) describe local release builds. Qualification does not imply release.

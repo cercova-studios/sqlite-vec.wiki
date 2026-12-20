@@ -4,6 +4,10 @@
 
 Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`.
 
+### Verify recovery and diagnostic novelty
+
+The [P0 decision](Trace-Analytics#recovery-and-diagnostic-novelty) uses the same five private prefixes as #95. Use the [recovery protocol](https://github.com/cercova-studios/sqlite-vec/issues/97/artifacts/1) and [results](https://github.com/cercova-studios/sqlite-vec/issues/97/artifacts/2) to distinguish explicit retries from operation corrections. Use the [novelty protocol](https://github.com/cercova-studios/sqlite-vec/issues/98/artifacts/1) and [results](https://github.com/cercova-studios/sqlite-vec/issues/98/artifacts/2) to distinguish activity from relevant new evidence. Python, indexed SQLite and DuckDB agreed on temporal controls at six cutoffs. The reports include aggregate counts and the SQL control. Exact replay requires the retained private inputs.
+
 ### Find failures across real sessions
 
 [Issue 95](https://github.com/cercova-studios/sqlite-vec/issues/95) compares a targeted JSONL scan with trace-store when failure locations are unknown. The [protocol](https://github.com/cercova-studios/sqlite-vec/issues/95/artifacts/1) and [aggregate results](https://github.com/cercova-studios/sqlite-vec/issues/95/artifacts/2) cover five real sessions. Both found 74 failures. The common source verifier supported one operation-level recovery on the development cohort. The private inputs are excluded from the public record.
