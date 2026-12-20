@@ -115,7 +115,7 @@ The [first controlled holdout](https://github.com/cercova-studios/sqlite-vec/iss
 
 The [fresh holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/6) covered seven relative and four absolute relevant reads. Four working directories contained spaces. The paired Claude Code controls matched 8/8 before and after. Both readers excluded unrelated reads. A session counted as exact only when the repeat, ordered citations and status all matched.
 
-[Draft PR #106](https://github.com/cercova-studios/sqlite-vec/pull/106) promotes the optional Codex target declaration and local file URI fix for review on top of [#87](https://github.com/cercova-studios/sqlite-vec/pull/87). The [promotion replay](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/7) at `a896b8a` reproduced all 32 controlled reports and independent labels. No new sessions were collected. None of 46 altered URI cases produced a false match.
+[PR #106](https://github.com/cercova-studios/sqlite-vec/pull/106) promotes the optional Codex target declaration and local file URI fix for review on top of [#87](https://github.com/cercova-studios/sqlite-vec/pull/87). The [promotion replay](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/7) at `a896b8a` reproduced all 32 controlled reports and independent labels. No new sessions were collected. None of 46 altered URI cases produced a false match.
 
 **Natural-session validation remains open on [#100](https://github.com/cercova-studios/sqlite-vec/issues/100).** Evaluate unseen sessions from both harnesses independently, without controller-supplied corrective links.
 
