@@ -101,6 +101,20 @@ Borrow [Harbor’s trajectory identities](https://github.com/harbor-framework/ha
 
 Use scoped, ordered evidence from a pinned snapshot. Keep the original bytes or an approved immutable fixture for replay. A digest can detect changes but cannot prove completeness. Coordinate with [artifact identity #69](https://github.com/cercova-studios/sqlite-vec/issues/69), [missing observations #71](https://github.com/cercova-studios/sqlite-vec/issues/71) and [temporal drift #72](https://github.com/cercova-studios/sqlite-vec/issues/72). Keep all new execution in optional host experiments. No new SQL syntax, native dependency or MCP payload access is assumed.
 
+### Opaque Codex target declarations
+
+For a compound Codex command without a parsed target, the experimental `trace-store boundary --target ABS` helper emits the call marker and a declaration tied to that invocation. The reader can then cite intervening reads of that target before the same command repeats. The declaration records the producer's claim. It cannot authenticate filesystem access or prove recovery.
+
+The [first controlled holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/4) exposed a working-directory mismatch. Codex recorded a local file URI. The reader expected a POSIX path and missed all three relative reads. Local commit `1ac20af` resolves local file URIs before matching simple relative paths.
+
+| Codex comparison | Before | After |
+|---|---:|---:|
+| Original cases, regression replay | 5/8 exact | 8/8 exact |
+| Fresh independently labeled cases | 4/8 exact | 8/8 exact |
+| Relevant reads in fresh cases | 4/11 | 11/11 |
+
+The [fresh holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/6) covered seven relative and four absolute relevant reads. Four working directories contained spaces. The paired Claude Code controls matched 8/8 before and after. Both readers excluded unrelated reads. A session counted as exact only when the repeat, ordered citations and status all matched. The change remains local. Natural-session validation remains open.
+
 ## From traces to agent memory
 
 **Decision after [A11.4](https://github.com/cercova-studios/sqlite-vec/issues/65)** Keep source evidence available for review. Ranking quality alone cannot establish that the requested property is present. Defer A11.5 until a product task shows that autonomous verification is necessary.
