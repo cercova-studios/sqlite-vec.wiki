@@ -4,6 +4,10 @@
 
 Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`.
 
+### Investigate a known tool call
+
+[Issue 94](https://github.com/cercova-studios/sqlite-vec/issues/94) compares trace-store, CASS view, Sessionlog with a source read, and a direct journal read on 24 synthetic Codex and Claude Code cases. The [protocol and harness](https://github.com/cercova-studios/sqlite-vec/issues/94/artifacts/1) start from a known call. The [results and samples](https://github.com/cercova-studios/sqlite-vec/issues/94/artifacts/2) cover cited answers, context, calls, latency and peak memory. All four workflows answered every case correctly. Trace-store returned the fewest tokens. The direct read was fastest. The comparison excludes discovery and positive recovery cases.
+
 ### A9.4 guarded windows
 
 The [qualification decision](Trace-Analytics#guarded-evidence-windows) covers the mandatory reader and direct citation delivery. Use [artifact 6](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/6) for the synthetic fixture, build hashes, direct replay commands and raw paired samples. Artifact 5 covers the earlier pilot.
