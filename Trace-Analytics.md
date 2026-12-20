@@ -105,7 +105,7 @@ Use scoped, ordered evidence from a pinned snapshot. Keep the original bytes or 
 
 For a compound Codex command without a parsed target, the experimental `trace-store boundary --target ABS` helper emits the call marker and a declaration tied to that invocation. The reader can then cite intervening reads of that target before the same command repeats. The declaration records the producer's claim. It cannot authenticate filesystem access or prove recovery.
 
-The [first controlled holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/4) exposed a working-directory mismatch. Codex recorded a local file URI. The reader expected a POSIX path and missed all three relative reads. Local commit `1ac20af` resolves local file URIs before matching simple relative paths.
+The [first controlled holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/4) exposed a working-directory mismatch. Codex recorded a local file URI. The reader expected a POSIX path and missed all three relative reads. The fix first tested at `1ac20af` resolves local file URIs before matching simple relative paths.
 
 | Codex comparison | Before | After |
 |---|---:|---:|
@@ -113,7 +113,11 @@ The [first controlled holdout](https://github.com/cercova-studios/sqlite-vec/iss
 | Fresh independently labeled cases | 4/8 exact | 8/8 exact |
 | Relevant reads in fresh cases | 4/11 | 11/11 |
 
-The [fresh holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/6) covered seven relative and four absolute relevant reads. Four working directories contained spaces. The paired Claude Code controls matched 8/8 before and after. Both readers excluded unrelated reads. A session counted as exact only when the repeat, ordered citations and status all matched. The change remains local. Natural-session validation remains open.
+The [fresh holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/6) covered seven relative and four absolute relevant reads. Four working directories contained spaces. The paired Claude Code controls matched 8/8 before and after. Both readers excluded unrelated reads. A session counted as exact only when the repeat, ordered citations and status all matched.
+
+[Draft PR #106](https://github.com/cercova-studios/sqlite-vec/pull/106) promotes the optional Codex target declaration and local file URI fix for review on top of [#87](https://github.com/cercova-studios/sqlite-vec/pull/87). The [promotion replay](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/7) at `a896b8a` reproduced all 32 controlled reports and independent labels. No new sessions were collected. None of 46 altered URI cases produced a false match.
+
+**Natural-session validation remains open on [#100](https://github.com/cercova-studios/sqlite-vec/issues/100).** Evaluate unseen sessions from both harnesses independently, without controller-supplied corrective links.
 
 ## From traces to agent memory
 
