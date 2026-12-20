@@ -4,6 +4,10 @@
 
 Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`.
 
+### Check the controlled CLI holdout
+
+[Study #100](https://github.com/cercova-studios/sqlite-vec/issues/100) tested eight paired designs on fresh Codex and Claude Code CLI sessions. See the [frozen protocol](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/1) and [controlled cases, sealed predictions and score check](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/2). The public script recomputes the scores. The native journals and binaries remain local. See [scope and open natural-session validation](Trace-Analytics#controlled-cli-holdout).
+
 ### Verify recovery and diagnostic novelty
 
 The [P0 decision](Trace-Analytics#recovery-and-diagnostic-novelty) uses the same five private prefixes as #95. Use the [recovery protocol](https://github.com/cercova-studios/sqlite-vec/issues/97/artifacts/1) and [results](https://github.com/cercova-studios/sqlite-vec/issues/97/artifacts/2) to distinguish explicit retries from operation corrections. Use the [novelty protocol](https://github.com/cercova-studios/sqlite-vec/issues/98/artifacts/1) and [results](https://github.com/cercova-studios/sqlite-vec/issues/98/artifacts/2) to distinguish activity from relevant new evidence. Python, indexed SQLite and DuckDB agreed on temporal controls at six cutoffs. The reports include aggregate counts and the SQL control. Exact replay requires the retained private inputs.

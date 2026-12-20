@@ -46,7 +46,17 @@ The [multi-session discovery study](https://github.com/cercova-studios/sqlite-ve
 
 The same-target read in the changed-request case was the first observed in the visible lineage. It cannot establish prior ignorance or whole-task success. The case informed the rule, so it provides no held-out accuracy estimate.
 
-Before evaluating automatic detectors, hold out entire sessions from each harness. Independently label corrective links, targets and outcomes. Include failed corrections, missing observations, duplicate output, changed output and unrelated successes. Keep #76 and #77 deferred until the labels and a concrete need for semantic evaluation exist.
+### Controlled CLI holdout
+
+[Study #100](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/2) ran eight independently prelabelled designs through each CLI. Both CLIs made real file reads in fresh workspaces under a scripted local controller. The scoring session sealed its predictions before opening the labels. All 16 sessions matched the expected repeat index, ordered related reads, supported correction and interval coverage.
+
+| Evidence | Per harness | Scope |
+|---|---|---|
+| Corrective links | Five supported corrections among six declared links | The external ledger supplied intent. One linked attempt failed. One successful repeat lacked a link. |
+| Target identity | Five related reads in four intervals | The Rust reader matched fixture paths and excluded unrelated reads with identical content. Explicit Codex target markers were outside this test. |
+| Coverage | Seven complete intervals and one unknown | An external inventory verified the expected calls and results. Three complete intervals contained no related read. |
+
+The earlier natural-session findings stand. All available top-level sessions were already in development. **Natural-session validation remains open.** Hold out whole new sessions from both harnesses before inspection. Independently label intent, targets, missing observations and outcomes. Require supported positive and negative cases in both harnesses. Keep #76 and #77 deferred pending that evidence and a concrete semantic need.
 
 ### Guarded evidence windows
 
