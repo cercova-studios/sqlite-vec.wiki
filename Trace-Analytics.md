@@ -48,7 +48,18 @@ Use a checked window to inspect coverage, omitted ranges and outcomes. Use `trac
 
 The reader rechecks evidence on every request. Legacy stores need no migration. A cold read builds an in-memory index of record positions. Writes and eviction can repeat that cost. Bounding the index by memory fixed repeated eviction across nine synthetic sessions. Warm MCP p95 fell from 1.373 / 1.347 ms to 0.117 / 0.121 ms across two runs. Peak MCP memory grew at most 6.4% over fetch in the 5,000-pair controls.
 
-Keep #74 open until the same investigations fit the cumulative MCP budget with exact citations and mandatory validation. Count all messages, framing, retries, continuations and final delivery. Record refusals, startup and discovery separately. Repeat at 1, 4 and 16 KiB.
+#### Opt-in packed MCP
+
+[Draft PR #92](https://github.com/cercova-studios/sqlite-vec/pull/92) builds on [#87](https://github.com/cercova-studios/sqlite-vec/pull/87). It promotes `trace_cite` v2 for review. The default window stays unchanged. On trusted dedicated stdio, v2 counts the packed investigation, every framed exchange including metadata and newlines, and the packed delivery. The client restores exact JSON locally. Use the checked window for partial coverage or journal metadata.
+
+| Modern MCP at 1 KiB | Investigations | Packed total | Warm p95 in µs, two runs | Projected total with JSON endpoints |
+|---|---:|---:|---:|---:|
+| Codex | 2 | 874–904 B | 151.9 / 166.4 | 1,441–1,566 B |
+| Claude Code | 24 | 730–770 B | 128.8 / 123.8 | 1,105–1,149 B |
+
+Across six pinned prefixes and 1, 4 and 16 KiB caps, all 78 requests and 6,240 warm packed deliveries matched exactly. The largest p95 increase over compact was 3.09%. Peak server RSS increased at most 1.13%. These repeats cover 26 distinct investigations. [Artifact 7](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/7) records both runs and the guard checks.
+
+**Keep #74 open for 1 KiB canonical JSON on modern MCP.** Both canonical clients refused every case at 1 KiB. The projected column replaces the packed endpoints with JSON while keeping the same RPC frames. To close, replay with actual canonical endpoints and mandatory validation. Count all framing, retries, errors, continuations and final delivery. Record refusals, startup and discovery separately.
 
 ### Evidence identity, cutoff and recovery
 

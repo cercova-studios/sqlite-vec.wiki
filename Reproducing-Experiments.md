@@ -6,7 +6,9 @@ Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue 
 
 ### A9.4 guarded windows
 
-The [qualification decision](Trace-Analytics#guarded-evidence-windows) covers the mandatory reader and direct citation delivery. [Issue #74](https://github.com/cercova-studios/sqlite-vec/issues/74) remains open for the cumulative 1 KiB MCP budget. Use [artifact 6](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/6) for the synthetic fixture, build hashes, direct replay commands and raw paired samples. Artifact 5 covers the earlier pilot.
+The [qualification decision](Trace-Analytics#guarded-evidence-windows) covers the mandatory reader and direct citation delivery. Use [artifact 6](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/6) for the synthetic fixture, build hashes, direct replay commands and raw paired samples. Artifact 5 covers the earlier pilot.
+
+For [opt-in packed MCP](Trace-Analytics#opt-in-packed-mcp), use [artifact 7](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/7) and [draft PR #92](https://github.com/cercova-studios/sqlite-vec/pull/92) at `d18ed70`. The public fixture checks framing and guards. The real-trace results are aggregates from private inputs. [Issue #74](https://github.com/cercova-studios/sqlite-vec/issues/74) remains open for the cumulative 1 KiB canonical JSON budget on modern MCP.
 
 ```sh
 gh issue artifact download 74 6 -R cercova-studios/sqlite-vec -O windows.md
