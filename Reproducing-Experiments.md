@@ -30,6 +30,8 @@ The [P0 decision](Trace-Analytics#recovery-and-diagnostic-novelty) uses the same
 
 The [qualification decision](Trace-Analytics#guarded-evidence-windows) covers the mandatory reader and direct citation delivery. Use [artifact 6](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/6) for the synthetic fixture, build hashes, direct replay commands and raw paired samples. Artifact 5 covers the earlier pilot.
 
+For [exact JSON citation delivery](Trace-Analytics#exact-json-citation-delivery), [artifact 9](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/9) includes a public replay on [#151](https://github.com/cercova-studios/sqlite-vec/pull/151). It measures direct delivery and standalone modern MCP separately. The direct route requires a trusted local store.
+
 For [self-contained p1 findings](Trace-Analytics#self-contained-p1-findings), [artifact 8](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/8) includes a runnable public demo and byte counts for both transports. Use the merge revision from [#146](https://github.com/cercova-studios/sqlite-vec/pull/146). Check coverage as well as the byte total.
 
 For [opt-in packed MCP](Trace-Analytics#opt-in-packed-mcp), use [artifact 7](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/7) and [PR #92](https://github.com/cercova-studios/sqlite-vec/pull/92) at `d18ed70`. The public fixture checks framing and guards. The real-trace results are aggregates from private inputs. [Issue #74](https://github.com/cercova-studios/sqlite-vec/issues/74) remains open for the cumulative 1 KiB canonical JSON budget on modern MCP.

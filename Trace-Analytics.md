@@ -101,6 +101,14 @@ Use a checked window to inspect coverage, omitted ranges and outcomes. Use `trac
 
 The reader rechecks evidence on every request. Legacy stores need no migration. A cold read builds an in-memory index of record positions. Writes and eviction can repeat that cost. Bounding the index by memory fixed repeated eviction across nine synthetic sessions. Warm MCP p95 fell from 1.373 / 1.347 ms to 0.117 / 0.121 ms across two runs. Peak MCP memory grew at most 6.4% over fetch in the 5,000-pair controls.
 
+#### Exact JSON citation delivery
+
+**Exact JSON citations are available through a trusted local store.** [PR #151](https://github.com/cercova-studios/sqlite-vec/pull/151) merged into [main at adcc69c](https://github.com/cercova-studios/sqlite-vec/commit/adcc69c61aaf5f67eb46555aaf2227915105b9e7). Use `trace-store cite --exact-ids` to require every observation ID in source order. The opt-in [reference client](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67eb46555aaf2227915105b9e7/examples/traces/citation_wire.py) selects one route before I/O with `Client.cite_or_direct`. Configure the executable, database and scope in trusted host code. The direct path requires authorized access to the same pinned store. Errors end the attempt.
+
+**Standalone MCP at 1 KiB remains open.** In the [public fixture and replay](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/9), direct delivery used **685 bytes** including argv, input and the final JSON with its newline. It sent no MCP request. Standalone modern MCP used 619 bytes to refuse the 1 KiB request and delivered no citations. At 4 KiB it delivered the same JSON in 1,234 bytes. Count any additional forwarding separately.
+
+Use `Client.cite` when the request must travel over MCP. The direct route keeps the checked window local. It requires the same evidence checks and leaves unsupported recovery unknown. The [client guide](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67eb46555aaf2227915105b9e7/docs/trace-store.md#keep-the-exact-json-with-a-local-store) describes the transfer budget and error allowance.
+
 #### Self-contained p1 findings
 
 **Self-contained failure findings are available on [main at 23cae1a](https://github.com/cercova-studios/sqlite-vec/commit/23cae1a2ad50b13c780d75081214e727a09f448a).** [PR #146](https://github.com/cercova-studios/sqlite-vec/pull/146) added opt-in `--selection packet` to `trace-store investigate` and `"selection":"packet"` to MCP `trace_investigate`. Existing defaults are unchanged.
