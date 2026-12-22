@@ -65,6 +65,7 @@ For #73 and #74, read the [identity, cutoff and recovery rules](Trace-Analytics#
 | --- | --- | --- |
 | [M1 · Conditional semantic retrieval #168](https://github.com/cercova-studios/sqlite-vec/issues/168) at `fb059016` | Unique metadata plus an FTS leader match skipped 662 of 743 controlled code embeddings without judged losses. A score gap alone lost SciFact evidence. | [Report](https://github.com/cercova-studios/sqlite-vec/issues/168/artifacts/17) · [Replay](https://github.com/cercova-studios/sqlite-vec/issues/168/artifacts/16) |
 | [M1.1 · Agent task success #171](https://github.com/cercova-studios/sqlite-vec/issues/171) | Both arms completed 3/58 citation tasks. In a separate file selection test, M1 completed 48/48 checked edits versus 46/48 for hybrid. | [Report](https://github.com/cercova-studios/sqlite-vec/issues/171/artifacts/14) · [Replay](https://github.com/cercova-studios/sqlite-vec/issues/171/artifacts/13) |
+| [M1.2 · Verified repairs #174](https://github.com/cercova-studios/sqlite-vec/issues/174) | Qwen4 restored 4/12 primary tasks with M1 and 5/12 with hybrid. Both retrieved every required file. Only two primary prompts changed. | [Report](https://github.com/cercova-studios/sqlite-vec/issues/174/artifacts/19) · [Replay](https://github.com/cercova-studios/sqlite-vec/issues/174/artifacts/20) |
 
 The following search experiments used [9de54f4](https://github.com/cercova-studios/sqlite-vec/tree/9de54f401c8d223aeb258c181b2b136d0add7393). They left the runtime defaults unchanged.
 
