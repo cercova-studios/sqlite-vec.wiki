@@ -4,7 +4,7 @@
 
 Help an agent investigate a failure across Codex and Claude Code sessions, show the source events behind its conclusion and regenerate a local report. Keep indexed SQL, one worker, explicit imports and read-only metadata access. The host agent interprets the evidence. Keep automatic answers, inferred retry links and durable preference updates off the default path.
 
-The local Rust work in progress exposes four editable SQL examples through discovery. They cover tool health, confirmed errors, command exits and calls without results. Query export produces a bounded offline HTML page with the snapshot and replay arguments. SQL, bindings and selected values can be sensitive. A page is not a population estimate. Preserve explicit pagination, distinct unknowns and byte citations. This work has not shipped.
+The Rust implementation [merged in #87](https://github.com/cercova-studios/sqlite-vec/commit/2079a3bf2ad4e163d1f8948a5f0ea23bdd03950b) exposes four editable SQL examples through discovery. They cover tool health, confirmed errors, command exits and calls without results. Query export produces a bounded offline HTML page with the snapshot and replay arguments. SQL, bindings and selected values can be sensitive. A page is not a population estimate. Preserve explicit pagination, distinct unknowns and byte citations.
 
 ### End-to-end investigation
 
@@ -34,6 +34,14 @@ Count each original failed call once. Require explicit retry links and matching 
 | 5 | [A12.2 #77](https://github.com/cercova-studios/sqlite-vec/issues/77) · Selective predicates | Compare rules, full inference and guarded batches against blind labels. Measure cache savings separately. Test SQL null handling and exact candidate identity before evaluating model quality. |
 
 [Datastore work #5](https://github.com/cercova-studios/sqlite-vec/issues/5) owns the first three model-free studies alongside incremental import and usage checks. [Quail work #39](https://github.com/cercova-studios/sqlite-vec/issues/39) owns the last two. Keep A12 deferred until a real workflow demonstrates a gap in rules and independent labels exist. A12.1 uses recorded judgments. A12.2 requires a separate inference budget and approval. Keep automatic answers and durable memory outside this decision.
+
+### Investigation costs
+
+The [independent replication](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/5) used the [frozen plan](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/4). All three arms returned identical answers across 732 synthetic investigations. Indexed SQLite, SQLite with in-memory receipts and DuckDB measured 3.729, 3.612 and 4.160 ms warm p95 respectively. Peak process memory was 24.58, 24.70 and 69.44 MiB.
+
+The receipt host passed both 10% overhead limits. Warm p95 fell 3.14% and peak RSS rose 0.51%. The median rose 1.01%, so the p95 result alone does not show a speedup. The census verified recovery for 360 of 480 failures under the synthetic protocol. Missing deltas leave full token usage unknown.
+
+Keep indexed SQLite as the baseline for this workload. The experiment measured the Python host over frozen outputs. Native receipt overhead, transport and durable writes require separate measurements.
 
 ### Recovery and diagnostic novelty
 
@@ -73,7 +81,7 @@ The reader rechecks evidence on every request. Legacy stores need no migration. 
 
 #### Opt-in packed MCP
 
-[Draft PR #92](https://github.com/cercova-studios/sqlite-vec/pull/92) builds on [#87](https://github.com/cercova-studios/sqlite-vec/pull/87). It promotes `trace_cite` v2 for review. The default window stays unchanged. On trusted dedicated stdio, v2 counts the packed investigation, every framed exchange including metadata and newlines, and the packed delivery. The client restores exact JSON locally. Use the checked window for partial coverage or journal metadata.
+[PR #92](https://github.com/cercova-studios/sqlite-vec/pull/92) merged into [#87](https://github.com/cercova-studios/sqlite-vec/pull/87). It adds opt-in `trace_cite` v2. The default window stays unchanged. On trusted dedicated stdio, v2 counts the packed investigation, every framed exchange including metadata and newlines, and the packed delivery. The client restores exact JSON locally. Use the checked window for partial coverage or journal metadata.
 
 | Modern MCP at 1 KiB | Investigations | Packed total | Warm p95 in µs, two runs | Projected total with JSON endpoints |
 |---|---:|---:|---:|---:|
@@ -115,7 +123,7 @@ The [first controlled holdout](https://github.com/cercova-studios/sqlite-vec/iss
 
 The [fresh holdout](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/6) covered seven relative and four absolute relevant reads. Four working directories contained spaces. The paired Claude Code controls matched 8/8 before and after. Both readers excluded unrelated reads. A session counted as exact only when the repeat, ordered citations and status all matched.
 
-[PR #106](https://github.com/cercova-studios/sqlite-vec/pull/106) merged into [#87](https://github.com/cercova-studios/sqlite-vec/pull/87) at [`bdfda43`](https://github.com/cercova-studios/sqlite-vec/commit/bdfda4356f5dd6686c580aefc877ebb3d43e0566). The optional Codex target declaration and local file URI fix are on the integration branch. The [promotion replay](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/7) records the original candidate. The merged build reproduced all 32 controlled reports and independent labels. None of 46 altered URI cases produced a false match. No natural sessions were scored.
+[PR #106](https://github.com/cercova-studios/sqlite-vec/pull/106) merged into [#87](https://github.com/cercova-studios/sqlite-vec/pull/87) at [`bdfda43`](https://github.com/cercova-studios/sqlite-vec/commit/bdfda4356f5dd6686c580aefc877ebb3d43e0566). The optional Codex target declaration and local file URI fix are now on main. The [promotion replay](https://github.com/cercova-studios/sqlite-vec/issues/100/artifacts/7) records the original candidate. The merged build reproduced all 32 controlled reports and independent labels. None of 46 altered URI cases produced a false match. No natural sessions were scored.
 
 **Natural-session validation remains open on [#100](https://github.com/cercova-studios/sqlite-vec/issues/100).** Evaluate unseen sessions from both harnesses independently, without controller-supplied corrective links.
 
