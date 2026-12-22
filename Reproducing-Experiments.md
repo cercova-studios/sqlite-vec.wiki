@@ -58,6 +58,10 @@ For #73 and #74, read the [identity, cutoff and recovery rules](Trace-Analytics#
 
 ## Completed experiments
 
+| Experiment | Result | Reproduction |
+| --- | --- | --- |
+| [M1 · Conditional semantic retrieval #168](https://github.com/cercova-studios/sqlite-vec/issues/168) at `fb059016` | Unique metadata plus an FTS leader match skipped 662 of 743 controlled code embeddings without judged losses. A score gap alone lost SciFact evidence. | [Report](https://github.com/cercova-studios/sqlite-vec/issues/168/artifacts/17) · [Replay](https://github.com/cercova-studios/sqlite-vec/issues/168/artifacts/16) |
+
 The following search experiments used [9de54f4](https://github.com/cercova-studios/sqlite-vec/tree/9de54f401c8d223aeb258c181b2b136d0add7393). They left the runtime defaults unchanged.
 
 | Experiment | Result | Reproduction |
