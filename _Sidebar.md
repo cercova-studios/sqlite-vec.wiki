@@ -5,6 +5,8 @@
 - [Technical decisions](Technical-Decisions)
 - [Evidence and experiments](Evidence-and-Experiments)
 - [Roadmap](Roadmap)
+- [GraphIR architecture](GraphIR-Architecture)
+- [Ladybug and agent experiments](GraphIR-Roadmap)
 - [Integration and outcome verification](Integration-Roadmap)
 - [Agent trace analytics](Trace-Analytics)
 - [Development handoff archive](Development-Handoff-Archive)

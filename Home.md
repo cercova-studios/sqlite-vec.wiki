@@ -11,6 +11,8 @@ stable release or a promise of compatibility with every existing database.
 
 ## Start here
 
+For proposed Ladybug compatibility and agent investigations, see the [GraphIR architecture](GraphIR-Architecture) and [implementation roadmap](GraphIR-Roadmap).
+
 **New contributor or agent:** start with the [portable onboarding guide](https://github.com/cercova-studios/sqlite-vec/blob/e499938acab28496297ebad0cedbf94ba399c116/docs/agent-onboarding.md).
 It covers dependency use, contributor bootstrapping and project history without
 requiring Codex. `python3 scripts/bootstrap.py` reports prerequisites without

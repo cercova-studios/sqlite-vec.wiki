@@ -1,5 +1,9 @@
 # Reproducing experiments
 
+## GraphIR and Ladybug compatibility
+
+The [experiment register](GraphIR-Roadmap#experiment-register) links eleven planned studies and their protocols. Start with G01 and G02. Each issue has a PROTOCOL.md document in artifact 1. For example, run `gh issue artifact view 155 1 -R cercova-studios/sqlite-vec`. Protocols contain proposed gates. Check the issues for subsequent results.
+
 ## Trace experiments
 
 Read the [validation sequence](Trace-Analytics#evidence-primitives). Each issue has a protocol in artifact 1. For example, run `gh issue artifact view 73 1 -R cercova-studios/sqlite-vec`.
