@@ -43,6 +43,14 @@ The receipt host passed both 10% overhead limits. Warm p95 fell 3.14% and peak R
 
 Keep indexed SQLite as the baseline for this workload. The experiment measured the Python host over frozen outputs. Native receipt overhead, transport and durable writes require separate measurements.
 
+#### Native Rust receipts
+
+**Keep native receipts opt-in.** In the [real-trace follow-up](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/7), 10 of 16 comparisons met the isolated warm p95 gate. All 16 met both peak RSS gates. The largest increases were 54.72% for p95, 2.44% for client RSS and 1.12% for server RSS. Answer and receipt checks passed.
+
+The [protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/6) covers a local Rust candidate based on `2079a3b`. Five verified prefixes supported 48 of 78 cases. One missing Claude Code prefix accounts for the other 30. Receipt-off controls varied by up to 30.99%, and other local I/O may have overlapped the first series. The measured differences do not isolate the cost of accounting. Keep the earlier synthetic result separate.
+
+Before enabling a default, restore the missing input by digest or register a new cohort. Repeat the isolated checks on a quiet host with the exact proposed API and verify opt-out behavior.
+
 ### Recovery and diagnostic novelty
 
 The [multi-session discovery study](https://github.com/cercova-studios/sqlite-vec/issues/95) found 60 failed Codex commands and 14 Claude Code tool errors across five real sessions. Two follow-ups reused those failures. Both reached the same decision about automation. Keep the evidence visible and abstain when a required link is missing.
