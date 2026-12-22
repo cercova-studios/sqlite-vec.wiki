@@ -62,4 +62,6 @@ The [trace identity, cutoff and recovery rules](Trace-Analytics#evidence-identit
 
 See [the mapped examples and expected assertions](https://github.com/cercova-studios/sqlite-vec/issues/143#issuecomment-7966868890) for complete, refused and unlinked cases.
 
+[PR #146](https://github.com/cercova-studios/sqlite-vec/pull/146) adds opt-in [self-contained p1 findings](Trace-Analytics#self-contained-p1-findings). The recipient can decode the returned citations without a local source prefix. Preserve the coverage reason and charge both binary endpoints and the framed exchange. Canonical JSON at 1 KiB remains open.
+
 The compact `i1` index in [#141](https://github.com/cercova-studios/sqlite-vec/pull/141) requires the exact local source prefix for reconstruction. Count that local work separately. This path cannot establish self-contained delivery for #74.

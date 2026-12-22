@@ -101,6 +101,16 @@ Use a checked window to inspect coverage, omitted ranges and outcomes. Use `trac
 
 The reader rechecks evidence on every request. Legacy stores need no migration. A cold read builds an in-memory index of record positions. Writes and eviction can repeat that cost. Bounding the index by memory fixed repeated eviction across nine synthetic sessions. Warm MCP p95 fell from 1.373 / 1.347 ms to 0.117 / 0.121 ms across two runs. Peak MCP memory grew at most 6.4% over fetch in the 5,000-pair controls.
 
+#### Self-contained p1 findings
+
+**Self-contained failure findings are available on [main at 23cae1a](https://github.com/cercova-studios/sqlite-vec/commit/23cae1a2ad50b13c780d75081214e727a09f448a).** [PR #146](https://github.com/cercova-studios/sqlite-vec/pull/146) added opt-in `--selection packet` to `trace-store investigate` and `"selection":"packet"` to MCP `trace_investigate`. Existing defaults are unchanged.
+
+On the [public demo at 1 KiB](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/8) with the snapshot pinned, CLI delivered both findings in 918 bytes. MCP delivered one whole finding in 979 bytes and reported `coverage: budget`. The recipient can decode `p1` without a journal or database and trusts the server for source verification. Partial or empty pages cannot establish absence. Recovery remains unknown.
+
+**Keep [#74](https://github.com/cercova-studios/sqlite-vec/issues/74) open for the 1 KiB canonical JSON journey on modern MCP.** The packet path charges a binary plan, the full exchange and one binary delivery. The canonical citation test requires JSON at both endpoints.
+
+Call `PacketRequest::admit` before sending. Reserve a trusted bound for the error response and any error delivery. Check the response envelope and request ID, then call `finish` before forwarding the binary packet. Count errors and stop on refusal. Longer arguments, whitespace or request IDs can reduce coverage. See the [trace store guide](https://github.com/cercova-studios/sqlite-vec/blob/23cae1a2ad50b13c780d75081214e727a09f448a/docs/trace-store.md) for client requirements.
+
 #### Opt-in packed MCP
 
 [PR #92](https://github.com/cercova-studios/sqlite-vec/pull/92) merged into [#87](https://github.com/cercova-studios/sqlite-vec/pull/87). It adds opt-in `trace_cite` v2. The default window stays unchanged. On trusted dedicated stdio, v2 counts the packed investigation, every framed exchange including metadata and newlines, and the packed delivery. The client restores exact JSON locally. Use the checked window for partial coverage or journal metadata.
