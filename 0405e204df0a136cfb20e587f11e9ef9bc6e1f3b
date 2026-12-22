@@ -1,0 +1,23 @@
+Evidence-and-Experiments.md
+  s_ca7d5125ef33b2::t_fb09704c95a07b 56-58
+Home.md
+  s_ca7d5125ef33b2::t_c6e5974830bff1 7,14-19,44-45
+Roadmap.md
+  s_ca7d5125ef33b2::t_27389e6b53e7fb 3,39,96-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0405e204df0a136cfb20e587f11e9ef9bc6e1f3b",
+  "prompts": {},
+  "sessions": {
+    "s_ca7d5125ef33b2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a170f3-5879-74f3-9c33-b7634e37e388",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
