@@ -1,5 +1,7 @@
 # Agent trace analytics
 
+See the [integration roadmap](Integration-Roadmap) for cross-component handoffs and independent task verification.
+
 ## Product priority
 
 Help an agent investigate a failure across Codex and Claude Code sessions, show the source events behind its conclusion and regenerate a local report. Keep indexed SQL, one worker, explicit imports and read-only metadata access. The host agent interprets the evidence. Keep automatic answers, inferred retry links and durable preference updates off the default path.

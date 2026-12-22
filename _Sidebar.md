@@ -5,6 +5,7 @@
 - [Technical decisions](Technical-Decisions)
 - [Evidence and experiments](Evidence-and-Experiments)
 - [Roadmap](Roadmap)
+- [Integration and outcome verification](Integration-Roadmap)
 - [Agent trace analytics](Trace-Analytics)
 - [Development handoff archive](Development-Handoff-Archive)
 
