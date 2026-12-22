@@ -101,11 +101,19 @@ Use a checked window to inspect coverage, omitted ranges and outcomes. Use `trac
 
 The reader rechecks evidence on every request. Legacy stores need no migration. A cold read builds an in-memory index of record positions. Writes and eviction can repeat that cost. Bounding the index by memory fixed repeated eviction across nine synthetic sessions. Warm MCP p95 fell from 1.373 / 1.347 ms to 0.117 / 0.121 ms across two runs. Peak MCP memory grew at most 6.4% over fetch in the 5,000-pair controls.
 
+#### Standalone MCP v3
+
+**Standalone MCP fits 1 KiB with opt-in v3 JSON envelopes.** [PR #163](https://github.com/cercova-studios/sqlite-vec/pull/163) merged at [fb05901](https://github.com/cercova-studios/sqlite-vec/commit/fb05901632a4a93beb32a2e6045c1da16f11a9f1). The [public replay](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/10) used **904 bytes** for four observations. That includes 71 bytes for the outer request, 352 and 258 for the two frames including newlines, and 223 for delivery. The 4 and 16 KiB runs each used 907 bytes.
+
+Use `encode_envelope`, `Client.cite_envelope` and `decode_envelope` with a trusted modern stdio server. One `trace_cite` call returns the citations without a fallback or retry. Both endpoints carry compact `{"v3":"…"}` JSON. The client restores the exact named request and citation document locally. Metadata affects fit. Stop on refusal and charge extra forwarding separately. Startup, discovery and source reads are separate. Recovery remains unknown.
+
+**Still open** — sending expanded named JSON at both boundaries within 1 KiB. The default client stays unchanged.
+
 #### Exact JSON citation delivery
 
 **Exact JSON citations are available through a trusted local store.** [PR #151](https://github.com/cercova-studios/sqlite-vec/pull/151) merged into [main at adcc69c](https://github.com/cercova-studios/sqlite-vec/commit/adcc69c61aaf5f67eb46555aaf2227915105b9e7). Use `trace-store cite --exact-ids` to require every observation ID in source order. The opt-in [reference client](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67eb46555aaf2227915105b9e7/examples/traces/citation_wire.py) selects one route before I/O with `Client.cite_or_direct`. Configure the executable, database and scope in trusted host code. The direct path requires authorized access to the same pinned store. Errors end the attempt.
 
-**Standalone MCP at 1 KiB remains open.** In the [public fixture and replay](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/9), direct delivery used **685 bytes** including argv, input and the final JSON with its newline. It sent no MCP request. Standalone modern MCP used 619 bytes to refuse the 1 KiB request and delivered no citations. At 4 KiB it delivered the same JSON in 1,234 bytes. Count any additional forwarding separately.
+**The named v1 route still exceeds 1 KiB.** In the [public fixture and replay](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/9), direct delivery used **685 bytes** including argv, input and the final JSON with its newline. It sent no MCP request. Standalone modern MCP used 619 bytes to refuse the 1 KiB request and delivered no citations. At 4 KiB it delivered the same JSON in 1,234 bytes. Count any additional forwarding separately.
 
 Use `Client.cite` when the request must travel over MCP. The direct route keeps the checked window local. It requires the same evidence checks and leaves unsupported recovery unknown. The [client guide](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67eb46555aaf2227915105b9e7/docs/trace-store.md#keep-the-exact-json-with-a-local-store) describes the transfer budget and error allowance.
 
@@ -115,7 +123,7 @@ Use `Client.cite` when the request must travel over MCP. The direct route keeps 
 
 On the [public demo at 1 KiB](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/8) with the snapshot pinned, CLI delivered both findings in 918 bytes. MCP delivered one whole finding in 979 bytes and reported `coverage: budget`. The recipient can decode `p1` without a journal or database and trusts the server for source verification. Partial or empty pages cannot establish absence. Recovery remains unknown.
 
-**Keep [#74](https://github.com/cercova-studios/sqlite-vec/issues/74) open for the 1 KiB canonical JSON journey on modern MCP.** The packet path charges a binary plan, the full exchange and one binary delivery. The canonical citation test requires JSON at both endpoints.
+**Keep [#74](https://github.com/cercova-studios/sqlite-vec/issues/74) open for the 1 KiB expanded named JSON journey on modern MCP.** The packet path charges a binary plan, the full exchange and one binary delivery. The canonical citation test requires expanded named JSON at both endpoints.
 
 Call `PacketRequest::admit` before sending. Reserve a trusted bound for the error response and any error delivery. Check the response envelope and request ID, then call `finish` before forwarding the binary packet. Count errors and stop on refusal. Longer arguments, whitespace or request IDs can reduce coverage. See the [trace store guide](https://github.com/cercova-studios/sqlite-vec/blob/23cae1a2ad50b13c780d75081214e727a09f448a/docs/trace-store.md) for client requirements.
 
@@ -130,7 +138,7 @@ Call `PacketRequest::admit` before sending. Reserve a trusted bound for the erro
 
 Across six pinned prefixes and 1, 4 and 16 KiB caps, all 78 requests and 6,240 warm packed deliveries matched exactly. The largest p95 increase over compact was 3.09%. Peak server RSS increased at most 1.13%. These repeats cover 26 distinct investigations. [Artifact 7](https://github.com/cercova-studios/sqlite-vec/issues/74/artifacts/7) records both runs and the guard checks.
 
-**Keep #74 open for 1 KiB canonical JSON on modern MCP.** Both canonical clients refused every case at 1 KiB. The projected column replaces the packed endpoints with JSON while keeping the same RPC frames. To close, replay with actual canonical endpoints and mandatory validation. Count all framing, retries, errors, continuations and final delivery. Record refusals, startup and discovery separately.
+**Keep #74 open for 1 KiB expanded named JSON on modern MCP.** Both canonical clients refused every case at 1 KiB. The projected column replaces the packed endpoints with JSON while keeping the same RPC frames. To close, replay with actual canonical endpoints and mandatory validation. Count all framing, retries, errors, continuations and final delivery. Record refusals, startup and discovery separately.
 
 ### Evidence identity, cutoff and recovery
 
