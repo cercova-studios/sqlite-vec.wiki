@@ -27,6 +27,20 @@ Can an agent locate the right evidence, validate it at the point of use, make th
 - **Trace receipts shipped within their measured scope.** See [#75 protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/12) and [results](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/13). Keep all 16 comparisons and the 10% p95 and peak memory gates. The replacement cohort limits generalization. Physical power-loss qualification and prospective transfer remain open. The last #74 screen found 0/10 eligible sessions for each harness after reservations.
 - **Outcomes remain open.** [#118](https://github.com/cercova-studios/sqlite-vec/issues/118) showed that a faithfully executed plan can be wrong. [#123](https://github.com/cercova-studios/sqlite-vec/issues/123) observed no natural adjacent-line errors. Neither counts as fresh outcome qualification.
 
+## Executing a cited patch
+
+In [#167](https://github.com/cercova-studios/sqlite-vec/issues/167), a deterministic executor used a pinned citation to read a proposed patch from a local synthetic journal. It checked the filename and both exact preimages, applied the edits to a disposable Python module and read back the result. The outcome owner graded the sealed files with hidden tests.
+
+| Standalone MCP | Citation bytes per main task | Correct tasks |
+|---|---:|---:|
+| v3 at 1 KiB | 904 | 12/12 |
+| Named v1 at 1 KiB | 619 per refusal | 0/12 |
+| Named v1 at 4 KiB | 1,234 | 12/12 |
+
+Each successful task also read 943–990 local record bytes. The citation budget excludes those reads, setup, action and grading. Each arm made one call per case. No model generated a patch. The comparison measures execution of a prior plan with known evidence IDs.
+
+Five separate controls explain why the verdict needs independent evidence. The two delivery-capable arms withheld edits on stale snapshots, truncated local evidence, simulated executor contention and a target mismatch. Both applied a deliberately wrong plan that failed grading. A budget refusal upstream cannot verify a downstream guard. Recovery remains unknown. Discovery, natural sessions and the full joint study remain open.
+
 ## Evidence contract v0
 
 Use this as a crosswalk when joining existing reports. Keep the original record and link to it. A field may be an artifact reference. Mark missing evidence **unknown** with a reason. Mark **not applicable** only when the operation does not require that field. Never substitute zero for missing costs. Keep paths, private prompts, source text and journals local.
