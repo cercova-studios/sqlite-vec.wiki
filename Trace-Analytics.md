@@ -49,7 +49,9 @@ Keep indexed SQLite as the baseline for this workload. The experiment measured t
 
 The [protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/6) covers a local Rust candidate based on `2079a3b`. Five verified prefixes supported 48 of 78 cases. One missing Claude Code prefix accounts for the other 30. Receipt-off controls varied by up to 30.99%, and other local I/O may have overlapped the first series. The measured differences do not isolate the cost of accounting. Keep the earlier synthetic result separate.
 
-Before enabling a default, restore the missing input by digest or register a new cohort. Repeat the isolated checks on a quiet host with the exact proposed API and verify opt-out behavior.
+The [registered replacement cohort](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/8) restored the case count using a distinct Claude Code session. The original prefix remains unavailable. In the [repeat measurements](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/9), the five-prefix control passed 10/16 comparisons and the replacement passed 15/16. All 32 client and server memory comparisons passed. Claude Code compact p95 rose from 111.125 to 136.167 µs (+22.53%) in the replacement's only miss. One launch contributed 172 of 173 slow receipt-on calls.
+
+A separate probe found that server work already exceeded the limit in all three diagnostic misses. Other project tests paused, but background activity persisted. These measurements used the original binaries. Keep receipts opt-in until the intended shipping API passes every isolated gate on a dedicated quiet host with opt-out and evidence checks intact.
 
 ### Recovery and diagnostic novelty
 
