@@ -45,11 +45,15 @@ Keep indexed SQLite as the baseline for this workload. The experiment measured t
 
 #### Native Rust receipts
 
-**The local R1 candidate passed all 16 comparisons. Receipts remain opt-in.** The [worker protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/10) tested `8b667d1` on `9240c4e`. The worker reuses the prepared manifest query and rereads the values on every lookup. The [independently checked results](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/11) show worst increases of 8.85% for warm p95, 3.17% for peak client RSS and 0.67% for peak server RSS. Answers, receipts and wire counts matched the controls.
+**Native Rust window receipts are on by default in [main at 9546c8e](https://github.com/cercova-studios/sqlite-vec/commit/9546c8e81f872b4df8e854ec7ec57cc53be10f01).** [PR #141](https://github.com/cercova-studios/sqlite-vec/pull/141) merged the same tree tested at `76740d3`. Call `trace_store::window_receipt::encode` for an answer and an in-memory receipt, or `encode_without_receipt` for the same answer without accounting. Both paths require verified evidence. The receipt stays on the client.
 
-RPC wait p95 fell in all four pooled comparisons. Some launches still regressed. The shared host met the quiet-start threshold, then dipped to 57.96% idle. Keep the exact default API and opt-out check open on a dedicated quiet host. The candidate remains local.
+All 16 comparisons passed the [final R1 protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/12). The [independent verification](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/13) found maximum increases of 7.55% for warm p95, 2.75% for client peak RSS and 0.45% for server peak RSS. All 78 real-trace cases and 1,002 generated cases matched. The coordinated shared host met the quiet-start criterion. Dedicated-host performance and generalization beyond R1 remain unverified.
 
-Earlier measurements follow.
+##### Earlier native results
+
+The opt-in candidate passed all 16 comparisons. The [worker protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/10) tested `8b667d1` on `9240c4e`. The worker reuses the prepared manifest query and rereads the values on every lookup. The [independently checked results](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/11) show worst increases of 8.85% for warm p95, 3.17% for peak client RSS and 0.67% for peak server RSS. Answers, receipts and wire counts matched the controls.
+
+RPC wait p95 fell in all four pooled comparisons. Some launches still regressed. The shared host met the quiet-start threshold, then dipped to 57.96% idle.
 
 In the [real-trace follow-up](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/7), 10 of 16 comparisons met the isolated warm p95 gate. All 16 met both peak RSS gates. The largest increases were 54.72% for p95, 2.44% for client RSS and 1.12% for server RSS. Answer and receipt checks passed.
 
@@ -57,7 +61,7 @@ The [protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts
 
 The [registered replacement cohort](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/8) restored the case count using a distinct Claude Code session. The original prefix remains unavailable. In the [repeat measurements](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/9), the five-prefix control passed 10/16 comparisons and the replacement passed 15/16. All 32 client and server memory comparisons passed. Claude Code compact p95 rose from 111.125 to 136.167 µs (+22.53%) in the replacement's only miss. One launch contributed 172 of 173 slow receipt-on calls.
 
-A separate probe found that server work already exceeded the limit in all three diagnostic misses. Other project tests paused, but background activity persisted. These measurements used the original binaries. Keep receipts opt-in until the intended shipping API passes every isolated gate on a dedicated quiet host with opt-out and evidence checks intact.
+A separate probe found that server work already exceeded the limit in all three diagnostic misses. Other project tests paused, but background activity persisted. These measurements used the original binaries. The earlier result kept receipts opt-in pending further qualification.
 
 ### Recovery and diagnostic novelty
 
