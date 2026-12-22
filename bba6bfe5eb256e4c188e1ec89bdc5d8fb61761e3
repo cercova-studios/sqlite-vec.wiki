@@ -1,0 +1,21 @@
+Reproducing-Experiments.md
+  s_093011e8b05c21::t_bbda759981b330 15
+Trace-Analytics.md
+  s_093011e8b05c21::t_78ca429eb4423c 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bba6bfe5eb256e4c188e1ec89bdc5d8fb61761e3",
+  "prompts": {},
+  "sessions": {
+    "s_093011e8b05c21": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a28059-b60e-7bd2-a091-8b65c865f338",
+        "model": "unknown"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}

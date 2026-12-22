@@ -1,0 +1,37 @@
+Evidence-and-Experiments.md
+  s_ca7d5125ef33b2::t_be813631bdc737 1-69
+Home.md
+  s_ca7d5125ef33b2::t_429e46c688ee0c 1-45
+Roadmap.md
+  s_ca7d5125ef33b2::t_4dfb8f528d5394 1-101
+SQLite-First-Architecture.md
+  s_ca7d5125ef33b2::t_62a1aefd4affc1 1-88
+Technical-Decisions.md
+  s_676ff82f71e79c::t_15630de1ff3a49 1-100
+_Sidebar.md
+  s_ca7d5125ef33b2::t_693fb507d0698d 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f595b6f26fae9041df7cb9e6f649042738be4182",
+  "prompts": {},
+  "sessions": {
+    "s_676ff82f71e79c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a170f3-5879-74f3-9c33-b7634e37e388",
+        "model": "unknown"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    },
+    "s_ca7d5125ef33b2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a170f3-5879-74f3-9c33-b7634e37e388",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}

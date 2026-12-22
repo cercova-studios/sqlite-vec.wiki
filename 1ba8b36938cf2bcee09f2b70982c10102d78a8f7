@@ -1,0 +1,27 @@
+Evidence-and-Experiments.md
+  s_676ff82f71e79c::t_11ae1aefda7738 53-81
+Home.md
+  s_676ff82f71e79c::t_5a38c1140acfff 7,14,27-31,45-47,50
+Roadmap.md
+  s_676ff82f71e79c::t_ff6bf4633e3b91 3,6-7,50-60,103
+SQLite-First-Architecture.md
+  s_676ff82f71e79c::t_cf24a1ff2a8da4 33,88
+Technical-Decisions.md
+  s_676ff82f71e79c::t_bbe961ed5bdbff 3,11,23-44,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1ba8b36938cf2bcee09f2b70982c10102d78a8f7",
+  "prompts": {},
+  "sessions": {
+    "s_676ff82f71e79c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a170f3-5879-74f3-9c33-b7634e37e388",
+        "model": "unknown"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
