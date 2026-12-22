@@ -45,7 +45,13 @@ Keep indexed SQLite as the baseline for this workload. The experiment measured t
 
 #### Native Rust receipts
 
-**Keep native receipts opt-in.** In the [real-trace follow-up](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/7), 10 of 16 comparisons met the isolated warm p95 gate. All 16 met both peak RSS gates. The largest increases were 54.72% for p95, 2.44% for client RSS and 1.12% for server RSS. Answer and receipt checks passed.
+**The local R1 candidate passed all 16 comparisons. Receipts remain opt-in.** The [worker protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/10) tested `8b667d1` on `9240c4e`. The worker reuses the prepared manifest query and rereads the values on every lookup. The [independently checked results](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/11) show worst increases of 8.85% for warm p95, 3.17% for peak client RSS and 0.67% for peak server RSS. Answers, receipts and wire counts matched the controls.
+
+RPC wait p95 fell in all four pooled comparisons. Some launches still regressed. The shared host met the quiet-start threshold, then dipped to 57.96% idle. Keep the exact default API and opt-out check open on a dedicated quiet host. The candidate remains local.
+
+Earlier measurements follow.
+
+In the [real-trace follow-up](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/7), 10 of 16 comparisons met the isolated warm p95 gate. All 16 met both peak RSS gates. The largest increases were 54.72% for p95, 2.44% for client RSS and 1.12% for server RSS. Answer and receipt checks passed.
 
 The [protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/6) covers a local Rust candidate based on `2079a3b`. Five verified prefixes supported 48 of 78 cases. One missing Claude Code prefix accounts for the other 30. Receipt-off controls varied by up to 30.99%, and other local I/O may have overlapped the first series. The measured differences do not isolate the cost of accounting. Keep the earlier synthetic result separate.
 
