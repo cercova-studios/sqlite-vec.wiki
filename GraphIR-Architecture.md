@@ -10,7 +10,9 @@ The [graph fixtures](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c6
 
 ## Compatibility is a versioned contract
 
-Publish a matrix keyed by driver release, engine release, operating system, architecture and storage profile. Record each capability as verified, unsupported, divergent or untested. Link every verified cell to its suite and receipt. Start with Python because its [documented API](https://docs.ladybugdb.com/client-apis/python/) exposes several distinct compatibility surfaces. Confirm that choice against actual applications in G01.
+The [initial G01 and G02 findings](GraphIR-Roadmap#what-the-first-two-studies-established) select Python with Ladybug 0.22.1 as the first target. G01 observed an application that built vector and FTS indexes but ranked the eligible vectors by cosine similarity and scored keywords in host code. Preserve those semantics even when the engine offers an approximate index. G02 validates a finite test-only lowering and leaves weighted overflow outside the profile.
+
+Publish a matrix keyed by driver release, engine release, operating system, architecture and storage profile. Record each capability as verified, unsupported, divergent or untested. Link every verified cell to its suite and receipt. Cover the [documented Python API](https://docs.ladybugdb.com/client-apis/python/) according to observed application requirements.
 
 | Surface | What the compatibility package must preserve |
 | --- | --- |

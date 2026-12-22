@@ -1,6 +1,17 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Proposed sequence · 22 December 2026.** Start with [the application inventory](https://github.com/cercova-studios/sqlite-vec/issues/155) and [the graph semantics oracle](https://github.com/cercova-studios/sqlite-vec/issues/156). All eleven studies were unrun at publication. Check the issues for current status. Read the [architecture](GraphIR-Architecture) for the proposed contracts.
+**First two studies completed · 22 December 2026.** Use Ladybug 0.22.1 as the first Python compatibility target. Next, [G03](https://github.com/cercova-studios/sqlite-vec/issues/157) can test conversion while the engine team implements the first typed read against the G02 oracle. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+
+## What the first two studies established
+
+| Study | Observed result | What remains open |
+| --- | --- | --- |
+| [G01 report](https://github.com/cercova-studios/sqlite-vec/issues/155/artifacts/6) · [receipts](https://github.com/cercova-studios/sqlite-vec/issues/155/artifacts/7) | All 10 selected tests in three applications passed directly and through the corrected recorder. Each arm observed 368 execute calls and 34 shapes summed within apps. | Both arms ran Ladybug. G10 still needs unchanged applications on converted SQLite data. Keep Chapter Writer under independent evaluation. |
+| [G02 report](https://github.com/cercova-studios/sqlite-vec/issues/156/artifacts/4) · [receipts](https://github.com/cercova-studios/sqlite-vec/issues/156/artifacts/5) | 9,970 checks on 111 graphs met the frozen expectations. Both deliberately incorrect plans were detected. | A test-only Python plan drove SQL and existing native kernels. Requalify the integrated binder, authorization and transaction behavior. |
+
+**G03 and G09 requirements.** Preserve typed keys, parallel edge IDs, list parameters, scoped cosine ordering with an ID tie break, checkpoint and reopen behavior. Include multi-statement definitions, CSV COPY, catalog calls, updates, deletes, DataFrame output and positional iteration. Map required extension behavior in trusted application code. Preserve the agent read boundary. The separate driver probe covers prepared calls, rollback, errors, Arrow and async. Keep those observations separate from app demand.
+
+**G02 counterexamples.** A shortcut reduced minimum distance to one while a two-edge binding still existed. Traversing before filtering crossed a denied intermediary. The native helper emitted a missing anchor at depth zero while catalog matching found no node. These three cases belong in the first public integration test. For costs above signed 64-bit range both raw engines exposed a rounded floating result. The prototype rejected overflow. Advertise that exclusion until a dialect-specific policy is verified.
 
 The existing G0 fixtures, G1 reach and G2 witness describe implementation history. The two-digit study IDs below identify experiments. Their numbers do not prescribe execution order. Owner names describe component responsibilities. Claim an issue before starting work.
 

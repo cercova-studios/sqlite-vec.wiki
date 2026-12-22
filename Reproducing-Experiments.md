@@ -2,7 +2,10 @@
 
 ## GraphIR and Ladybug compatibility
 
-The [experiment register](GraphIR-Roadmap#experiment-register) links eleven planned studies and their protocols. Start with G01 and G02. Each issue has a PROTOCOL.md document in artifact 1. For example, run `gh issue artifact view 155 1 -R cercova-studios/sqlite-vec`. Protocols contain proposed gates. Check the issues for subsequent results.
+The [experiment register](GraphIR-Roadmap#experiment-register) tracks eleven protocols. G01 and G02 used `ladybug==0.22.1` on macOS arm64 with SQLite 3.53.1. Read [the decisions and exclusions](GraphIR-Roadmap#what-the-first-two-studies-established) before reusing evidence.
+
+1. **[G01](https://github.com/cercova-studios/sqlite-vec/issues/155)** — use [the pinned inputs and initial scripts](https://github.com/cercova-studios/sqlite-vec/issues/155/artifacts/2) with CPython 3.14.6. Artifact 3 records the sandbox monitor repair. Use [v3 for applications](https://github.com/cercova-studios/sqlite-vec/issues/155/artifacts/4) and [v4 for the async probe](https://github.com/cercova-studios/sqlite-vec/issues/155/artifacts/5). Earlier observers misclassified decorated calls or coroutine resumes. Preserve independent custody for the indexing workload. The [report](https://github.com/cercova-studios/sqlite-vec/issues/155/artifacts/6) and [receipts](https://github.com/cercova-studios/sqlite-vec/issues/155/artifacts/7) separate tests from driver observations.
+2. **[G02](https://github.com/cercova-studios/sqlite-vec/issues/156)** — use [the build manifest](https://github.com/cercova-studios/sqlite-vec/issues/156/artifacts/2) and [study.py](https://github.com/cercova-studios/sqlite-vec/issues/156/artifacts/3) on a clean adcc69c checkout with CPython 3.12.13. Regenerate inputs and compare their digest before scoring. The [report](https://github.com/cercova-studios/sqlite-vec/issues/156/artifacts/4) and [receipts](https://github.com/cercova-studios/sqlite-vec/issues/156/artifacts/5) include both negative controls and the weight exclusions. Retrieve the harness with `gh issue artifact view 156 3 -R cercova-studios/sqlite-vec --json body --jq .body` and follow the manifest for exact bytes.
 
 ## Trace experiments
 
