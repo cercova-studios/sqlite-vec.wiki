@@ -103,7 +103,7 @@ does not complete the other P1 correctness or public-write gates.
 
 ## GraphIR and research remain gated
 
-The [GraphIR architecture](GraphIR-Architecture) and [implementation roadmap](GraphIR-Roadmap) define the proposed compatibility profiles and eleven validation studies. These plans extend the research queue without changing current support.
+The [GraphIR architecture](GraphIR-Architecture) and [implementation roadmap](GraphIR-Roadmap) define the proposed compatibility profiles and twelve validation studies, including [adaptive graph traversal](https://github.com/cercova-studios/sqlite-vec/issues/181). These plans extend the research queue without changing current support.
 
 G0 semantics/oracles, G1 typed reachability and a G2 bounded-witness slice are
 present. General fixed/optional/path patterns, graph-constrained ranked plans,

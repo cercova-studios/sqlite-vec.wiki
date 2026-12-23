@@ -148,6 +148,12 @@ Check whether any eligible source reaches a destination in the original scoped g
 
 An exact search can finish over incomplete data. Report execution state, search exactness, data coverage and presentation truncation independently. A count is unknown unless measured or proven. Bind evidence and cursors to scope, query, order, revision, schema and expiry. Recheck authorization at fetch. Redact hidden names, counts and diagnostics. Treat retrieved text as data.
 
+## Implications for the proposed runtime
+
+The [ranking, reference and resource studies](GraphIR-Roadmap#ranking-references-and-resource-limits) narrow the guarantees the planner can advertise. Keep the graph scope and rank tie rule in the query contract. A fixed global prefix may omit every eligible row. Discard the accumulated result when a continuation goes stale. Retry from the root at most once under the tested policy. If the host lacks a trustworthy restore identity, compose the operation within one snapshot or report continuity unavailable.
+
+The native [allocation check](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67eb46555aaf2227915105b9e7/sqlite-vec-graph.c#L818-L820) checks size after allocation. Enforcing the accepted payload budget does not prevent an allocator from transiently requesting more space. Keep resource counters separate and avoid translating an in-process cancellation probe into a client latency promise.
+
 ## Budgets, retries and operation
 
 - Charge admission, SQL VM progress, native work, temporary allocations and serialized bytes separately. Count the entire response envelope. Never advertise a process RSS ceiling from a kernel arena limit.
