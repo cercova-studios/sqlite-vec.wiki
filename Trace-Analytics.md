@@ -45,7 +45,21 @@ At 4 KiB on both CLI and MCP, stopping after linked evidence reduced logical inf
 
 At 1 KiB on MCP, packet and chains both scored 6/18 and used 1,472 tokens. Neither retained the standalone evidence. The selector’s `satisfied` status describes linked evidence only. It cannot establish that the user’s question is answered.
 
-Keep the general policy unchanged. Test stopping only when the requested evidence is present, with any additional fetch charged to the original budget. This study used a local candidate, synthetic Codex journals and one model. It measures answers, not repairs or natural task frequencies.
+### Question-aware stopping
+
+**Stop presenting records when the verified evidence covers every service named in the question.** The [#178 rerun](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/10) tested this rule on the original 18 synthetic questions. The host checked each returned citation before building the model prompt. A second variant also removed unrelated services from the prompt.
+
+| 1 KiB MCP policy | Verified actions | Total tokens | Tokens per success |
+|---|---:|---:|---:|
+| Original packet or linked stop | 6/18 | 1,472 | 245.33 |
+| Original packet with question-aware stopping | 6/18 | 1,472 | 245.33 |
+| Local index with all records | 17/18 | 2,037 | 119.82 |
+| Local index with question-aware stopping | 18/18 | 1,800 | 100.00 |
+| Local index with stopping and filtering | 18/18 | 1,582 | 87.89 |
+
+At 1 KiB MCP, the local index restored missing evidence. It used 806 transfer bytes per task and required a separate full read of the pinned journal. Stopping alone could not recover missing records. At 4 and 16 KiB on both transports, and at 1 KiB on CLI, the original packet already held enough evidence. Stopping and filtering that packet achieved the same 18/18 at 87.89 tokens per success.
+
+The [paired results](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/14) count all attempts, including failures. Independent grading agreed with disposable SQLite readback across 864 attempts. Repeated settings reuse the same questions. This study assumes a single failure per service, known question forms and one local model. Keep defaults unchanged until fresh tasks test unfamiliar wording, repeated service identities and partial coverage.
 
 ### Investigation costs
 

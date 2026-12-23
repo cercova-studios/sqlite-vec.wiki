@@ -27,6 +27,8 @@ Can an agent locate the right evidence, validate it at the point of use, make th
 - **Trace receipts shipped within their measured scope.** See [#75 protocol](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/12) and [results](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/13). Keep all 16 comparisons and the 10% p95 and peak memory gates. The replacement cohort limits generalization. Physical power-loss qualification and prospective transfer remain open. The last #74 screen found 0/10 eligible sessions for each harness after reservations.
 - **Outcomes remain open.** [#118](https://github.com/cercova-studios/sqlite-vec/issues/118) showed that a faithfully executed plan can be wrong. [#123](https://github.com/cercova-studios/sqlite-vec/issues/123) observed no natural adjacent-line errors. Neither counts as fresh outcome qualification.
 
+[Question-aware stopping in #178](Trace-Analytics#question-aware-stopping) separated evidence delivery from prompt selection. Record the source read required by the local index, whether the requested facts were available, and whether the resulting write passed independent readback. The 18 synthetic tasks exercise incident updates with known wording. Natural task performance remains open.
+
 ## Executing a cited patch
 
 In [#167](https://github.com/cercova-studios/sqlite-vec/issues/167), a deterministic executor used a pinned citation to read a proposed patch from a local synthetic journal. It checked the filename and both exact preimages, applied the edits to a disposable Python module and read back the result. The outcome owner graded the sealed files with hidden tests.
