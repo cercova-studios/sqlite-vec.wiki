@@ -1,0 +1,19 @@
+Reproducing-Experiments.md
+  s_693bb68d305365::t_6a56f9d545d20a 64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9bb3085cf878fbe30c8d0f0026ae7e03206bdcbd",
+  "prompts": {},
+  "sessions": {
+    "s_693bb68d305365": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a29f8e-83a5-7981-877f-4f7208a22fb1",
+        "model": "unknown"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}

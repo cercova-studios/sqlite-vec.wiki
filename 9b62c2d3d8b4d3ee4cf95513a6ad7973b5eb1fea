@@ -1,0 +1,23 @@
+Roadmap.md
+  s_15e94750cdfdd0::t_7b1f5630d8bfc7 3-4
+Trace-Analytics.md
+  s_15e94750cdfdd0::t_45f9b1d20aa0e0 3-4
+_Sidebar.md
+  s_15e94750cdfdd0::t_f00e62a6058fd2 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b62c2d3d8b4d3ee4cf95513a6ad7973b5eb1fea",
+  "prompts": {},
+  "sessions": {
+    "s_15e94750cdfdd0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29145-6441-70b3-b5f3-3d1c06ff4ca4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
