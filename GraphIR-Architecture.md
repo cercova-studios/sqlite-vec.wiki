@@ -18,6 +18,18 @@ Admission checks actual column layout, table kind, scope, keys, duplicate edge I
 
 This library slice accepts one node type and one relationship type per graph. Table keys can be integers or text. Documents retain their integer keys. Admission scans the graph. Binding callbacks can stop iteration, but neither method enforces agent budgets. The existing graph tools keep their original envelopes and native operators. The [integration handoff](GraphIR-Roadmap#scoped-read-handoff) records the next checks.
 
+### Integrated read candidate
+
+[Compiler #186](https://github.com/cercova-studios/sqlite-vec/issues/186) and [runtime #187](https://github.com/cercova-studios/sqlite-vec/issues/187) run together in local candidate `442793f` on #185. The candidate awaits integration. [Compiler replay](https://github.com/cercova-studios/sqlite-vec/issues/186/artifacts/5) · [Runtime and wire checks](https://github.com/cercova-studios/sqlite-vec/issues/187/artifacts/3).
+
+**Patterns.** A typed Rust `Read` and the bounded Cypher parser share `GraphRead::bind`. The binder resolves names to physical slots and keeps output aliases outside plan equality. Parameters remain values. A checked cursor emits typed rows. Fixed joins preserve parallel edges and repeated walks through four hops. An optional predicate stays inside the nullable side of its join. Hosts can explicitly declare extra node and edge properties for trusted tables, including vectors for exact cosine ranking. This does not expose property tables or file names on the transport.
+
+**Investigations.** Direct and grouped requests resolve to six operations over that same snapshot. Indexed breadth-first probes retain one discovery edge per caller for upstream impact and reconstruct one shortest route for path requests. Verification searches for a route that avoids the proposed intermediary. A visible bypass proves false. Without a coverage record the other outcome is unknown. Returned IDs cite visible records only within the named graph and generation. A fetch rechecks the node. Claim-bound references, historical reads and proof of complete ingestion remain outside this candidate.
+
+**Transport.** Use the explicit `graph_read` command or opt into `mcp --graph-read` on a prefiltered data directory. Both accept a graph document, expected generation and types, and either a pattern or a typed operation. The MCP mode excludes writes. The request meter reserves an error response and counts private SQLite progress, probe work and the full encoded frame. Cancellation cleanup removes interrupt hooks before a final rollback. Input decoding and document loading precede record charging. Progress ticks exclude work inside native functions. These limits provide neither a physical memory cap nor a deadline.
+
+See the [read integration handoff](GraphIR-Roadmap#read-integration-handoff) for the tested limits and next owners.
+
 ## Compatibility is a versioned contract
 
 The [G03–G05 findings](GraphIR-Roadmap#conversion-evidence-and-adjacency) support a staged, schema-specific conversion and separate coverage checks for claims about absence. The packed SQLite adjacency prototype missed both adoption gates. Keep it out of the default design. A different layout needs a fresh comparison.

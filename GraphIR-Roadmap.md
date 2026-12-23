@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Eleven studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Review the [#185 candidate](#scoped-read-handoff) before connecting the frontends to one binder. Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to inform tool design. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Eleven studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Review the [integrated #185–#187 candidate](#read-integration-handoff) before merging the read path. Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to inform tool design. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -143,7 +143,19 @@ Start with [the integrated architecture](GraphIR-Architecture#integrated-impleme
 
 The core and server baseline passed 39 tests. The candidate passed 46, including six new integration tests and a runnable example. Direct enumeration matched both operations on 512 directed three-node graphs × three anchors. Separate tests preserved parallel edges, rejected hidden intermediaries and confirmed read-your-writes, WAL reader isolation, savepoint rollback and fresh reads after commit. A renamed property escaped the initial generation check. The candidate now validates the table layout independently.
 
-**Next work.** #186 can use the binding stream as its first lowering and compare Cypher and typed output before presentation. #187 must meter admission, expansion and output, including error frames. The current two-hop reach query collects results. Evaluate resource use before exposing it to an agent. Keep the two workstreams off shared files until the integration base is agreed.
+### Read integration handoff
+
+**#186 and #187 passed local integration on #185.** Apply all three patches together on `58aef30`. [Compiler](https://github.com/cercova-studios/sqlite-vec/issues/186/artifacts/1) · [Shared operations and contracts](https://github.com/cercova-studios/sqlite-vec/issues/186/artifacts/2) · [Runtime and transports](https://github.com/cercova-studios/sqlite-vec/issues/187/artifacts/1). Downloaded artifacts reconstructed the exact Git tree of `442793f`. The [architecture](GraphIR-Architecture#integrated-read-candidate) explains the two execution paths. The candidate has not merged. [Compiler replay](https://github.com/cercova-studios/sqlite-vec/issues/186/artifacts/5) · [Runtime and wire checks](https://github.com/cercova-studios/sqlite-vec/issues/187/artifacts/3).
+
+| Check | Result and boundary |
+| --- | --- |
+| Core and server | 61 passed, up from 46. The integration commit also passed the workspace hook. |
+| G02 | 1,221 binding bags and 2,568 shortest distances matched independent checks on 111 graphs. Costs and multi-label identity remain outside this profile. |
+| G09 | 110 reads matched Ladybug 0.22.1. The mixed walk and six application projections matched frozen expectations. DISTINCT score now works. This replay excludes driver lifecycle and application writes. |
+| CLI and MCP | Both emitted exact 4 KiB and 64 KiB frames and returned a limit error one byte below. The graph and all three files were unchanged. Recovery used the original per-request allowances. |
+| Cancellation | An active hook interrupted rollback during development. Removing hooks before the final rollback check fixed the failure. Queued, active and late cancellation tests passed. |
+
+**Next owners.** The #127 integration owner should reconcile PR #182 and rerun the patches on the accepted base. Review the core dependency warning in the verification reports. The [#188 team](https://github.com/cercova-studios/sqlite-vec/issues/188) can use the candidate to bind evidence to claims, check reference freshness and distinguish incomplete coverage from absence. The [#190 team](https://github.com/cercova-studios/sqlite-vec/issues/190) can start application-only writes and transaction behavior separately. Keep G08 and G10 sealed until their respective entry checks pass.
 
 | Issue and responsible team | Requires | Evidence needed to merge |
 | --- | --- | --- |
@@ -158,7 +170,7 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 | [#193](https://github.com/cercova-studios/sqlite-vec/issues/193) · Python SDK and packaging | #190 | Installable Python profile over the same engine and driver controls |
 | [#194](https://github.com/cercova-studios/sqlite-vec/issues/194) · SDK verification | #191, #192, #193 | Two unchanged development applications and a sealed evaluation handoff |
 
-After #185, compiler and runtime work can proceed in parallel. After #186 and #187, the evidence and application teams can work independently. After #190, packaging can proceed while procedure behavior and conversion are qualified. The converter can prepare source inventory earlier, but its final tests depend on real index builders. G08 does not require the Python wheel. G10 does not require compact views or an inference run.
+The evidence and application teams can work independently on the common read candidate. After #190, packaging can proceed while procedure behavior and conversion are qualified. The converter can prepare source inventory earlier, but its final tests depend on real index builders. G08 does not require the Python wheel. G10 does not require compact views or an inference run.
 
 ### Shared qualification
 
