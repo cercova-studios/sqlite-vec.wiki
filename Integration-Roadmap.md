@@ -83,3 +83,35 @@ See [the mapped examples and expected assertions](https://github.com/cercova-stu
 [PR #146](https://github.com/cercova-studios/sqlite-vec/pull/146) adds opt-in [self-contained p1 findings](Trace-Analytics#self-contained-p1-findings). The recipient can decode the returned citations without a local source prefix. Preserve the coverage reason and charge both binary endpoints and the framed exchange. Expanded named JSON over standalone MCP at 1 KiB remains open.
 
 The compact `i1` index in [#141](https://github.com/cercova-studios/sqlite-vec/pull/141) requires the exact local source prefix for reconstruction. Count that local work separately. This path cannot establish self-contained delivery for #74.
+
+## Retrieval preset decisions for #127
+
+The [engine consolidation](https://github.com/cercova-studios/sqlite-vec/issues/127)
+candidate ships none of the three legacy presets. The
+[Python holdout](https://github.com/cercova-studios/sqlite-vec/issues/169)
+qualified definition and call-site retrieval only. The results below describe
+earlier implementations. The [Quail follow-ups](https://github.com/cercova-studios/sqlite-vec/issues/39)
+belong in engine evaluations. Keep ranking and evidence policy outside the C core.
+
+| Preset | Decision and evidence | What would justify a port |
+|---|---|---|
+| `cascade15` | Defer. On [48 previously inspected tasks](https://github.com/cercova-studios/sqlite-vec/issues/36), the selector found 40 primary targets and both wider unions found 41. The paired intervals included zero. [MiniLM calibration](https://github.com/cercova-studios/sqlite-vec/issues/39#issuecomment-7269507268) skipped only 1 of 14 reranks at full top-one agreement. | Compare the existing engine ranker with a frozen selector on fresh queries. Hold candidate and model budgets fixed. Report target losses, relevance, model calls and warm p95. |
+| `revision_repair` | Keep as a candidate for revision-aware answering. [Quail gates](https://github.com/cercova-studios/sqlite-vec/issues/40) corrected 4 of 4 stale answers with no lost correct answers and no false triggers on 4 controls. Four intended repairs still abstained in both arms. A single imported snapshot lacks the registered cross-revision counterparts that repair needs. | Verify both revisions and their approved anchors before packing. Repeat current and comparison cases at the same packet budget. Check stale rejection, abstentions and unrelated controls. |
+| `semantic_match` | Keep the bounded composition as a candidate. [The relationship comparison](https://github.com/cercova-studios/sqlite-vec/issues/39#issuecomment-7300990959) found 12 of 12 exact paths versus 7 for one-hop expansion. The four-hop cap removed a known false positive. The engine exposes witness paths but does not bind ranked hits to graph IDs automatically. | Freeze the hop cap before fresh tests. Verify hit-to-node identity and snapshot scope, then measure exact paths, negative controls, calls, bytes and latency against one-hop expansion. |
+
+### Recovery and integration
+
+The local removal candidate is `54271f5f2908a342c9a60043d7034c6780c6d4dd`.
+It has not been merged. Reconcile outstanding investigation work with its owner
+before integrating it. Keep the task writer fixture for actor- and mutation-bound
+retries and monotonic task revisions. Engine request-ID replay alone does not
+establish those guarantees.
+
+The [pinned adapter tree](https://github.com/cercova-studios/sqlite-vec/tree/1e180a8411aaadfb94a86d0d4568cb879736bff2/examples/search-lab)
+contains the original [setup](https://github.com/cercova-studios/sqlite-vec/blob/1e180a8411aaadfb94a86d0d4568cb879736bff2/examples/search-lab/README.md),
+fixtures, helper sources and conformance tests. Recover it in a separate checkout
+to avoid replacing current work. Model files and private inputs are separate.
+
+```sh
+git worktree add --detach ../adapter-reference 1e180a8411aaadfb94a86d0d4568cb879736bff2
+```
