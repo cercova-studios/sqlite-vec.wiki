@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Eleven studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Review the [integrated #185–#187 candidate](#read-integration-handoff) before merging the read path. Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to inform tool design. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Eleven studies completed.** Review the [#188 and #190 candidate](#evidence-and-application-handoff) on the [shared read implementation](#read-integration-handoff). Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to design the next rehearsal. G08 and G10 remain sealed. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -155,7 +155,21 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 | CLI and MCP | Both emitted exact 4 KiB and 64 KiB frames and returned a limit error one byte below. The graph and all three files were unchanged. Recovery used the original per-request allowances. |
 | Cancellation | An active hook interrupted rollback during development. Removing hooks before the final rollback check fixed the failure. Queued, active and late cancellation tests passed. |
 
-**Next owners.** The #127 integration owner should reconcile PR #182 and rerun the patches on the accepted base. Review the core dependency warning in the verification reports. The [#188 team](https://github.com/cercova-studios/sqlite-vec/issues/188) can use the candidate to bind evidence to claims, check reference freshness and distinguish incomplete coverage from absence. The [#190 team](https://github.com/cercova-studios/sqlite-vec/issues/190) can start application-only writes and transaction behavior separately. Keep G08 and G10 sealed until their respective entry checks pass.
+### Evidence and application handoff
+
+**#188 and #190 passed local integration together.** Apply the following four patches on `442793f`. Downloaded copies reproduced the exact Git tree of `56e920f`. Both issues remain open for review. [Architecture](GraphIR-Architecture#evidence-and-application-candidate) · [Evidence checks](https://github.com/cercova-studios/sqlite-vec/issues/188/artifacts/7) · [Application checks](https://github.com/cercova-studios/sqlite-vec/issues/190/artifacts/8).
+
+[Evidence](https://github.com/cercova-studios/sqlite-vec/issues/188/artifacts/1) · [Shared contracts](https://github.com/cercova-studios/sqlite-vec/issues/188/artifacts/2) · [Application session](https://github.com/cercova-studios/sqlite-vec/issues/190/artifacts/1) · [Application tests](https://github.com/cercova-studios/sqlite-vec/issues/190/artifacts/2)
+
+| Check | Result and boundary |
+| --- | --- |
+| Read regressions | 76 core and server tests passed. All 3,906 read comparisons still matched. Both transports enforced the 4 KiB and 64 KiB frame boundaries. |
+| #188 evidence | Across 48 G04 combinations, both transports matched 12 false, five true, 26 unknown, two not applicable and three unavailable targets. A valid route alone could not prove necessity in partial1. |
+| #188 continuity | 520 G07 host checks matched. The guard discarded 240 stale batches, released 80 current batches and refused 200 others. The host supplied restore identity, paging and restart execution. |
+| #190 application | 130 G09 cases and a combined application sequence passed against Ladybug 0.22.1. Six independent exports checked 22 persisted rows. Cancellation used a different long query. A veto exercised uncertain commit handling. |
+| #190 isolation | Each read transport rejected 25 effect requests. Logical state and file hashes stayed unchanged. |
+
+**Next owners.** The #127 integration owner should reconcile PR #182, review the dependency cycle reported around the shared compiler and rerun on the accepted base. For G08, #189 should compare fresh schemas and qualify the matched comparator, cumulative accounting and independent grader. For G10, #191 owns procedure and index behavior, #192 verified conversion and #193 the Python package. These implementation checks do not score either study.
 
 | Issue and responsible team | Requires | Evidence needed to merge |
 | --- | --- | --- |
@@ -170,7 +184,7 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 | [#193](https://github.com/cercova-studios/sqlite-vec/issues/193) · Python SDK and packaging | #190 | Installable Python profile over the same engine and driver controls |
 | [#194](https://github.com/cercova-studios/sqlite-vec/issues/194) · SDK verification | #191, #192, #193 | Two unchanged development applications and a sealed evaluation handoff |
 
-The evidence and application teams can work independently on the common read candidate. After #190, packaging can proceed while procedure behavior and conversion are qualified. The converter can prepare source inventory earlier, but its final tests depend on real index builders. G08 does not require the Python wheel. G10 does not require compact views or an inference run.
+Packaging can proceed against the session candidate while the procedure team qualifies index behavior. Final conversion tests require the real index builders. G08 does not require the Python wheel. G10 does not require compact views or an inference run.
 
 ### Shared qualification
 

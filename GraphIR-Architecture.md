@@ -30,6 +30,20 @@ This library slice accepts one node type and one relationship type per graph. Ta
 
 See the [read integration handoff](GraphIR-Roadmap#read-integration-handoff) for the tested limits and next owners.
 
+### Evidence and application candidate
+
+**Local candidate `56e920f` builds on `442793f`.** The two interfaces share read semantics. The application holds a writable connection. The agent sees a prefiltered graph document. Neither interface automatically publishes an application commit into the other. See the [handoff](GraphIR-Roadmap#evidence-and-application-handoff) for patches and exclusions. [Evidence checks](https://github.com/cercova-studios/sqlite-vec/issues/188/artifacts/7) · [Application checks](https://github.com/cercova-studios/sqlite-vec/issues/190/artifacts/8).
+
+**How an agent checks a claim.** Discover types and limits, then use an exact ID or choose from at most five visible candidates distinguished by name and zone. A checked bypass disproves necessity even on incomplete data. A path through a node establishes existence alone. A positive necessity claim requires reachability, complete coverage, no known gaps and no bypass. Complete disconnection gives `not_applicable`. Insufficient evidence gives `unknown`. An execution error has no verdict.
+
+The importer filters records and declares coverage. It supplies source revision, UTF-8 offsets, digest and canonical edge bytes. A missing or invalid record creates a gap. Compact and expanded views preserve the same evidence and freshness. Optional context can be clipped. Time remains unknown. A citation locates a claim. Fetch recomputes it on a fresh snapshot and checks the claim and document digest. The digest conveys no access rights.
+
+**How a host continues work.** Keep pending pages or fetch data inside a Rust reference. Recheck visibility, scope, normalized query including page key or source IDs, order, schema, generation, independent restore identity and expiry. Only a current reference releases data once. Stale data is discarded before the host restarts from root once under the same meter. Without restore authority, stay in one snapshot. CLI and MCP do not accept continuation state.
+
+**How an application writes.** Open a dedicated Rust session on a new or session-owned SQLite store. The host registers CSV bytes under a name. Catalog, nodes, edges and properties live in ordinary tables. Temporary views let the read compiler see uncommitted changes on the same connection. Results are buffered. Reads accept one node label per pattern. Cross-label relationships can be stored. Raw vector projections remain outside the profile.
+
+Parse the full batch and check effects before dispatch. A syntax error prevents execution. A later binding or mutation error preserves earlier autocommits but aborts an explicit transaction. A nested BEGIN aborts the active transaction. Prepare one statement at a time. Use host methods for savepoints. On an uncertain commit, reopen and check durable state before retrying.
+
 ## Compatibility is a versioned contract
 
 The [G03–G05 findings](GraphIR-Roadmap#conversion-evidence-and-adjacency) support a staged, schema-specific conversion and separate coverage checks for claims about absence. The packed SQLite adjacency prototype missed both adoption gates. Keep it out of the default design. A different layout needs a fresh comparison.
