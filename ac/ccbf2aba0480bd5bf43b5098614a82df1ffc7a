@@ -1,0 +1,23 @@
+Integration-Roadmap.md
+  s_093011e8b05c21::t_f86c30393d7ce7 30-31
+Reproducing-Experiments.md
+  s_093011e8b05c21::t_4507e8596ab505 7-8
+Trace-Analytics.md
+  s_093011e8b05c21::t_2a33e869a263d0 48-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "acccbf2aba0480bd5bf43b5098614a82df1ffc7a",
+  "prompts": {},
+  "sessions": {
+    "s_093011e8b05c21": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a28059-b60e-7bd2-a091-8b65c865f338",
+        "model": "unknown"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
