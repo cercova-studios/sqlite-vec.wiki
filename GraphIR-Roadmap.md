@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Eight studies completed · 23 December 2026.** Carry the tested query semantics and converter into [G09](https://github.com/cercova-studios/sqlite-vec/issues/164). [G12](https://github.com/cercova-studios/sqlite-vec/issues/181) can evaluate traversal selection independently. Before G08, integrate the reference and budget checks into an agent-facing implementation and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Ten studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Connect the Cypher and typed frontends to one binder. Keep fixed traversal plans. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -74,9 +74,30 @@ All 50 graphs completed the budget sweeps. The first unordered BFS LIMIT 1 still
 
 A 4,097-byte request transiently allocated 5,120 bytes. The native helper freed the allocation and rejected it. All 100 neighboring raw probes exceeded their allowance before rejection. The experimental power-of-two policy avoided this behavior here but sacrifices capacity and depends on allocator size classes. Keep physical memory bounds unavailable. Explicitly distinguish accepted payload, peak allocation, retained cache, VM work, temporary encoding and bytes sent.
 
-### G12 · Select the traversal plan
+## Compatibility and traversal results
 
-[New experiment #181](https://github.com/cercova-studios/sqlite-vec/issues/181) is planned. G05 showed a cache crossover. G11 showed that an output limit cannot guarantee cheap graph construction. Compare indexed recursive SQL, streaming BFS and cached CSR against a selector charged for its own estimates. Require exact answers and test warm reuse, cold starts, eviction and write invalidation near measured cache admission transitions. This decision selects traversal, independent of G06 ranking. Read the [protocol](https://github.com/cercova-studios/sqlite-vec/issues/181/artifacts/1) before choosing a workload or starting timings.
+### G09 · Keep the supported Cypher list explicit
+
+The [compatibility replay](https://github.com/cercova-studios/sqlite-vec/issues/164/artifacts/6) matched all seven Graphify-Max templates and nine of twelve Local Context templates on synthetic inputs. Local Context can return the expected cosine ranking yet still fail during setup. The candidate rejected extension loading, vector index creation and full-text index creation before effects. Keep those operations outside the supported profile until their behavior is implemented and tested.
+
+All 200 generated cases met expectations, including ten explicit exclusions. The G03 import preserved both parallel edges and a repeated self-loop. CLI and MCP each rejected three write-shaped requests without changing the database. See the [receipts](https://github.com/cercova-studios/sqlite-vec/issues/164/artifacts/7).
+
+Only walks reused G02 Bind. Two exact-template catalogs can test expected behavior, but they leave shared compilation unproven. Before G08, run a matched Cypher comparator through the same binder as typed requests. Before G10, qualify the application SDK, procedures and transaction behavior on converted data. Keep the evaluation application sealed.
+
+### G12 · Keep fixed traversal plans
+
+The [held-out replay](https://github.com/cercova-studios/sqlite-vec/issues/181/artifacts/8) rejected the adaptive selector. All five arms matched the oracle across 1,620 paired requests. Streaming breadth-first search won the development comparison. On held-out graphs the adaptive rule took 85.35% longer than streaming. The paired 95% bootstrap interval ranged from 54.40% to 126.82% longer.
+
+| Gate | Fixed comparison | Adaptive | Decision |
+| --- | --- | --- | --- |
+| Total read and scheduled insert time | 95.82 ms streaming | 177.59 ms | Missed 15% savings |
+| First-touch read p95 | 0.538 ms streaming | 2.178 ms | Exceeded 10% allowance |
+| Writer pair p95 | 0.207 ms indexed SQL | 0.330 ms | Exceeded 10% allowance |
+| Process peak | 24.78 MiB streaming | 25.39 MiB | Within 10% |
+
+The other five read regimes improved at p95. Dispatch and metadata checks cost 40.80 ms across the adaptive replay. First reads on chains accounted for 75.95 ms of the 81.78 ms total gap in this run. On the chain, the native cache retained 500,000 edges but declined 460,000. A single edge-count cutoff would miss that reversal. In a separate [allocation probe](https://github.com/cercova-studios/sqlite-vec/issues/181/artifacts/22), one million edges added 38.60–70.85 MB to peak SQLite allocation even though the cache retained zero bytes.
+
+Keep fixed plans and the streaming comparison for this workload. Reproduce the first-touch outliers separately before attributing them to the selector. Longer reuse could change the outcome. These [measurements](https://github.com/cercova-studios/sqlite-vec/issues/181/artifacts/9) concern exact reach and existence on synthetic SQLite views. G06 addresses ranking separately. G11’s hard allocation limit remains open.
 
 ## Experiment register
 
@@ -141,7 +162,7 @@ First exercise a two-hop relationship query with an optional property, a direct 
 
 ### 4. Optimize only equivalent plans
 
-G05 rejected the tested packed index. Use G06 to constrain ranking and G12 to test traversal selection separately. Coordinate timing slots with [#140](https://github.com/cercova-studios/sqlite-vec/issues/140) and [#148](https://github.com/cercova-studios/sqlite-vec/issues/148). Reuse their writer-progress and restore controls where compatible. Do not import a pass across different revisions or workloads.
+G05 rejected the tested packed index. Use G06 to constrain ranking. Keep G12’s streaming baseline for further traversal comparisons. Rerun both studies on integrated plans before changing defaults. Coordinate timing slots with [#140](https://github.com/cercova-studios/sqlite-vec/issues/140) and [#148](https://github.com/cercova-studios/sqlite-vec/issues/148). Reuse their writer-progress and restore controls where compatible. Do not import a pass across different revisions or workloads.
 
 Prefer the indexed SQL baseline when optional indexes fail their cost gates. Keep approximate plans explicit. Re-run G02, G11 and both affected delivery suites on the integrated build before enabling a new default. A measured kernel win does not establish a faster investigation.
 
