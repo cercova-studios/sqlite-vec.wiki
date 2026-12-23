@@ -37,6 +37,16 @@ Count each original failed call once. Require explicit retry links and matching 
 
 [Datastore work #5](https://github.com/cercova-studios/sqlite-vec/issues/5) owns the first three model-free studies alongside incremental import and usage checks. [Quail work #39](https://github.com/cercova-studios/sqlite-vec/issues/39) owns the last two. Keep A12 deferred until a real workflow demonstrates a gap in rules and independent labels exist. A12.1 uses recorded judgments. A12.2 requires a separate inference budget and approval. Keep automatic answers and durable memory outside this decision.
 
+### Adaptive stopping and task correctness
+
+**Adaptive stopping saved tokens but lost answers when a question needed standalone failures.** In the [independently graded synthetic study](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/5), each of six journals contained a linked failure and three standalone failures. Each journal had one linked, one standalone and one mixed question.
+
+At 4 KiB on both CLI and MCP, stopping after linked evidence reduced logical inference from 2,038 to 1,472 tokens across 18 questions. Correct answers fell from 17 to 6. The shorter prompt gained one linked answer but lost all 12 standalone and mixed answers. Tokens per correct answer rose from 120 to 245. The model returned the requested empty object in only 2 of 12 cases with insufficient evidence.
+
+At 1 KiB on MCP, packet and chains both scored 6/18 and used 1,472 tokens. Neither retained the standalone evidence. The selector’s `satisfied` status describes linked evidence only. It cannot establish that the user’s question is answered.
+
+Keep the general policy unchanged. Test stopping only when the requested evidence is present, with any additional fetch charged to the original budget. This study used a local candidate, synthetic Codex journals and one model. It measures answers, not repairs or natural task frequencies.
+
 ### Investigation costs
 
 The [independent replication](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/5) used the [frozen plan](https://github.com/cercova-studios/sqlite-vec/issues/75/artifacts/4). All three arms returned identical answers across 732 synthetic investigations. Indexed SQLite, SQLite with in-memory receipts and DuckDB measured 3.729, 3.612 and 4.160 ms warm p95 respectively. Peak process memory was 24.58, 24.70 and 69.44 MiB.

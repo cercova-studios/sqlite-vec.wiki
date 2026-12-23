@@ -1,5 +1,9 @@
 # Reproducing experiments
 
+## Adaptive trace selection
+
+For [#178](https://github.com/cercova-studios/sqlite-vec/issues/178), read the [protocol](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/3) and [results](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/5). Download the [grading bundle](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/6) and [paired observations](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/7) as task-replay.json and rows.json. Use the commands in the report to reproduce the [cost and correctness table](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/8) without a GPU. The expected grades SHA-256 is `2de083a421fca6f0a0acdb653f3e67986a2b788971160c5abf11ec9e0223d757`.
+
 ## GraphIR and Ladybug compatibility
 
 The [experiment register](GraphIR-Roadmap#experiment-register) tracks eleven protocols. G01 and G02 used `ladybug==0.22.1` on macOS arm64 with SQLite 3.53.1. Read [the decisions and exclusions](GraphIR-Roadmap#what-the-first-two-studies-established) before reusing evidence.
