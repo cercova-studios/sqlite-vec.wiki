@@ -1,0 +1,23 @@
+GraphIR-Architecture.md
+  s_693bb68d305365::t_5bf0b42fd3145c 91,95-128
+GraphIR-Roadmap.md
+  s_693bb68d305365::t_0f079d81aa7fa1 3,102-117,134,147-148
+Reproducing-Experiments.md
+  s_693bb68d305365::t_bd7a95e503acdb 11,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1536b13731c1073f1e20fffa377a33d0409f4c7",
+  "prompts": {},
+  "sessions": {
+    "s_693bb68d305365": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a29f8e-83a5-7981-877f-4f7208a22fb1",
+        "model": "unknown"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
