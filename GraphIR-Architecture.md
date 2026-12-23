@@ -1,6 +1,6 @@
 # One graph engine for Ladybug applications and agent investigations
 
-**Proposed architecture · 22 December 2026.** The target is to run unchanged applications within a tested Ladybug profile after data conversion, and to let agents ask bounded questions whose answers include verifiable evidence. Qualify each promise independently. Start with the [implementation roadmap and experiment queue](GraphIR-Roadmap).
+**Proposed architecture · 23 December 2026.** The target is to run unchanged applications within a tested Ladybug profile after data conversion, and to let agents ask bounded questions whose answers include verifiable evidence. Qualify each promise independently. Start with the [integrated design](#integrated-implementation) and [implementation queue](GraphIR-Roadmap#implementation-queue).
 
 ## What exists today
 
@@ -47,6 +47,60 @@ Agent CLI/MCP -> validated read request + host policy ---+          |
 5. **Presenter.** Preserve typed application rows losslessly. For agents, select a bounded projection with evidence references. Keep the existing JSON/JSONL envelopes stable and negotiate new operations by version.
 
 The application frontend may construct write plans on a separately authorized connection. The agent frontend accepts only a closed set of read operations. Enforce read-only access at connection and statement admission as well as in the type checker. Never expose arbitrary SQL, file paths, extension loading or a callable write procedure through a read tool. An ordinary SQLite caller with separate file access remains outside this boundary.
+
+## Integrated implementation
+
+**Proposed decision.** Embed one binder and executor in the Rust engine. The Python package and the existing vecsearch server call that library in process. They share checked reads and typed results. Only a separately opened application session can submit effects. The [implementation queue](GraphIR-Roadmap#implementation-queue) tracks the work. Neither study is ready to score.
+
+### Where to integrate
+
+At [main fb05901](https://github.com/cercova-studios/sqlite-vec/tree/fb05901632a4a93beb32a2e6045c1da16f11a9f1/engine/crates), the Rust workspace separates native execution, portable queries and server transports. [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) is the active consolidation candidate. Its [graph_query](https://github.com/cercova-studios/sqlite-vec/blob/4e2e659f953deba62b1798caab969dde0e5ad92a/engine/crates/vecsearch-core/src/graph.rs) reads one versioned graph document into a private in-memory connection per call. That preserves one eligible node and edge set, but cannot expose an application's uncommitted writes. Keep that route compatible. Coordinate with [#127](https://github.com/cercova-studios/sqlite-vec/issues/127) before splitting its Plan or Control. Recheck the landed revision. Preserve the retrieval comparator even if search-lab retires.
+
+| Proposed owner | Inputs and outputs | Boundary |
+| --- | --- | --- |
+| vecsearch-core graph module | Typed request or parsed Cypher → unresolved expressions → checked read → typed row cursor | Own catalog resolution, semantics, fixed SQL lowering, connection lifetime and cancellation. Start with sibling modules under graph as responsibilities grow. |
+| vecsearch-server | Existing CLI/MCP → validated read request → evidence and complete frame | Reuse [citation handling](https://github.com/cercova-studios/sqlite-vec/blob/4e2e659f953deba62b1798caab969dde0e5ad92a/engine/crates/vecsearch-server/src/evidence.rs) and [framing](https://github.com/cercova-studios/sqlite-vec/blob/4e2e659f953deba62b1798caab969dde0e5ad92a/engine/crates/vecsearch-server/src/frames.rs) where their contracts match. Keep the evaluation Cypher reader outside normal tool discovery. |
+| Proposed optional Python binding | Database → connection → prepared query or batch → SDK results | A thin native wheel owns Rust handles and Python value conversion. Keep Python and Ladybug dependencies out of the server and SQLite extension. |
+| Offline converter | Pinned Ladybug reader → typed batches → verified SQLite target | A separate process reads originals. The candidate wheel must operate without the original driver. |
+
+### One read from both frontends
+
+The following signatures describe internal responsibilities. The types are illustrative. They are neither a public wire format nor a second query language.
+
+```text
+parse_cypher(text, profile)       -> UnboundBatch
+decode_read(operation, arguments) -> UnboundRead
+bind_read(session, expr, values)  -> CheckedRead
+lower(read, capabilities)         -> PhysicalRead
+execute(session, read, meter)     -> RowCursor<Schema, TypedRow>
+apply(app_session, checked_batch) -> StatementResults
+```
+
+1. Decode bounded input and reject duplicate fields, trailing effects and invalid parameters. Resolve the host-selected graph and policy inside one snapshot. The document route pins its version before materialization. The table route borrows the current SQLite transaction, including a writer's own changes. A standalone read owns and releases its transaction.
+2. Bind identifiers through the catalog. Key prepared shapes by profile, schema generation and scope. Revalidate on reuse. Bind values afresh. Keep variable names and output aliases separate from operator identity. Carry element type, NULL, edge identity, multiplicity, required order, exactness and effects through lowering.
+3. Compare the normalized operator tree for equivalent reads before presentation. For example, use `MATCH (a:V {k:$k})-[x:E]->(b:V)-[y:E]->(d:V) RETURN d.k,x.eid,y.eid` and a typed two-step expansion projecting the destination and both edge IDs. With A→B edges 11 and 12, B→D edge 13 and A→D edge 14, both return the bag (D,11,13), (D,12,13). A separate reach request returns D once at depth one. Denying B removes both bindings. Retain a row for a missing optional property. See [G02](GraphIR-Roadmap#what-the-first-two-studies-established) and [G09](GraphIR-Roadmap#compatibility-and-traversal-results).
+4. Execute indexed joins for bindings and fixed streaming expansion for distinct reach. Filter the authorized population before exact vector ranking. Respect the requested tie order. [G06](GraphIR-Roadmap#ranking-references-and-resource-limits) and [G12](GraphIR-Roadmap#compatibility-and-traversal-results) rule out the tested dispatch heuristics. No learned selector, packed adjacency or global prefix is needed for either evaluation.
+5. Preserve the typed stream for SDK consumers. The agent presenter consumes checked records and proof inputs before closing the snapshot. On failure, release statements and request-specific interrupt hooks. Roll back only the transaction owned by this operation. Surface the pinned driver's transaction state on application errors. Never replay an uncertain commit.
+
+### G08 read boundary
+
+[Shared reads and budgets](GraphIR-Roadmap#implementation-queue) feed [the evidence interface](https://github.com/cercova-studios/sqlite-vec/issues/188) and [the five-arm harness](https://github.com/cercova-studios/sqlite-vec/issues/189). See the [G08 entry criteria](GraphIR-Roadmap#ready-to-run-g08).
+
+Use a host-selected read session with SQLite enforcement, statement admission and a read-only plan type. A caller flag cannot elevate it. The Ladybug baseline receives a physically scoped disposable graph and a read-only query subset. The compatible Cypher arm uses that same subset. Keep result access, disclosure policy and graph changes equivalent across arms. Freeze differences in expressiveness explicitly.
+
+The first interaction is discovery → resolve → expand or verify → fetch. Compose steps within one snapshot where possible. A compact result can omit properties but must retain the conclusion, limitations and retrievable proof. Expanded output derives from the same result. A host coverage record must identify the relevant node, edge, origin and revision domain before the engine can certify absence. Never derive ingestion completeness from a successful traversal.
+
+Use the [G07](GraphIR-Roadmap#ranking-references-and-resource-limits) one-use reference policy for the first version. An opaque handle resolves to a bounded host record with scope, query, order, schema, data generation, trusted restore identity, expiry and source digest. Revalidate before returning content. Consume atomically and evict on expiry. A changed generation discards the accumulated answer. Restart once within the original budget. Missing restore authority disables cross-call continuity. Denial, expiry and replay reveal no hidden identifiers. A response that cannot fit even the minimum error must fail at admission.
+
+### G10 application boundary
+
+[Application transactions](https://github.com/cercova-studios/sqlite-vec/issues/190) support [procedures](https://github.com/cercova-studios/sqlite-vec/issues/191), [conversion](https://github.com/cercova-studios/sqlite-vec/issues/192) and [Python packaging](https://github.com/cercova-studios/sqlite-vec/issues/193). The [qualification run](https://github.com/cercova-studios/sqlite-vec/issues/194) checks the [G10 entry criteria](GraphIR-Roadmap#ready-to-run-g10).
+
+Create an application connection against the converted or newly created canonical store. Keep the pinned file lifecycle and the driver's transaction boundaries. A prepared read and a preceding write share one connection. Validate the entire batch's syntax and allowed effects before dispatch. Resolve schema changes in statement order. Keep index updates, catalog changes and generation publication consistent with commit and savepoint rollback. A derived generation that cannot be certified stays unavailable. Direct writers without a trustworthy invalidation mechanism disable reuse.
+
+[G09](https://github.com/cercova-studios/sqlite-vec/issues/164/artifacts/6) answered the cosine query even though setup failed. The application profile therefore needs observable behavior for LOAD, CREATE_VECTOR_INDEX and CREATE_FTS_INDEX. Map pinned, host-approved features to local implementations. Verify catalog visibility, build failures, duplicate definitions, maintenance and reopen. Reject arbitrary paths and unsupported options before effects. Preserve exact eligible cosine and application-side keyword scoring. A successful no-op would hide a compatibility failure.
+
+Stream positional rows and metadata into the Python result object. Materialize a DataFrame or Arrow result only when requested. Pin close, iterator invalidation, prepared reuse, cancellation, async behavior and errors through driver controls. Keep the original file read-only. The converter and a newly created database must produce the same catalog and key encodings. [G03](https://github.com/cercova-studios/sqlite-vec/issues/157/artifacts/4) supplies a staging control. Qualify fresh-process recovery and the application schemas separately.
 
 ## Storage, identity and migration
 

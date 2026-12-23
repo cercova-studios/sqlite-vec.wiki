@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Ten studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Connect the Cypher and typed frontends to one binder. Keep fixed traversal plans. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Ten studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Start with [#185 and the implementation queue](#implementation-queue) to connect both frontends to one binder. Keep fixed traversal plans. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -116,51 +116,60 @@ Keep fixed plans and the streaming comparison for this workload. Reproduce the f
 | [G11 · #166](https://github.com/cercova-studios/sqlite-vec/issues/166) | Enforce work, memory and output limits across composed plans | [Plan](https://github.com/cercova-studios/sqlite-vec/issues/166/artifacts/1) |
 | [G12 · #181](https://github.com/cercova-studios/sqlite-vec/issues/181) | Select indexed SQL, streaming or cached CSR for bounded traversal | [Plan](https://github.com/cercova-studios/sqlite-vec/issues/181/artifacts/1) |
 
-## Delivery sequence
+## Implementation queue
 
-### 1. Freeze the compatibility target and build the oracle
+Start with [the integrated architecture](GraphIR-Architecture#integrated-implementation). These are implementation tickets. The two evaluation issues retain the frozen protocols and own the decisions. Closing a ticket means its public controls passed. It says nothing about performance on unseen tasks or applications.
 
-The SDK owner records calls, query shapes and failure behavior on original applications. Publish a release-specific feature matrix and reserve the independent application for final evaluation. Keep unavailable features in the denominator. If Python is a poor fit, revisit the first binding before implementing it.
+**First merge.** Coordinate with [#127](https://github.com/cercova-studios/sqlite-vec/issues/127) and [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182). Pin the candidate revision and preserve a runnable retrieval comparator. Start [#185](https://github.com/cercova-studios/sqlite-vec/issues/185) there. Keep the existing document route and add the scoped table route in the same engine. Do not add another server or extend search-lab. If the consolidation changes, rebase the integration tests and record the replacement entry point.
 
-In parallel, the semantics owner extends the existing graph fixtures. Capture inputs once and compare results as typed records. Use ordered rows only where order is promised. Compare bags elsewhere and validate tied paths against the set of legal answers. Resolve disagreements between the reference database and the independent oracle before optimizing.
-
-**Exit with** a frozen application profile, required procedures, public development cases, hidden evaluation custody and an executable oracle that rejects deliberately wrong rewrites. G01 and G02 must identify the exact dialect under test.
-
-### 2. Deliver one typed query through SQLite
-
-Start inside the existing Rust engine under the [#127 consolidation plan](https://github.com/cercova-studios/sqlite-vec/issues/127). The following are proposed module responsibilities. Keep them together until independent consumers need a split.
-
-| Responsibility | Proposed interface | Failure behavior |
+| Issue and responsible team | Requires | Evidence needed to merge |
 | --- | --- | --- |
-| Catalog | resolve(scope, schema, key) → typed identity | Reject invalid domains or stale mappings before execution |
-| Binder | bind(request, catalog) → checked read plan | Reject ambiguity, unsupported semantics and untrusted identifiers |
-| Planner | lower(plan, capabilities, budgets) → physical steps | Record why a faster path was ineligible |
-| Runtime | execute(steps, transaction, meter) → typed row stream | Propagate interruption, busy and budget errors atomically |
-| Evidence | project(rows, policy, view) → bounded response | Preserve a verified reference or report unavailable evidence |
+| [#185](https://github.com/cercova-studios/sqlite-vec/issues/185) · Engine and catalog | Agreed #182 base | One scoped snapshot and two edge-distinct bindings on both sources |
+| [#186](https://github.com/cercova-studios/sqlite-vec/issues/186) · Compiler | #185 | Equivalent Cypher and typed plans with matching rows and errors |
+| [#187](https://github.com/cercova-studios/sqlite-vec/issues/187) · Runtime and transport | #185 | No mutation through reads, complete frames and clean cancellation |
+| [#188](https://github.com/cercova-studios/sqlite-vec/issues/188) · Agent interface | #186, #187 | Counterexample, unknown and stale recovery across both transports |
+| [#189](https://github.com/cercova-studios/sqlite-vec/issues/189) · Agent evaluation | #188 | Five arms, independent grading controls and cumulative budget receipts |
+| [#190](https://github.com/cercova-studios/sqlite-vec/issues/190) · Application compiler | #186, #187 | Application-only schema, COPY, writes and transaction replay |
+| [#191](https://github.com/cercova-studios/sqlite-vec/issues/191) · Application procedures | #190 | Observable LOAD, vector and FTS behavior with scoped exact ranking |
+| [#192](https://github.com/cercova-studios/sqlite-vec/issues/192) · Storage and migration | #190, #191 | Verified conversion, interrupted publication and rollback rehearsal |
+| [#193](https://github.com/cercova-studios/sqlite-vec/issues/193) · Python SDK and packaging | #190 | Installable Python profile over the same engine and driver controls |
+| [#194](https://github.com/cercova-studios/sqlite-vec/issues/194) · SDK verification | #191, #192, #193 | Two unchanged development applications and a sealed evaluation handoff |
 
-First exercise a two-hop relationship query with an optional property, a direct shortcut and two parallel edges. Send a typed request through the engine, execute parameterized SQL and compare rows with G02. Add the equivalent Cypher query through the same binder when G09 starts. Inspect both the row bag and a separate distinct reach request. Use current native helpers only for plans meeting their precise preconditions.
+After #185, compiler and runtime work can proceed in parallel. After #186 and #187, the evidence and application teams can work independently. After #190, packaging can proceed while procedure behavior and conversion are qualified. The converter can prepare source inventory earlier, but its final tests depend on real index builders. G08 does not require the Python wheel. G10 does not require compact views or an inference run.
 
-**Exit with** the first public read journey, scope rejection tests, evidence for transaction visibility and G11 limit tests. Preserve existing CLI and MCP contracts. A failed bound disables the affected capability.
+### Shared qualification
 
-### 3. Qualify two independent delivery tracks
+1. **Exercise a public read.** Compare scoped table and graph-document answers on the common domain. Preserve the original traversal and witness contracts. Include a shortcut, parallel edges, a denied intermediary, an absent anchor and an isolated anchor. A deliberately substituted BFS must fail the binding check.
+2. **Prove both frontends use the same semantics.** Compare normalized plans, typed bags and ordered pages against pinned Ladybug and independent fixtures. Vary spelling, names and bound values beyond G09 templates. Compare failures and effects as well as rows. Require a failing control for ignored scope, duplicate loss and an invalid reference.
+3. **Protect the boundary.** Test complete CLI and MCP frames at adjacent limits, stale generations, cancellation and reuse. Collect work, temporary and retained bytes separately. Reject an unachievable budget explicitly. Preserve G11's restriction on physical allocation promises.
+4. **Pin each candidate.** Record base and candidate commits, dependency locks, binaries, fixtures, supported capabilities, flags and exclusions. Requalify affected checks after merges. Record the first failing request and the recovery result. Use the [integration evidence contract](Integration-Roadmap) and reserve performance timing with [#75](https://github.com/cercova-studios/sqlite-vec/issues/75).
 
-**Application track — G03 → G09 → G10**
+### Ready to run G08
 
-1. Build an offline converter with a read-only source, fresh target, type ledger and independently checked manifest. Reject unsupported value domains before cutover.
-2. Implement only the frozen profile first. Lower fixed bindings, optional patterns, projections and aggregates before recursive paths. Add schema and mutation support on application connections with explicit transaction tests. Qualify required vector and lexical procedures separately.
-3. Implement package loading, prepared parameters, row conversion, error mapping, lifecycle and the integrations exercised by G01. Run original suites on clean installations. Publish an exclusions list and retain the original database.
-4. After the first profile, repeat inventory and replay for each additional SDK, procedure family and release. Keep full dialect, direct file opening and ABI claims unverified until dedicated suites exist.
+[Agent evaluation #162](https://github.com/cercova-studios/sqlite-vec/issues/162) starts after #189 demonstrates a complete unscored dry run. The evaluation owner must independently freeze 60 fresh tasks, 12 each for lookup, multi-hop, counterexample, missing data and stale evidence. Exclude [#143](https://github.com/cercova-studios/sqlite-vec/issues/143) reserves. Keep task authorship and blind grading separate from implementation.
 
-**Agent track — G04 + G07 + G11 → G08**
+| Comparison | What it checks |
+| --- | --- |
+| Ladybug Cypher vs compatible Cypher | Backend behavior on the shared grammar and eligible graph |
+| Compatible Cypher vs expanded typed reads | Effect of typed operations on the same engine |
+| Expanded vs compact typed reads | Presentation cost with the same checked result |
+| Frozen retrieval tools vs typed reads | Value over the current workflow on comparable tasks |
 
-1. Add bounded discovery, identity resolution, relationship expansion and evidence fetch. Reuse citation validation from [#127](https://github.com/cercova-studios/sqlite-vec/issues/127). Preserve the byte and call accounting in [#152](https://github.com/cercova-studios/sqlite-vec/issues/152).
-2. Implement one finite verification property with a counterexample and an explicit empty-domain check. Add revision-bound continuation and test stale, denied, unavailable and interrupted requests.
-3. Join multiple operations in one transaction before adding cross-call state. If continuity fails G07, keep single-call evidence and report the limitation. Do not present the reduced surface as a passing full study.
-4. Once G09 supplies the matched Cypher comparator, run the blinded G08 comparison. Separate backend effects, typed interface effects and compact view effects. Preserve both successful and unsupported conclusions.
+Freeze the capability matrix, model authorization, local build, tokenizer, prompts, tool descriptions, decoding and order. Five arms × 60 tasks × three paired seeds gives 900 scheduled attempts. Record applicability before scoring. Count every failure, page, retry, schema token and citation check. Enforce 12 calls, 32k model tokens, 65,536 bytes per response and 180 seconds per attempt. Apply the protocol's separate case and resource limits.
 
-**Exit independently.** G10 controls application compatibility claims. G08 controls the agent interface recommendation. Neither authorizes search-lab retirement or substitutes for [#143 outcome verification](https://github.com/cercova-studios/sqlite-vec/issues/143).
+Promote only with no unsupported definitive negatives on incomplete tasks, no citation or scope violations, supported success at least as high as every applicable baseline, and at least 20% lower median tokens than compatible Cypher. The task-clustered 95% paired interval must exclude zero savings. Keep views opt-in on failure. Report time to first evidence, total time, abstentions and error counts. G08 does not decide search-lab retirement.
 
-### 4. Optimize only equivalent plans
+### Ready to run G10
+
+[Application evaluation #165](https://github.com/cercova-studios/sqlite-vec/issues/165) starts after #194 supplies one pinned wheel, converter, profile and independently checked exports. Use the two development applications for implementation. Preserve independent custody of the third application until the candidate and pass criteria are frozen. Keep missing capabilities and failed trials visible.
+
+1. **Rehearse on copies.** Verify all 19 development shapes, including the three setup gaps, and the 200 generated expectations through public APIs. The generated exclusions must still fail explicitly. Compare new and converted databases, persisted records, index behavior, error classes, restart and recovery. Verify the original remains usable before accepting writes. After divergence require reconciliation or verified reverse migration.
+2. **Freeze before opening the holdout.** Record platform, source and package hashes, startup flags, original assertions, expected exports, declared async and Arrow coverage, filesystem behavior and recovery steps. Use separate environments. Permit only dependency substitution and data location configuration.
+3. **Run independently.** Compare all three unchanged suites across three clean installs per supported platform. Capture skips, unsupported calls, cold start, peak memory, p95, file growth and final typed state. Use at least 100 measurements per reported p95 stratum. Require zero source edits, no extra skips, every required test passing and equivalent durable effects. A failed holdout blocks broad replacement. Publish per-application exclusions.
+
+If either study is blocked, preserve the other track's independent results. Keep the candidate opt-in. No evaluation authorizes migrations of real data or post-write fallback to a stale file.
+
+## Optimize only equivalent plans
 
 G05 rejected the tested packed index. Use G06 to constrain ranking. Keep G12’s streaming baseline for further traversal comparisons. Rerun both studies on integrated plans before changing defaults. Coordinate timing slots with [#140](https://github.com/cercova-studios/sqlite-vec/issues/140) and [#148](https://github.com/cercova-studios/sqlite-vec/issues/148). Reuse their writer-progress and restore controls where compatible. Do not import a pass across different revisions or workloads.
 
@@ -168,7 +177,7 @@ Prefer the indexed SQL baseline when optional indexes fail their cost gates. Kee
 
 **Extension check.** Adding weighted paths should touch the path contract, eligibility rules, kernel and oracle while preserving existing reach results. Adding another SDK should reuse plan binding and transaction execution and change only driver conversion, packaging and conformance fixtures. Revisit the boundary if either change duplicates semantics across frontends.
 
-### 5. Release, observe and withdraw
+## Release, observe and withdraw
 
 Publish the exact build, profile, supported matrix, conversion manifest format, limits, known divergences and rollback procedure. Run first on disposable copies. Compare scope, result identity, latency, bytes, memory, busy rates and cancellation outcomes against the frozen baseline. Fail closed on stale data, invalid evidence or scope divergence. Disable optional operators independently. Require explicit authorization for real migrations and reconcile post-cutover writes before switching back.
 
