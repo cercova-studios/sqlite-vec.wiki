@@ -88,9 +88,43 @@ apply(app_session, checked_batch) -> StatementResults
 
 Use a host-selected read session with SQLite enforcement, statement admission and a read-only plan type. A caller flag cannot elevate it. The Ladybug baseline receives a physically scoped disposable graph and a read-only query subset. The compatible Cypher arm uses that same subset. Keep result access, disclosure policy and graph changes equivalent across arms. Freeze differences in expressiveness explicitly.
 
-The first interaction is discovery → resolve → expand or verify → fetch. Compose steps within one snapshot where possible. A compact result can omit properties but must retain the conclusion, limitations and retrievable proof. Expanded output derives from the same result. A host coverage record must identify the relevant node, edge, origin and revision domain before the engine can certify absence. Never derive ingestion completeness from a successful traversal.
+When the target is clear, accept a direct question. Offer discovery and resolution on demand. Include useful evidence without requiring a separate fetch. Compose steps within one snapshot where possible. A compact result can omit properties but must retain the conclusion, limitations and retrievable proof. Expanded output derives from the same result. A host coverage record must identify the relevant node, edge, origin and revision domain before the engine can certify absence. Never derive ingestion completeness from a successful traversal.
 
 Use the [G07](GraphIR-Roadmap#ranking-references-and-resource-limits) one-use reference policy for the first version. An opaque handle resolves to a bounded host record with scope, query, order, schema, data generation, trusted restore identity, expiry and source digest. Revalidate before returning content. Consume atomically and evict on expiry. A changed generation discards the accumulated answer. Restart once within the original budget. Missing restore authority disables cross-call continuity. Denial, expiry and replay reveal no hidden identifiers. A response that cannot fit even the minimum error must fail at admission.
+
+### Agent decisions and recovery
+
+See [the G13 results](GraphIR-Roadmap#g13-agent-interface-pilot) before selecting a public schema.
+
+**Design for the next decision.** Keep one internal set of read operations. A tool name, an operation selector and a presentation view are independent interface choices. Bind them to the same checked plan before scoring any difference. Expose only the host-approved surface for a session. Preserve existing JSONL, CLI and MCP contracts. Do not register every experimental spelling as a new public tool.
+
+For the next development comparison, try `query` for bounded typed operations and `fetch` for evidence detail. A typed query accepts neither arbitrary SQL nor a plan supplied by the model. Provide executable examples beside the schema. In the G13 fixture, the request `{"tool":"query","op":"verify","id":5,"to":7,"via":6}` asks whether every path from 5 to 7 passes through 6. The correct verdict is `unknown` because the graph is incomplete. A path through 6 proves existence only. Bind the reference to the claim, its quantifier and the inspected scope. A later path lookup cannot upgrade that verdict. Retain the four- and six-tool alternatives for replication on the real transport.
+
+| Agent needs to | Default observation | When a follow-up is justified |
+| --- | --- | --- |
+| Identify an entity | Stable scoped ID, useful label, distinguishing location or domain, source reference | Several matches remain. Offer bounded candidates and an explicit discriminator. Never silently choose. |
+| Understand a connection | Requested neighbors, route or upstream impact with direction and edge evidence | Additional context would change the decision. Include a small neighborhood only if it fits and its disclosure is allowed. |
+| Check a proposition | Verdict, scope, coverage, reason and the smallest sufficient witness or limitation | The caller needs to inspect the source, supply missing constraints or refine the claim. |
+| Inspect evidence | Revalidated records and precise source locators | A known omission remains and a valid continuation is available. |
+
+A compact view should include enough evidence to cite the answer in one call when possible. An expanded view can add properties and explanations. Preserve identity, verdict, scope, time, omissions and citation validity in either view. Charge metadata, recovery hints and continuation bytes before emitting the frame. A tool that cannot return a complete record must indicate what was omitted. Separate a page cursor from a source citation. Fetching detail must never advance a result page implicitly.
+
+| Condition | Safe response and permitted action |
+| --- | --- |
+| Ambiguous name | Return authorized candidates with discriminators. Accept the returned ID or a narrower lookup. |
+| No matches | Report zero within the named scope. If ingestion is incomplete, withhold a definitive global negative. |
+| Invalid request | Identify the invalid field and an allowed form when safe. Never silently repair effects, infer a different operation or execute supplied text. |
+| Stale proof | Discard the old chain. If authorized, give one bounded restart action rooted in the original request. |
+| Limit reached | Indicate the binding limit and a valid narrower request or cursor. Preserve the original cumulative allowance. |
+| Denied or unavailable | Report a safe error. Omit hidden candidates, paths, counts and references. |
+
+Keep **valid time** (when a fact held), **observation time** (when a source recorded it) and **snapshot revision** distinct. Preserve available source provenance on fetch. Unknown time stays unknown. The initial profile makes no historical query guarantee. Require a separate workload before adding temporal storage or an as-of API.
+
+### Precedents and limits
+
+- [GitNexus response filtering](https://github.com/abhigyanpatwari/GitNexus/blob/main/docs/mcp-reference.md) motivates distinguishing omitted sections from absent relations. Its [budget discussion](https://github.com/abhigyanpatwari/GitNexus/issues/2459) covers the cost of the complete response.
+- [Graphiti’s fact and episode tools](https://github.com/getzep/graphiti/blob/main/mcp_server/README.md) illustrate time-aware facts and provenance. [Neo4j MCP](https://github.com/neo4j/mcp/blob/main/README.md) illustrates the separation of schema, read and write operations. Keep our stronger host and statement checks.
+- [GitHub MCP #1680](https://github.com/github/github-mcp-server/issues/1680) highlights tool-definition costs. [Anthropic’s evaluation guidance](https://www.anthropic.com/engineering/writing-tools-for-agents) motivates testing workflow consolidation and compact output. [MCP discussion #799](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions/799) proposes opaque pagination. Treat these as design precedents. They do not qualify this engine or guarantee a protocol feature.
 
 ### G10 application boundary
 

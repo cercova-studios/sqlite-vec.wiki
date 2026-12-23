@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Ten studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Start with [#185 and the implementation queue](#implementation-queue) to connect both frontends to one binder. Keep fixed traversal plans. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Eleven studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Start with [#185 and the implementation queue](#implementation-queue) to connect both frontends to one binder. Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to inform tool design. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -99,6 +99,22 @@ The other five read regimes improved at p95. Dispatch and metadata checks cost 4
 
 Keep fixed plans and the streaming comparison for this workload. Reproduce the first-touch outliers separately before attributing them to the selector. Longer reuse could change the outcome. These [measurements](https://github.com/cercova-studios/sqlite-vec/issues/181/artifacts/9) concern exact reach and existence on synthetic SQLite views. G06 addresses ranking separately. G11’s hard allocation limit remains open.
 
+## G13 agent interface pilot
+
+[**G13**](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/12) favors testing two tools first on fresh tasks. Keep the public interface provisional. Compact signatures produced zero supported answers in 98 attempts. With JSON examples, query plus fetch scored 9/18 against 7/18 for four and 7/18 for six tools. Include evidence inline and validate that it supports the specific claim. Neither recovery comparison reached its intended error.
+
+| Local Qwen3.5-4B with examples | Correct first operation | Supported answers | Tokens per supported answer |
+| --- | --- | --- | --- |
+| query, fetch | 14/18 | 9/18 | 2,603 |
+| find, explore, verify, fetch | 15/18 | 7/18 | 3,407 |
+| find, neighbors, path, impact, verify, fetch | 10/18 | 7/18 | 3,327 |
+
+All mappings described six operations. This small textual JSON pilot changed argument syntax as well as grouping. The two-tool mapping met the provisional cost and success rule on reused tasks. Four tools made fewer invalid calls. Expanded four-tool results matched the two-tool success count at higher cost. Replacing inline evidence with handles dropped four-tool success from 7 to 1. Do not force a fetch for routine evidence. Test enrichment only when it supports the requested decision.
+
+**Regression for #188 and #189.** In partial1 the verifier returned unknown on incomplete coverage. A later path [5,6,7] led to an incorrect universal claim citing that valid path. Bind evidence to the proposition it actually proves. Test that an individual path cannot establish necessity. Distinguish unfetched handles, wrong claims, fabricated IDs and missing final answers. Inject ambiguous and stale responses directly during replication. See [the full comparison and traces](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/13).
+
+**Implementation order.** Keep [#185](https://github.com/cercova-studios/sqlite-vec/issues/185) as the first merge. [#186](https://github.com/cercova-studios/sqlite-vec/issues/186) normalizes equivalent operations and [#187](https://github.com/cercova-studios/sqlite-vec/issues/187) owns recoverable errors. [#188](https://github.com/cercova-studios/sqlite-vec/issues/188) implements [evidence and recovery](GraphIR-Architecture#agent-decisions-and-recovery) with one internal operation set. [#189](https://github.com/cercova-studios/sqlite-vec/issues/189) replicates tool selection on fresh public cases before committing a single typed interface to G08. Keep G10 independent.
+
 ## Experiment register
 
 | Study | Decision | Protocol |
@@ -115,6 +131,7 @@ Keep fixed plans and the streaming comparison for this workload. Reproduce the f
 | [G10 · #165](https://github.com/cercova-studios/sqlite-vec/issues/165) | Replay unchanged Ladybug applications after database conversion | [Plan](https://github.com/cercova-studios/sqlite-vec/issues/165/artifacts/1) |
 | [G11 · #166](https://github.com/cercova-studios/sqlite-vec/issues/166) | Enforce work, memory and output limits across composed plans | [Plan](https://github.com/cercova-studios/sqlite-vec/issues/166/artifacts/1) |
 | [G12 · #181](https://github.com/cercova-studios/sqlite-vec/issues/181) | Select indexed SQL, streaming or cached CSR for bounded traversal | [Plan](https://github.com/cercova-studios/sqlite-vec/issues/181/artifacts/1) |
+| [G13 · #195](https://github.com/cercova-studios/sqlite-vec/issues/195) | Compare tool grouping, context, evidence and recovery on development tasks | [Plan](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/1) · [Results](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/12) |
 
 ## Implementation queue
 
@@ -127,8 +144,8 @@ Start with [the integrated architecture](GraphIR-Architecture#integrated-impleme
 | [#185](https://github.com/cercova-studios/sqlite-vec/issues/185) · Engine and catalog | Agreed #182 base | One scoped snapshot and two edge-distinct bindings on both sources |
 | [#186](https://github.com/cercova-studios/sqlite-vec/issues/186) · Compiler | #185 | Equivalent Cypher and typed plans with matching rows and errors |
 | [#187](https://github.com/cercova-studios/sqlite-vec/issues/187) · Runtime and transport | #185 | No mutation through reads, complete frames and clean cancellation |
-| [#188](https://github.com/cercova-studios/sqlite-vec/issues/188) · Agent interface | #186, #187 | Counterexample, unknown and stale recovery across both transports |
-| [#189](https://github.com/cercova-studios/sqlite-vec/issues/189) · Agent evaluation | #188 | Five arms, independent grading controls and cumulative budget receipts |
+| [#188](https://github.com/cercova-studios/sqlite-vec/issues/188) · Agent interface | #186, #187 | Citable counterexamples, unknown outcomes, ambiguity and stale recovery across both transports |
+| [#189](https://github.com/cercova-studios/sqlite-vec/issues/189) · Agent evaluation | #188 | Fresh schema comparison, five-arm rehearsal, independent grading controls and cumulative budget receipts |
 | [#190](https://github.com/cercova-studios/sqlite-vec/issues/190) · Application compiler | #186, #187 | Application-only schema, COPY, writes and transaction replay |
 | [#191](https://github.com/cercova-studios/sqlite-vec/issues/191) · Application procedures | #190 | Observable LOAD, vector and FTS behavior with scoped exact ranking |
 | [#192](https://github.com/cercova-studios/sqlite-vec/issues/192) · Storage and migration | #190, #191 | Verified conversion, interrupted publication and rollback rehearsal |
