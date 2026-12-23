@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**First two studies completed · 22 December 2026.** Use Ladybug 0.22.1 as the first Python compatibility target. Next, [G03](https://github.com/cercova-studios/sqlite-vec/issues/157) can test conversion while the engine team implements the first typed read against the G02 oracle. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Five studies completed · 23 December 2026.** Continue with the scoped ranking comparison [G06](https://github.com/cercova-studios/sqlite-vec/issues/160), revision checks [G07](https://github.com/cercova-studios/sqlite-vec/issues/161) and resource limits [G11](https://github.com/cercova-studios/sqlite-vec/issues/166). Carry the conversion fixtures into [G09](https://github.com/cercova-studios/sqlite-vec/issues/164). See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -14,6 +14,35 @@
 **G02 counterexamples.** A shortcut reduced minimum distance to one while a two-edge binding still existed. Traversing before filtering crossed a denied intermediary. The native helper emitted a missing anchor at depth zero while catalog matching found no node. These three cases belong in the first public integration test. For costs above signed 64-bit range both raw engines exposed a rounded floating result. The prototype rejected overflow. Advertise that exclusion until a dialect-specific policy is verified.
 
 The existing G0 fixtures, G1 reach and G2 witness describe implementation history. The two-digit study IDs below identify experiments. Their numbers do not prescribe execution order. Owner names describe component responsibilities. Claim an issue before starting work.
+
+## Conversion, evidence and adjacency
+
+These are isolated experiments against the adcc69c native build on one Apple M5 Pro host. They do not qualify an integrated product.
+
+### G03 · Preserve the explicit mapping
+
+A synthetic Ladybug 0.22.1 source with 100,000 nodes and 500,000 edges matched a reopened SQLite target. Transfer and rebuild took 1.902 seconds, or 3.943 seconds including validation and reopen in this run. The separate mixed fixture preserved colliding keys across types, anonymous edge multiplicity, blobs, Unicode, timestamps, lists, NULLs and float32 bytes. All seven injected exceptions left the prior target intact and allowed a fresh retry. Duplicate, orphan and unsupported schema probes were refused. See the [report](https://github.com/cercova-studios/sqlite-vec/issues/157/artifacts/4) and [receipts](https://github.com/cercova-studios/sqlite-vec/issues/157/artifacts/5).
+
+Use the converter as a control for G09. Keep an explicit admission table and verify staged data before replacement. These were four-dimensional L2 fixtures and same-process reopen checks. General mapping, the G01 cosine workload, restart after abrupt termination and concurrent cutover are unverified.
+
+### G04 · Require coverage before claiming absence
+
+Host-checked BFS and a typed edge-witness prototype each matched an independent simple-path judge in 192 cases. Each returned 24 false, 10 true, 52 unknown and 4 not applicable. The remaining 102 were explicit denials, budget errors or interrupts. Every counterexample validated against the original edges and byte spans. Both methods used the same host policy. See the [report](https://github.com/cercova-studios/sqlite-vec/issues/158/artifacts/4) and [receipts](https://github.com/cercova-studios/sqlite-vec/issues/158/artifacts/5).
+
+The reduced graph 1→2→9 hides the lost direct edge 1→9. Only the supplied ingestion gap prevented a false assurance that every path crosses 2. A verified bypass still refuted the claim under incomplete coverage. Keep the coverage signal independent of traversal, revalidate proof references in G07 and test interruption boundaries in G11. This comparison measures neither agent quality nor production access control.
+
+### G05 · Reject the packed adjacency candidate
+
+The candidate kept two directions of packed 32-bit neighbors in SQLite and rewrote both affected groups per edge mutation. Its read p95 had to beat the fastest correct alternative by at least 20% on both million-edge profiles. Writer p95 could exceed indexed SQL by at most 10%. It missed both gates on each profile. See the [report](https://github.com/cercova-studios/sqlite-vec/issues/159/artifacts/4) and [receipts](https://github.com/cercova-studios/sqlite-vec/issues/159/artifacts/5).
+
+| Million-edge workload | Best baseline read p95 | Packed read p95 | Indexed SQL write p95 | Packed write p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Alternating 100-leaf hubs | 49.375 µs indexed SQL | 70.000 µs | 22.583 µs | 66.333 µs |
+| Chain | 9.875 µs streaming | 9.417 µs | 18.500 µs | 34.083 µs |
+
+Across all 32 profiles, 5,472 mixed reads matched the independent map. The study recorded 3,520 timed commits and eight interrupted candidate rebuilds. No stale answers, lost writes or busy errors were observed. CSR had the lowest read p95 in all four 10,000-edge profiles. At one million edges none of the four graphs fit the 16 MiB retained cache, so even short walks rebuilt adjacency. These two sizes do not establish a switching threshold.
+
+Each read percentile pools 135 warm requests from the 0% and 1% write mixes. Each writer percentile uses 100 separate commits. The 20% mix is separate. These bounded neighborhoods span depths 1, 3 and 8, both directions and existence or full reach. They do not represent a single million-neighbor hub. Use indexed SQL and streaming as baselines for selective queries. Measure retained adjacency before assuming CSR reuse. Keep other storage designs unqualified.
 
 ## Experiment register
 
@@ -77,7 +106,7 @@ First exercise a two-hop relationship query with an optional property, a direct 
 
 ### 4. Optimize only equivalent plans
 
-G05 and G06 can start after G02 on isolated fixtures. Coordinate timing slots with [#140](https://github.com/cercova-studios/sqlite-vec/issues/140) and [#148](https://github.com/cercova-studios/sqlite-vec/issues/148). Reuse their writer-progress and restore controls where compatible. Do not import a pass across different revisions or workloads.
+G05 rejected the tested packed index. Run G06 with the simpler exact baseline and measure plan choice separately. Coordinate timing slots with [#140](https://github.com/cercova-studios/sqlite-vec/issues/140) and [#148](https://github.com/cercova-studios/sqlite-vec/issues/148). Reuse their writer-progress and restore controls where compatible. Do not import a pass across different revisions or workloads.
 
 Prefer the indexed SQL baseline when optional indexes fail their cost gates. Keep approximate plans explicit. Re-run G02, G11 and both affected delivery suites on the integrated build before enabling a new default. A measured kernel win does not establish a faster investigation.
 

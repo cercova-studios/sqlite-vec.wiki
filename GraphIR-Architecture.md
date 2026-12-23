@@ -10,6 +10,8 @@ The [graph fixtures](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c6
 
 ## Compatibility is a versioned contract
 
+The [G03–G05 findings](GraphIR-Roadmap#conversion-evidence-and-adjacency) support a staged, schema-specific conversion and separate coverage checks for claims about absence. The packed SQLite adjacency prototype missed both adoption gates. Keep it out of the default design. A different layout needs a fresh comparison.
+
 The [initial G01 and G02 findings](GraphIR-Roadmap#what-the-first-two-studies-established) select Python with Ladybug 0.22.1 as the first target. G01 observed an application that built vector and FTS indexes but ranked the eligible vectors by cosine similarity and scored keywords in host code. Preserve those semantics even when the engine offers an approximate index. G02 validates a finite test-only lowering and leaves weighted overflow outside the profile.
 
 Publish a matrix keyed by driver release, engine release, operating system, architecture and storage profile. Record each capability as verified, unsupported, divergent or untested. Link every verified cell to its suite and receipt. Cover the [documented Python API](https://docs.ladybugdb.com/client-apis/python/) according to observed application requirements.
@@ -87,7 +89,9 @@ For nonnegative weighted paths, test a priority-queue search against exhaustive 
 
 Start with indexed SQL for selective expansion. Compare cached compressed sparse row (CSR) adjacency for repeated exploration and measure build cost separately. The current [native traversal contract](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67eb46555aaf2227915105b9e7/ARCHITECTURE.md#graph-traversal) retains up to eight graphs and 16 MiB per connection. This excludes build scratch and output. The current witness builds its own bounded state.
 
-Only add persisted adjacency if G05 earns it. Store immutable blocks of forward and reverse offsets, neighbor ordinals and edge IDs in SQLite. Stream blocks through the pager. Build a new generation off the read path, check its base generation and atomically publish its descriptor. Preserve the previous generation for existing snapshots. Writers use canonical SQL until delta visibility through savepoints is proven. If unconstrained writers can bypass invalidation, disable reuse. A restored sequence number alone cannot certify freshness.
+Treat the following persistent layout as a conditional research option. G05 rejected its tested per-vertex alternative. Reopen this option only for a demonstrated workload gap with new evidence.
+
+Store immutable blocks of forward and reverse offsets, neighbor ordinals and edge IDs in SQLite. Stream blocks through the pager. Build a new generation off the read path, check its base generation and atomically publish its descriptor. Preserve the previous generation for existing snapshots. Writers use canonical SQL until delta visibility through savepoints is proven. If unconstrained writers can bypass invalidation, disable reuse. A restored sequence number alone cannot certify freshness.
 
 For graph plus vector queries, estimate eligible cardinality, degree, selectivity, vector width and available memory. Compare three plans.
 
