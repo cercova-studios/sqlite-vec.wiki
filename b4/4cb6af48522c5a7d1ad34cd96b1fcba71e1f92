@@ -1,0 +1,21 @@
+GraphIR-Architecture.md
+  s_96c0591bdb7ba2::t_6be105616ccda7 11-20
+GraphIR-Roadmap.md
+  s_96c0591bdb7ba2::t_46bbfa04378e42 3,140-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b44cb6af48522c5a7d1ad34cd96b1fcba71e1f92",
+  "prompts": {},
+  "sessions": {
+    "s_96c0591bdb7ba2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29f8e-83a5-7981-877f-4f7208a22fb1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
