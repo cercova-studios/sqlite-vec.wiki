@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Eleven studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Start with [#185 and the implementation queue](#implementation-queue) to connect both frontends to one binder. Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to inform tool design. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Eleven studies completed · 23 December 2026.** [G09 and G12](#compatibility-and-traversal-results) narrow the next implementation step. Review the [#185 candidate](#scoped-read-handoff) before connecting the frontends to one binder. Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to inform tool design. Before G08, integrate reference and budget checks and qualify the matched Cypher comparator. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -137,7 +137,13 @@ All mappings described six operations. This small textual JSON pilot changed arg
 
 Start with [the integrated architecture](GraphIR-Architecture#integrated-implementation). These are implementation tickets. The two evaluation issues retain the frozen protocols and own the decisions. Closing a ticket means its public controls passed. It says nothing about performance on unseen tasks or applications.
 
-**First merge.** Coordinate with [#127](https://github.com/cercova-studios/sqlite-vec/issues/127) and [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182). Pin the candidate revision and preserve a runnable retrieval comparator. Start [#185](https://github.com/cercova-studios/sqlite-vec/issues/185) there. Keep the existing document route and add the scoped table route in the same engine. Do not add another server or extend search-lab. If the consolidation changes, rebase the integration tests and record the replacement entry point.
+### Scoped read handoff
+
+**#185 is implemented on an isolated branch and awaits integration.** [Patch](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/1) · [Reproduction and findings](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/2). The downloaded patch reproduced the exact Git tree of candidate `58aef30` on [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) head `4e2e659`. Coordinate the final base with [#127](https://github.com/cercova-studios/sqlite-vec/issues/127). Rerun both packages after any rebase. Preserve the frozen retrieval comparator.
+
+The core and server baseline passed 39 tests. The candidate passed 46, including six new integration tests and a runnable example. Direct enumeration matched both operations on 512 directed three-node graphs × three anchors. Separate tests preserved parallel edges, rejected hidden intermediaries and confirmed read-your-writes, WAL reader isolation, savepoint rollback and fresh reads after commit. A renamed property escaped the initial generation check. The candidate now validates the table layout independently.
+
+**Next work.** #186 can use the binding stream as its first lowering and compare Cypher and typed output before presentation. #187 must meter admission, expansion and output, including error frames. The current two-hop reach query collects results. Evaluate resource use before exposing it to an agent. Keep the two workstreams off shared files until the integration base is agreed.
 
 | Issue and responsible team | Requires | Evidence needed to merge |
 | --- | --- | --- |

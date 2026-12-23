@@ -8,6 +8,16 @@ At [adcc69c](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67
 
 The [graph fixtures](https://github.com/cercova-studios/sqlite-vec/blob/adcc69c61aaf5f67eb46555aaf2227915105b9e7/examples/search-lab/graph-semantics.md) specify more behaviors than the public adapter exposes. The [historical comparisons](Development-Handoff-Archive) and [witness study](https://github.com/cercova-studios/sqlite-vec/issues/12) do not establish application parity. The remaining sections describe targets. Names and JSON examples are illustrative.
 
+### Scoped two-hop library read
+
+[Issue #185](https://github.com/cercova-studios/sqlite-vec/issues/185) has a tested candidate on top of PR #182 at `4e2e659`. The candidate commit is `58aef30` on the local feature branch. It has not merged. [Patch](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/1) · [Reproduction and findings](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/2).
+
+The new `vecsearch_core::graph::read::GraphRead` has two constructors. The table constructor borrows an active transaction exclusively and leaves commit or rollback to its owner. The document constructor reads one graph and its version together and builds a private SQLite copy. Both use the same fixed strict tables. The host supplies graph name, generation, node and relationship types and key kind. It sets table visibility or prefilters the document. A version is meaningful only within its index lifetime.
+
+Admission checks actual column layout, table kind, scope, keys, duplicate edge IDs and endpoints before a read. The indexed two-hop join streams intermediate and destination keys, both edge IDs and a nullable destination property. Separate bounded recursive SQL collects minimum depths through two hops. A shorter path cannot erase a longer binding. Both queries require visible nodes and edges throughout.
+
+This library slice accepts one node type and one relationship type per graph. Table keys can be integers or text. Documents retain their integer keys. Admission scans the graph. Binding callbacks can stop iteration, but neither method enforces agent budgets. The existing graph tools keep their original envelopes and native operators. The [integration handoff](GraphIR-Roadmap#scoped-read-handoff) records the next checks.
+
 ## Compatibility is a versioned contract
 
 The [G03–G05 findings](GraphIR-Roadmap#conversion-evidence-and-adjacency) support a staged, schema-specific conversion and separate coverage checks for claims about absence. The packed SQLite adjacency prototype missed both adoption gates. Keep it out of the default design. A different layout needs a fresh comparison.
