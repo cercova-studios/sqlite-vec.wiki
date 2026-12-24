@@ -171,6 +171,8 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 
 ### Integrated development results
 
+**Revision scope.** [PR #201](https://github.com/cercova-studios/sqlite-vec/pull/201) landed at `89ffac9` during this work. The frozen candidate shares base `40a0e82` and excludes `631249e` changes to application sessions, binding and evidence. Reconcile those changes and rerun the public checks before attributing these results to main.
+
 **Latest local harness `1736be5` tests product source `b4d01e8`.** [SDK qualification](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/9) · [Qwen4 comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/19).
 
 The earlier product candidate includes converter `a893048`. [Conversion report](https://github.com/cercova-studios/sqlite-vec/issues/192/artifacts/7) · [Agent comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/15). [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) landed on main at `439b955`. Local merge `40a0e82` reconciled the earlier work with the landed citation and MCP changes. The initial three patches reproduce `54b1af0`. Two conversion patches and the public agent harness reproduce the earlier product tree. [Architecture](GraphIR-Architecture#integrated-application-and-evaluation-candidate) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
