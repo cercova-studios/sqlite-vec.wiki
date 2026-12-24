@@ -1,0 +1,18 @@
+GraphIR-Architecture.md
+  h_f55e8856ec8c19 51
+GraphIR-Roadmap.md
+  h_f55e8856ec8c19 176
+Reproducing-Experiments.md
+  h_f55e8856ec8c19 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "85246308f56d757294f1cb1edc85c6fc94a6d134",
+  "prompts": {},
+  "humans": {
+    "h_f55e8856ec8c19": {
+      "author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
