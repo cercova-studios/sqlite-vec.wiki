@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Eleven studies completed.** Review the [#188 and #190 candidate](#evidence-and-application-handoff) on the [shared read implementation](#read-integration-handoff). Keep fixed traversal plans. Use the [G13 pilot](#g13-agent-interface-pilot) to design the next rehearsal. G08 and G10 remain sealed. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Eleven studies completed.** The [joint candidate](#integrated-development-results) includes the five-arm harness, index procedures and an installed Python wheel. Next, verify conversion in #192 and improve final answer support in #189. G08 and G10 remain sealed. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -113,7 +113,7 @@ All mappings described six operations. This small textual JSON pilot changed arg
 
 **Regression for #188 and #189.** In partial1 the verifier returned unknown on incomplete coverage. A later path [5,6,7] led to an incorrect universal claim citing that valid path. Bind evidence to the proposition it actually proves. Test that an individual path cannot establish necessity. Distinguish unfetched handles, wrong claims, fabricated IDs and missing final answers. Inject ambiguous and stale responses directly during replication. See [the full comparison and traces](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/13).
 
-**Implementation order.** Keep [#185](https://github.com/cercova-studios/sqlite-vec/issues/185) as the first merge. [#186](https://github.com/cercova-studios/sqlite-vec/issues/186) normalizes equivalent operations and [#187](https://github.com/cercova-studios/sqlite-vec/issues/187) owns recoverable errors. [#188](https://github.com/cercova-studios/sqlite-vec/issues/188) implements [evidence and recovery](GraphIR-Architecture#agent-decisions-and-recovery) with one internal operation set. [#189](https://github.com/cercova-studios/sqlite-vec/issues/189) replicates tool selection on fresh public cases before committing a single typed interface to G08. Keep G10 independent.
+**Implementation order.** The implementation starts with [#185](https://github.com/cercova-studios/sqlite-vec/issues/185) on the shared engine. [#186](https://github.com/cercova-studios/sqlite-vec/issues/186) normalizes equivalent operations and [#187](https://github.com/cercova-studios/sqlite-vec/issues/187) owns recoverable errors. [#188](https://github.com/cercova-studios/sqlite-vec/issues/188) implements [evidence and recovery](GraphIR-Architecture#agent-decisions-and-recovery) with one internal operation set. [#189](https://github.com/cercova-studios/sqlite-vec/issues/189) replicates tool selection on fresh public cases before committing a single typed interface to G08. Keep G10 independent.
 
 ## Experiment register
 
@@ -139,7 +139,7 @@ Start with [the integrated architecture](GraphIR-Architecture#integrated-impleme
 
 ### Scoped read handoff
 
-**#185 is implemented on an isolated branch and awaits integration.** [Patch](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/1) · [Reproduction and findings](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/2). The downloaded patch reproduced the exact Git tree of candidate `58aef30` on [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) head `4e2e659`. Coordinate the final base with [#127](https://github.com/cercova-studios/sqlite-vec/issues/127). Rerun both packages after any rebase. Preserve the frozen retrieval comparator.
+**#185 is implemented on an isolated branch and awaits integration.** [Patch](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/1) · [Reproduction and findings](https://github.com/cercova-studios/sqlite-vec/issues/185/artifacts/2). The downloaded patch reproduced the exact Git tree of candidate `58aef30` on [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) head `4e2e659`. The [joint candidate](#integrated-development-results) now uses the merged #182 base.
 
 The core and server baseline passed 39 tests. The candidate passed 46, including six new integration tests and a runnable example. Direct enumeration matched both operations on 512 directed three-node graphs × three anchors. Separate tests preserved parallel edges, rejected hidden intermediaries and confirmed read-your-writes, WAL reader isolation, savepoint rollback and fresh reads after commit. A renamed property escaped the initial generation check. The candidate now validates the table layout independently.
 
@@ -169,7 +169,23 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 | #190 application | 130 G09 cases and a combined application sequence passed against Ladybug 0.22.1. Six independent exports checked 22 persisted rows. Cancellation used a different long query. A veto exercised uncertain commit handling. |
 | #190 isolation | Each read transport rejected 25 effect requests. Logical state and file hashes stayed unchanged. |
 
-**Next owners.** The #127 integration owner should reconcile PR #182, review the dependency cycle reported around the shared compiler and rerun on the accepted base. For G08, #189 should compare fresh schemas and qualify the matched comparator, cumulative accounting and independent grader. For G10, #191 owns procedure and index behavior, #192 verified conversion and #193 the Python package. These implementation checks do not score either study.
+### Integrated development results
+
+**The latest local candidate is `54b1af0`.** [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) landed on main at `439b955`. Local merge `40a0e82` reconciled the earlier work with the landed citation and MCP changes. The three new patches apply together to that merge. Downloads reproduced both Git trees. [Architecture](GraphIR-Architecture#integrated-application-and-evaluation-candidate) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
+
+[Evaluation patch](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/1) · [Shared Rust and procedure patch](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/1) · [Python patch](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/1)
+
+| Workstream | What passed | Remaining decision |
+| --- | --- | --- |
+| Integration | 83 core and server tests, 148 overlapping workspace hook tests and 3,906 existing read comparisons | Review the graph and compiler dependency cycle before merging. No hosted CI result yet. |
+| #189 scripted checks | Five prompts × five arms × three orders gave 75/75 supported answers. The grader rejected 11 injected failures. Across 21 paired reads expanded output added 702 bytes. | Scripted JSON medians were 1,351 tokens for each Cypher arm, 1,335 for document retrieval, 1,481 compact and 1,535 expanded. The small synthetic graph cannot establish an agent advantage. |
+| #189 native tools | Two compact tools used 11,731 tokens across six attempts, four used 18,605, six used 19,744 and two expanded used 11,839. | Each configuration produced 2/6 supported answers. None of eight triggered recovery attempts produced a valid final answer. No default selected. |
+| #191 procedures | All 19 shapes, 32 calls and 22 reopened rows matched. In both 50,000-row controls the global top 100 missed every eligible row. Scoped cosine returned all four in tie order. | #192 must rebuild and verify indexes on converted stores. General extension procedures remain outside this profile. |
+| #193 wheel | 12 candidate checks passed on macOS arm64 CPython 3.14.6. The separate original driver passed five shared checks. All 35 result sets matched names, types and values after correcting COPY summaries and numeric metadata. | Host registration supplied trusted CSV data and LOAD aliases. #194 must measure remaining application changes on unchanged development suites. |
+
+**Next in parallel.** #189 should test typed final answers and result-bound citations on new public prompts. Both two-tool configurations refreshed stale proof and then cited the failed fetch. All four resolved the ambiguous name but returned a string instead of a numeric ID. Preserve those failures in grading. #192 can begin conversion and rollback checks against the application session and index builders. Keep G08 and G10 sealed.
+
+### Dependency map
 
 | Issue and responsible team | Requires | Evidence needed to merge |
 | --- | --- | --- |
@@ -184,7 +200,7 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 | [#193](https://github.com/cercova-studios/sqlite-vec/issues/193) · Python SDK and packaging | #190 | Installable Python profile over the same engine and driver controls |
 | [#194](https://github.com/cercova-studios/sqlite-vec/issues/194) · SDK verification | #191, #192, #193 | Two unchanged development applications and a sealed evaluation handoff |
 
-Packaging can proceed against the session candidate while the procedure team qualifies index behavior. Final conversion tests require the real index builders. G08 does not require the Python wheel. G10 does not require compact views or an inference run.
+The Python and index candidates are available for conversion tests. The final #194 application rehearsal depends on #192. G08 does not require the wheel. G10 does not require an inference run.
 
 ### Shared qualification
 

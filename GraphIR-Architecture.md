@@ -1,6 +1,6 @@
 # One graph engine for Ladybug applications and agent investigations
 
-**Proposed architecture · 23 December 2026.** The target is to run unchanged applications within a tested Ladybug profile after data conversion, and to let agents ask bounded questions whose answers include verifiable evidence. Qualify each promise independently. Start with the [integrated design](#integrated-implementation) and [implementation queue](GraphIR-Roadmap#implementation-queue).
+**Architecture and tested candidates.** See the [integrated application and evaluation candidate](#integrated-application-and-evaluation-candidate). The target is to run unchanged applications within a tested Ladybug profile after data conversion, and to let agents ask bounded questions whose answers include verifiable evidence. Qualify each promise independently. Start with the [integrated design](#integrated-implementation) and [implementation queue](GraphIR-Roadmap#implementation-queue).
 
 ## What exists today
 
@@ -43,6 +43,16 @@ The importer filters records and declares coverage. It supplies source revision,
 **How an application writes.** Open a dedicated Rust session on a new or session-owned SQLite store. The host registers CSV bytes under a name. Catalog, nodes, edges and properties live in ordinary tables. Temporary views let the read compiler see uncommitted changes on the same connection. Results are buffered. Reads accept one node label per pattern. Cross-label relationships can be stored. Raw vector projections remain outside the profile.
 
 Parse the full batch and check effects before dispatch. A syntax error prevents execution. A later binding or mutation error preserves earlier autocommits but aborts an explicit transaction. A nested BEGIN aborts the active transaction. Prepare one statement at a time. Use host methods for savepoints. On an uncertain commit, reopen and check durable state before retrying.
+
+### Integrated application and evaluation candidate
+
+Local `54b1af0` builds on merged #182 through `40a0e82`. Only the retrieval base is on main. [Integration results](GraphIR-Roadmap#integrated-development-results) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
+
+**Application data.** The trusted host maps exact LOAD aliases to vector and FTS features on each session. The engine opens no library from query text. A successful index build records its label, field and type, validates existing values and creates membership entries. SQLite triggers maintain members and FTS5 postings in the same transaction as canonical properties. Other writers maintain existing indexes even when they cannot invoke the procedures. Rebuilding uses the same validation. Exact cosine evaluates eligible IDs against canonical vectors. FTS5 supplies phrase candidates to the host. The public profile makes no HNSW speed or full-text ranking claim.
+
+**Python lifetime.** The separate sqlite-vec-ladybug wheel provides the ladybug import. Each Python connection holds one Rust session. The Rust compiler sends a typed header even for empty results. Execution finishes before Python iteration begins. The resettable result spills above 256 KiB per statement so another query can run without invalidating iteration. A large individual row or export can still use more memory. Database close invalidates dependent connections and results. Async calls use pooled sessions. A multi-call transaction needs one synchronous connection.
+
+**Evaluation boundary.** Public smoke checks compare two Cypher readers, frozen document retrieval and two views of the same typed operation. Every reader receives the same physically filtered graph and revisions. The ledger keeps arm identity and costs apart from blind answer packets. A grader checks the exact proposition, revision and source spans. The native pilot used the same typed handlers with two, four or six tools. Correct tool calls sometimes led to incorrect final citations. Test an explicit reference on each successful answer before freezing a public schema. Keep the production surface unchanged during that comparison.
 
 ## Compatibility is a versioned contract
 
@@ -90,7 +100,7 @@ The application frontend may construct write plans on a separately authorized co
 
 ### Where to integrate
 
-At [main fb05901](https://github.com/cercova-studios/sqlite-vec/tree/fb05901632a4a93beb32a2e6045c1da16f11a9f1/engine/crates), the Rust workspace separates native execution, portable queries and server transports. [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) is the active consolidation candidate. Its [graph_query](https://github.com/cercova-studios/sqlite-vec/blob/4e2e659f953deba62b1798caab969dde0e5ad92a/engine/crates/vecsearch-core/src/graph.rs) reads one versioned graph document into a private in-memory connection per call. That preserves one eligible node and edge set, but cannot expose an application's uncommitted writes. Keep that route compatible. Coordinate with [#127](https://github.com/cercova-studios/sqlite-vec/issues/127) before splitting its Plan or Control. Recheck the landed revision. Preserve the retrieval comparator even if search-lab retires.
+At [main fb05901](https://github.com/cercova-studios/sqlite-vec/tree/fb05901632a4a93beb32a2e6045c1da16f11a9f1/engine/crates), the Rust workspace separates native execution, portable queries and server transports. [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) merged into [main at 439b955](https://github.com/cercova-studios/sqlite-vec/commit/439b955ce3af5f353e9bc436d7cbbec59632e004). Its [graph_query](https://github.com/cercova-studios/sqlite-vec/blob/4e2e659f953deba62b1798caab969dde0e5ad92a/engine/crates/vecsearch-core/src/graph.rs) reads one versioned graph document into a private in-memory connection per call. That preserves one eligible node and edge set, but cannot expose an application's uncommitted writes. Keep that route compatible. Coordinate with [#127](https://github.com/cercova-studios/sqlite-vec/issues/127) before splitting its Plan or Control. Recheck the landed revision. Preserve the retrieval comparator even if search-lab retires.
 
 | Proposed owner | Inputs and outputs | Boundary |
 | --- | --- | --- |
