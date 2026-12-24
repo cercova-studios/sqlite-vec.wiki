@@ -13,6 +13,8 @@ For [question-aware stopping](Trace-Analytics#question-aware-stopping), follow t
 
 ## GraphIR and Ladybug compatibility
 
+For the routing trial, apply #189 artifact 28 on `90622e3` to reconstruct tree `8d7ddb7400f6d7fc78aa844f678364b7355a1497`. Decode #189 artifacts 29 and 30 for the frozen 180 attempts, exact grading and tool replay. The comparison reuses six public questions. The report records the matched budget and token accounting. [Routing and token-cost report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/31).
+
 For the Local Context PR, test the exact head `d818d6a` on both isolated driver environments. Run `python -m pytest -q tests/test_library.py` with the pinned extension directory and offline tokenizer cache. The receipt pins the built wheel and records the cross-driver rebuild observations. [Local Context PR #1](https://github.com/mkhomutskyi/local-context-ladybugdb/pull/1) · [PR verification receipt](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/25).
 
 The `90622e3` recovery experiment archives 180 paired Qwen4 attempts in #189 artifacts 25 and 26. The grader and paired comparison can run offline. The schedule freezes six public questions. The first eight pairs ran sequentially and the rest used two workers with ordered ledger append. Follow the archive README for grades, tool replay and optional model-guarded inference. [Tool recovery report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/27).
