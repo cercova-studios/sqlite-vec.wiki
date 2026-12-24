@@ -61,6 +61,20 @@ Each successful task also read 943–990 local record bytes. The citation budget
 
 Five separate controls explain why the verdict needs independent evidence. The two delivery-capable arms withheld edits on stale snapshots, truncated local evidence, simulated executor contention and a target mismatch. Both applied a deliberately wrong plan that failed grading. A budget refusal upstream cannot verify a downstream guard. Recovery remains unknown. Discovery, natural sessions and the full joint study remain open.
 
+## Controlled cross-file repair comparison
+
+All three policies missed the frozen JSON-only gate on six new synthetic two-file tasks. Most replies wrapped their JSON in Markdown fences. The question-aware arm used fewer tokens, with zero verified successes under the original contract.
+
+| Policy | Strict success | Charged tokens | Success with a single JSON fence allowed | Tokens per success with fence allowed |
+|---|---:|---:|---:|---:|
+| Full context | 0/6 | 6,748 | 4/6 | 1,687.00 |
+| Evidence-first | 0/6 | 6,740 | 3/6 | 2,246.67 |
+| Question-aware | 0/6 | 1,213 | 4/6 | 303.25 |
+
+The fence-only comparison was a post-run sensitivity check on the same 18 sealed outputs. Question-aware retrieval preserved all four full-context successes there. Each attempt used verified 904-byte trace delivery. The host checked cited source revisions, guarded publication of both edits in disposable SQLite state and graded readback with frozen behavioral tests. The fixture author also wrote those tests. Real-session and strict live authority qualification remain open.
+
+[Report](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/6) · [Offline grading replay](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/7)
+
 ## Evidence contract v0
 
 Use this as a crosswalk when joining existing reports. Keep the original record and link to it. A field may be an artifact reference. Mark missing evidence **unknown** with a reason. Mark **not applicable** only when the operation does not require that field. Never substitute zero for missing costs. Keep paths, private prompts, source text and journals local.
