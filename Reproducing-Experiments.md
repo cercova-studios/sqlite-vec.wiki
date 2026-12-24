@@ -13,6 +13,8 @@ For [question-aware stopping](Trace-Analytics#question-aware-stopping), follow t
 
 ## GraphIR and Ladybug compatibility
 
+The `90622e3` recovery experiment archives 180 paired Qwen4 attempts in #189 artifacts 25 and 26. The grader and paired comparison can run offline. The schedule freezes six public questions. The first eight pairs ran sequentially and the rest used two workers with ordered ledger append. Follow the archive README for grades, tool replay and optional model-guarded inference. [Tool recovery report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/27).
+
 Reconstruct the `90622e3` follow-up from `bb1bba3` using #194 artifact 16, #189 artifact 24 and #194 artifact 21 in order. The expected tree is `77fbb1e0f38a93f5d432d9567c4f41ad918e890a`. From the public ledger the default G09 policy exits 1 and `--policy g09-v2` exits 0. The unchanged Local Context arm exits 1. The pinned application integration exits 0. [Local Context and DISTINCT report](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/23).
 
 For the `bb1bba3` follow-up start at the local merged baseline `da3e27a`. Apply #194 artifact 10, #189 artifact 20 and #194 artifact 11 in order. The expected Git tree is `c7a93ee3dbccd4575eb411870e10b95e96b79daa`. The unchanged Local Context test still fails. The declared application integration passes the same test. The generated-case ledger and agent transcripts can be graded offline. [Application compatibility report](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/15) · [Batch and evidence comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/23).
