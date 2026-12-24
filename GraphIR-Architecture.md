@@ -46,6 +46,8 @@ Parse the full batch and check effects before dispatch. A syntax error prevents 
 
 ### Integrated application and evaluation candidate
 
+The opt-in Local Context integration is now proposed upstream. It uses the application publisher and records driver provenance in each rebuilt generation. [Local Context PR #1](https://github.com/mkhomutskyi/local-context-ladybugdb/pull/1).
+
 The public recovery arm discards incidental prose only on validated read turns. An invalid route rejects the entire batch before dispatch. The controller can issue two bounded notices with invalid call positions and remaining call capacity. Rejected calls consume the budget and create no evidence ordinals. Terminal answers use strict decoding and checked citations. [Tool recovery report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/27).
 
 The pinned Local Context application patch verifies driver provenance before opening a generation. It validates the active manifest and prepared data under the application writer lock before publication through the existing app publisher. The new generation records the actual driver identity. Reads verify the database and prepared hashes without materializing prepared data. The rebuild accepts the current Ladybug generation as its source and refuses to replace a later GraphIR generation. [Local Context and DISTINCT report](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/23).

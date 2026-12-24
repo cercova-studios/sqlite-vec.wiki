@@ -13,6 +13,8 @@ For [question-aware stopping](Trace-Analytics#question-aware-stopping), follow t
 
 ## GraphIR and Ladybug compatibility
 
+For the Local Context PR, test the exact head `d818d6a` on both isolated driver environments. Run `python -m pytest -q tests/test_library.py` with the pinned extension directory and offline tokenizer cache. The receipt pins the built wheel and records the cross-driver rebuild observations. [Local Context PR #1](https://github.com/mkhomutskyi/local-context-ladybugdb/pull/1) · [PR verification receipt](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/25).
+
 The `90622e3` recovery experiment archives 180 paired Qwen4 attempts in #189 artifacts 25 and 26. The grader and paired comparison can run offline. The schedule freezes six public questions. The first eight pairs ran sequentially and the rest used two workers with ordered ledger append. Follow the archive README for grades, tool replay and optional model-guarded inference. [Tool recovery report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/27).
 
 Reconstruct the `90622e3` follow-up from `bb1bba3` using #194 artifact 16, #189 artifact 24 and #194 artifact 21 in order. The expected tree is `77fbb1e0f38a93f5d432d9567c4f41ad918e890a`. From the public ledger the default G09 policy exits 1 and `--policy g09-v2` exits 0. The unchanged Local Context arm exits 1. The pinned application integration exits 0. [Local Context and DISTINCT report](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/23).
