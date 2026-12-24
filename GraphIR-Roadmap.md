@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Eleven studies completed.** The [joint candidate](#integrated-development-results) includes the five-arm harness, index procedures and an installed Python wheel. Next, verify conversion in #192 and improve final answer support in #189. G08 and G10 remain sealed. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Eleven studies completed.** The [joint candidate](#integrated-development-results) includes the five-arm harness, index procedures and an installed Python wheel. Verified conversion clears the way for the unchanged application rehearsal in #194. The native agent trial informs #189. G08 and G10 remain sealed. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -171,19 +171,27 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 
 ### Integrated development results
 
-**The latest local candidate is `54b1af0`.** [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) landed on main at `439b955`. Local merge `40a0e82` reconciled the earlier work with the landed citation and MCP changes. The three new patches apply together to that merge. Downloads reproduced both Git trees. [Architecture](GraphIR-Architecture#integrated-application-and-evaluation-candidate) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
+**Local candidate `b4d01e8` includes converter `a893048`.** [Conversion report](https://github.com/cercova-studios/sqlite-vec/issues/192/artifacts/7) · [Agent comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/15). [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) landed on main at `439b955`. Local merge `40a0e82` reconciled the earlier work with the landed citation and MCP changes. The initial three patches reproduce `54b1af0`. Two conversion patches and the public agent harness reproduce the latest tree. [Architecture](GraphIR-Architecture#integrated-application-and-evaluation-candidate) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
 
 [Evaluation patch](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/1) · [Shared Rust and procedure patch](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/1) · [Python patch](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/1)
+
+The following table records the earlier `54b1af0` baseline. The two follow-ups below supersede its agent and conversion decisions.
 
 | Workstream | What passed | Remaining decision |
 | --- | --- | --- |
 | Integration | 83 core and server tests, 148 overlapping workspace hook tests and 3,906 existing read comparisons | Review the graph and compiler dependency cycle before merging. No hosted CI result yet. |
 | #189 scripted checks | Five prompts × five arms × three orders gave 75/75 supported answers. The grader rejected 11 injected failures. Across 21 paired reads expanded output added 702 bytes. | Scripted JSON medians were 1,351 tokens for each Cypher arm, 1,335 for document retrieval, 1,481 compact and 1,535 expanded. The small synthetic graph cannot establish an agent advantage. |
 | #189 native tools | Two compact tools used 11,731 tokens across six attempts, four used 18,605, six used 19,744 and two expanded used 11,839. | Each configuration produced 2/6 supported answers. None of eight triggered recovery attempts produced a valid final answer. No default selected. |
-| #191 procedures | All 19 shapes, 32 calls and 22 reopened rows matched. In both 50,000-row controls the global top 100 missed every eligible row. Scoped cosine returned all four in tie order. | #192 must rebuild and verify indexes on converted stores. General extension procedures remain outside this profile. |
+| #191 procedures | All 19 shapes, 32 calls and 22 reopened rows matched. In both 50,000-row controls the global top 100 missed every eligible row. Scoped cosine returned all four in tie order. | #192 subsequently verified the rebuilt indexes on the development fixtures. General extension procedures remain outside this profile. |
 | #193 wheel | 12 candidate checks passed on macOS arm64 CPython 3.14.6. The separate original driver passed five shared checks. All 35 result sets matched names, types and values after correcting COPY summaries and numeric metadata. | Host registration supplied trusted CSV data and LOAD aliases. #194 must measure remaining application changes on unchanged development suites. |
 
-**Next in parallel.** #189 should test typed final answers and result-bound citations on new public prompts. Both two-tool configurations refreshed stale proof and then cited the failed fetch. All four resolved the ambiguous name but returned a string instead of a numeric ID. Preserve those failures in grading. #192 can begin conversion and rollback checks against the application session and index builders. Keep G08 and G10 sealed.
+**#192 conversion.** Four disposable sources passed 23 paired query checks and five direct SQLite comparisons. The latter cover raw vectors and cross-label HAS_CHUNK. Six CLI tests passed. The first verifier missed orphan properties, unknown labels and undeclared scores. All three now block publication. Process death left a complete generation selected. A committed target WAL blocked stale fallback even when the database file hash had not changed.
+
+**#189 refinement.** On six new public questions in three shuffled orders, compact two-tool reads reached the right evidence on the first model call in all 18 attempts per format. A typed answer function with a result-bound citation produced 12/18 supported answers against 3/18 with ordinal JSON. It used 39,792 tokens against 111,405 and avoided 21 extra fetches. It repaired stale evidence 3/3, ambiguity 0/3. The six failures included prose before the answer call. Expanded two-tool reads scored 12/18 against 6/18. The same change reduced support for four tools from 9 to 6 and six tools from 6 to 3, each out of 18.
+
+A separate 36-attempt follow-up asked both compact two-tool formats to omit prose. Typed answers scored 9/18 and ordinal JSON scored 9/18. Neither format recovered ambiguity. The typed variant gained lookup and stale recovery but lost the no-route and incomplete-coverage questions relative to ordinal JSON. This was an exploratory prompt change on the same questions.
+
+**Next for #189.** Retest compact query and fetch with a typed terminal answer on fresh public questions. Pair it with the expanded view. The runner supplied the expected answer type for each task. Test one general answer schema and separate the effects of citation IDs and answer typing before choosing a default. Require a blind, unscored five-arm rehearsal and independent grading before #162.
 
 ### Dependency map
 
@@ -200,7 +208,7 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 | [#193](https://github.com/cercova-studios/sqlite-vec/issues/193) · Python SDK and packaging | #190 | Installable Python profile over the same engine and driver controls |
 | [#194](https://github.com/cercova-studios/sqlite-vec/issues/194) · SDK verification | #191, #192, #193 | Two unchanged development applications and a sealed evaluation handoff |
 
-The Python and index candidates are available for conversion tests. The final #194 application rehearsal depends on #192. G08 does not require the wheel. G10 does not require an inference run.
+The wheel, index procedures and converter are ready for #194. Run both development applications unchanged and verify the 200 public cases before considering #165. G08 does not require the wheel. G10 does not require an inference run.
 
 ### Shared qualification
 

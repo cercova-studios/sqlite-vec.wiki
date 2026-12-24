@@ -46,13 +46,19 @@ Parse the full batch and check effects before dispatch. A syntax error prevents 
 
 ### Integrated application and evaluation candidate
 
-Local `54b1af0` builds on merged #182 through `40a0e82`. Only the retrieval base is on main. [Integration results](GraphIR-Roadmap#integrated-development-results) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
+Local `b4d01e8` adds a public agent comparison to the converter in `a893048`. Both build on `54b1af0` and await integration review. [Conversion report](https://github.com/cercova-studios/sqlite-vec/issues/192/artifacts/7) · [Agent comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/15). [Integration results](GraphIR-Roadmap#integrated-development-results) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
 
 **Application data.** The trusted host maps exact LOAD aliases to vector and FTS features on each session. The engine opens no library from query text. A successful index build records its label, field and type, validates existing values and creates membership entries. SQLite triggers maintain members and FTS5 postings in the same transaction as canonical properties. Other writers maintain existing indexes even when they cannot invoke the procedures. Rebuilding uses the same validation. Exact cosine evaluates eligible IDs against canonical vectors. FTS5 supplies phrase candidates to the host. The public profile makes no HNSW speed or full-text ranking claim.
 
 **Python lifetime.** The separate sqlite-vec-ladybug wheel provides the ladybug import. Each Python connection holds one Rust session. The Rust compiler sends a typed header even for empty results. Execution finishes before Python iteration begins. The resettable result spills above 256 KiB per statement so another query can run without invalidating iteration. A large individual row or export can still use more memory. Database close invalidates dependent connections and results. Async calls use pooled sessions. A multi-call transaction needs one synchronous connection.
 
-**Evaluation boundary.** Public smoke checks compare two Cypher readers, frozen document retrieval and two views of the same typed operation. Every reader receives the same physically filtered graph and revisions. The ledger keeps arm identity and costs apart from blind answer packets. A grader checks the exact proposition, revision and source spans. The native pilot used the same typed handlers with two, four or six tools. Correct tool calls sometimes led to incorrect final citations. Test an explicit reference on each successful answer before freezing a public schema. Keep the production surface unchanged during that comparison.
+**Offline conversion.** The original 0.22.1 reader sends the catalog and typed rows from a closed, disposable copy. The wheel loads nodes, then relationships and indexes into a fresh SQLite store. A second reader compares declared fields, physical ownership, key values and duplicate counts. Anonymous relationship IDs are local to that generation. Require an explicit ID if callers depend on identity.
+
+Only a verified generation can replace `current.json`. Keep writers offline when reconciling. Select the original only if both hashes still match and there are no pending writes. A committed change can live entirely in a WAL. A missing or invalid manifest leaves the outcome unknown. This local pointer never switches a running application.
+
+**Evaluation boundary.** The five scripted arms share a scoped graph and revision policy. The native development comparison uses the same read handlers. One format cites an ordinal in final JSON. The other supplies a typed answer function with a result-bound citation ID. The ID binds an attempt, call position and result. It grants no read permission. The grader checks the claim, scope, current generation and exact evidence. A valid path alone cannot establish a universal claim. Both the terminal function and injected calls cost budget.
+
+**Next for #189.** Retest compact query and fetch with a typed terminal answer on fresh public questions. Pair it with the expanded view. The runner supplied the expected answer type for each task. Test one general answer schema and separate the effects of citation IDs and answer typing before choosing a default. Require a blind, unscored five-arm rehearsal and independent grading before #162.
 
 ## Compatibility is a versioned contract
 
@@ -106,7 +112,7 @@ At [main fb05901](https://github.com/cercova-studios/sqlite-vec/tree/fb05901632a
 | --- | --- | --- |
 | vecsearch-core graph module | Typed request or parsed Cypher → unresolved expressions → checked read → typed row cursor | Own catalog resolution, semantics, fixed SQL lowering, connection lifetime and cancellation. Start with sibling modules under graph as responsibilities grow. |
 | vecsearch-server | Existing CLI/MCP → validated read request → evidence and complete frame | Reuse [citation handling](https://github.com/cercova-studios/sqlite-vec/blob/4e2e659f953deba62b1798caab969dde0e5ad92a/engine/crates/vecsearch-server/src/evidence.rs) and [framing](https://github.com/cercova-studios/sqlite-vec/blob/4e2e659f953deba62b1798caab969dde0e5ad92a/engine/crates/vecsearch-server/src/frames.rs) where their contracts match. Keep the evaluation Cypher reader outside normal tool discovery. |
-| Proposed optional Python binding | Database → connection → prepared query or batch → SDK results | A thin native wheel owns Rust handles and Python value conversion. Keep Python and Ladybug dependencies out of the server and SQLite extension. |
+| Optional Python binding | Database → connection → prepared query or batch → SDK results | A thin native wheel owns Rust handles and Python value conversion. Keep Python and Ladybug dependencies out of the server and SQLite extension. |
 | Offline converter | Pinned Ladybug reader → typed batches → verified SQLite target | A separate process reads originals. The candidate wheel must operate without the original driver. |
 
 ### One read from both frontends
@@ -196,8 +202,8 @@ Map approved existing tables where possible. For imported graphs create typed ta
 
 **Conversion procedure**
 
-1. Freeze a consistent source snapshot through the pinned Ladybug reader. Inventory schema, procedures and value ranges. Reject unsupported features before publishing any target.
-2. Stream typed nodes into a fresh destination, persist the key mapping, then stream relationships. Preserve original edge identities where exposed. Otherwise record generated identities and verify parallel-edge multiplicities. Refuse profiles that depend on unrecoverable internal IDs.
+1. Quiesce writers before taking the snapshot. Use the pinned Ladybug reader on a checkpointed copy. Check the supported schema and extension options before publication.
+2. Stream typed nodes, retaining their original keys, then load relationships. Preserve declared integer edge IDs. Record which labels use generated IDs and verify parallel multiplicity. Reject missing required identity.
 3. Rebuild derived indexes from canonical rows. Compare typed exports, endpoint integrity, constraints, query results and restart behavior. Keep the source untouched and store a conversion manifest.
 4. Quiesce writers, recheck source generation and switch the application only after validation and operator approval. Before new writes, rollback can select the old file. After writes, stop and reconcile changes or use a separately tested reverse conversion. Never silently revert to stale data.
 
