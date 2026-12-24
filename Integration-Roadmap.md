@@ -39,6 +39,14 @@ Use [`6403b36`](https://github.com/cercova-studios/sqlite-vec/commit/6403b36be7a
 
 [Question-aware stopping in #178](Trace-Analytics#question-aware-stopping) separated evidence delivery from prompt selection. Record the source read required by the local index, whether the requested facts were available, and whether the resulting write passed independent readback. The 18 synthetic tasks exercise incident updates with known wording. Natural task performance remains open.
 
+## Controlled trace-to-action run
+
+On 12 synthetic two-service updates, local index plus native focus verified **12/12** outcomes at **1 KiB over MCP**, using **806 B per task** plus separate local reads. The packet route delivered incomplete evidence and stopped before the write on every normal task. The two routes both verified 12/12 on CLI at 1 and 4 KiB and on MCP at 4 KiB. The experiment used the pinned #198 release and one disposable SQLite authority.
+
+Each attempt links the trace snapshot, source prefix, transport costs, validation, action and readback to the independent grade. Both executions matched on all non-timing fields. Seven deliberately wrong plans wrote their proposed values and failed the independent outcome check. Refusals changed no target values. A control stopped by the transport budget cannot verify the action guard it never reached.
+
+The controlled run covers deterministic local execution. Independent #68 authority across restore, natural-session transfer and model-generated repairs remain open. The selective-repair pilot stays on hold. [Report and protocol](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/3) · [Receipts part 1](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/4) · [Receipts part 2](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/5)
+
 ## Executing a cited patch
 
 In [#167](https://github.com/cercova-studios/sqlite-vec/issues/167), a deterministic executor used a pinned citation to read a proposed patch from a local synthetic journal. It checked the filename and both exact preimages, applied the edits to a disposable Python module and read back the result. The outcome owner graded the sealed files with hidden tests.

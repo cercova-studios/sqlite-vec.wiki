@@ -2,6 +2,11 @@
 
 ## Adaptive trace selection
 
+### Controlled trace-to-action receipts under #143
+
+The [report and frozen protocol](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/3) identify the #198 release and the controlled fixture scope. [Receipt part 1](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/4) and [part 2](https://github.com/cercova-studios/sqlite-vec/issues/143/artifacts/5) contain the 152 paired attempt records, independent outcome fields, and original checksums. Reconcile both exports by task, transport and delivery arm. This checks the archived outcomes without running a model or accessing a private trace library. See the [integration decision](Integration-Roadmap#controlled-trace-to-action-run).
+
+
 For [#178](https://github.com/cercova-studios/sqlite-vec/issues/178), read the [protocol](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/3) and [results](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/5). Download the [grading bundle](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/6) and [paired observations](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/7) as task-replay.json and rows.json. Use the commands in the report to reproduce the [cost and correctness table](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/8) without a GPU. The expected grades SHA-256 is `2de083a421fca6f0a0acdb653f3e67986a2b788971160c5abf11ec9e0223d757`.
 
 For [question-aware stopping](Trace-Analytics#question-aware-stopping), follow the [report and replay commands](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/10). Use the original [packet rows](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/7), [policy and grader](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/11), [frozen predictions](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/12), [local index rows](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/13) and [comparison CSV](https://github.com/cercova-studios/sqlite-vec/issues/178/artifacts/14). This reproduces prompt selection, grading and SQLite readback offline. The CSV SHA-256 is `f1ec0e986b9014c4bbb00c053f16a4d2e90ed6ea199a0daf62640251aed16686`.
