@@ -171,6 +171,10 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 
 ### Integrated development results
 
+**Compatibility follow-up at `bb1bba3`.** Graphify-Max passed 2/2 unchanged tests with a trusted CSV directory grant. Local Context's unchanged test still rejects the driver version. Its reader rejects a converted file under an original checksum. A scratch application integration admitted the explicit driver profile, rebuilt from verified prepared data and published a generation with accurate provenance. Its selected test and reopened reads passed. The clean install matched 19 query shapes. All 200 generated cases matched Ladybug outcomes and names, including the interrupt cases. The historical refusal score remains 190/200 because both drivers support the ten DISTINCT cases. Keep #165 sealed pending application-owner integration and a versioned qualification policy. [Application compatibility report](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/15).
+
+**Agent contract follow-up at `bb1bba3`.** One-call and four-call limits scored 6/90 and 8/90 semantic support on paired public Qwen4 attempts. Required-operation support was 3/90 and 4/90. Batch execution used 9.7% more tokens and dispatched 12 multi-read turns. Both arms had 40 malformed responses and 14 invalid routes. Both failed all 15 ambiguity recoveries. All 180 transcripts replayed on the integrated binary. The next public test should evaluate handling of prose with calls and invalid-route recovery. #162 remains sealed. [Batch and evidence comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/23).
+
 **Revision scope.** [PR #201](https://github.com/cercova-studios/sqlite-vec/pull/201) landed at `89ffac9` during this work. The frozen candidate shares base `40a0e82` and excludes `631249e` changes to application sessions, binding and evidence. Reconcile those changes and rerun the public checks before attributing these results to main.
 
 **Latest local harness `1736be5` tests product source `b4d01e8`.** [SDK qualification](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/9) · [Qwen4 comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/19).
@@ -203,7 +207,7 @@ With host registration, all 19 query shapes matched. Of 200 generated cases, 190
 
 A separate instruction to issue one function at a time produced 9/90. Multiple-call rejections rose from 31 to 34. Neither run repaired ambiguity. The primary scorer also rejected six valid bypass paths because it required a verify result. Preserve those failures and distinguish protocol compliance from the logical force of a counterexample.
 
-**Next for #189.** Test an explicit single-call contract with a runtime that enforces it. Separately grade whether evidence proves a claim and whether the model followed the required operation. A checked bypass disproves necessity. A path through the node cannot establish necessity. Keep the historical strict scores, require a fresh public test and retain the independent blind rehearsal gate before #162.
+**Earlier #189 proposal.** Test an explicit single-call contract with a runtime that enforces it. Separately grade whether evidence proves a claim and whether the model followed the required operation. A checked bypass disproves necessity. A path through the node cannot establish necessity. Keep the historical strict scores, require a fresh public test and retain the independent blind rehearsal gate before #162.
 
 ### Dependency map
 
