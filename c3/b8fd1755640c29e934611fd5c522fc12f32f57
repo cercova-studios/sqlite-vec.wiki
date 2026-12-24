@@ -1,0 +1,23 @@
+GraphIR-Architecture.md
+  s_96c0591bdb7ba2::t_bdcf8fa20eab61 51
+GraphIR-Roadmap.md
+  s_96c0591bdb7ba2::t_a4627d966ae9c9 176
+Reproducing-Experiments.md
+  s_96c0591bdb7ba2::t_fd248b613963c1 18,48-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c3b8fd1755640c29e934611fd5c522fc12f32f57",
+  "prompts": {},
+  "sessions": {
+    "s_96c0591bdb7ba2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29f8e-83a5-7981-877f-4f7208a22fb1",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
