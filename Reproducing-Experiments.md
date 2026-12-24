@@ -15,7 +15,7 @@ For [question-aware stopping](Trace-Analytics#question-aware-stopping), follow t
 
 For the routing trial, apply #189 artifact 28 on `90622e3` to reconstruct tree `8d7ddb7400f6d7fc78aa844f678364b7355a1497`. Decode #189 artifacts 29 and 30 for the frozen 180 attempts, exact grading and tool replay. The comparison reuses six public questions. The report records the matched budget and token accounting. [Routing and token-cost report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/31).
 
-For Local Context, test fork commit `d818d6a` in both isolated driver environments. Run `python -m pytest -q tests/test_library.py` with the pinned extension directory and offline tokenizer cache. The receipt pins the built wheel and records the cross-driver rebuild observations. [Verification receipt](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/25).
+Use the [Local Context recovery procedure](#recover-the-tested-local-context-checkout) to reconstruct the tested application checkout from the patch attached to #194.
 
 The `90622e3` recovery experiment archives 180 paired Qwen4 attempts in #189 artifacts 25 and 26. The grader and paired comparison can run offline. The schedule freezes six public questions. The first eight pairs ran sequentially and the rest used two workers with ordered ledger append. Follow the archive README for grades, tool replay and optional model-guarded inference. [Tool recovery report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/27).
 
@@ -44,6 +44,31 @@ The [experiment register](GraphIR-Roadmap#experiment-register) tracks thirteen p
 11. **[G13](https://github.com/cercova-studios/sqlite-vec/issues/195)** — use the [freeze](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/2) for compact signatures and [amendment](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/9) for explicit examples. The [report](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/12) and [receipts](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/13) retain both 98-attempt runs. For offline grading, concatenate artifacts 17–19 for v1 or 20–22 for v2 as trials.jsonl with one LF per record. Use [cases.json](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/4), [grade.py](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/6) and the corresponding g13.py from artifact 3 or 10. Run the grader then [audit.py](https://github.com/cercova-studios/sqlite-vec/issues/195/artifacts/14) in separate directories. Compare scores with artifacts 15 and 16. No model is needed for this check.
 
 For G03–G05 use the G02 native build with CPython 3.12.13 and SQLite 3.53.1. Only G03 also needs Ladybug 0.22.1. Retrieve artifact 3 using the G02 command with the corresponding issue number and write it to the named script. Verify the script and input digests against artifact 2 before scoring.
+
+### Recover the tested Local Context checkout
+
+The GitHub fork was retired after recovery was verified. The patch from #194 applied to upstream commit `77c42fe4cf69e81b03456400d06d7db3c5aaf139` recreates Git tree `6cfef24a016ff31e50d93c4f04d7f29ca4db3d0f`. This is the file tree of tested commit `d818d6a66ed45deb0c587a1c1949c960dde19e9f`. [Verified patch](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/24) · [Test receipt](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/25).
+
+Use Git, `shasum`, and an authenticated GitHub CLI with `gh issue artifact download` support. The commands print the path to the recovered checkout after both the patch checksum and the Git tree match.
+
+```sh
+(
+  set -eu
+  recovery_dir=$(mktemp -d)
+  cd "$recovery_dir"
+  gh issue artifact download https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/24 --output local-context.patch
+  printf '%s  %s\n' ae8e1443ecdf2973435d03af4eb8d5445a64e04bd3e8f6e483c9c8280ef810aa local-context.patch | shasum -a 256 -c -
+  git clone --no-checkout https://github.com/mkhomutskyi/local-context-ladybugdb.git checkout
+  git -C checkout -c core.autocrlf=false switch --detach 77c42fe4cf69e81b03456400d06d7db3c5aaf139
+  git -C checkout -c core.autocrlf=false apply --index "$recovery_dir/local-context.patch"
+  test "$(git -C checkout write-tree)" = 6cfef24a016ff31e50d93c4f04d7f29ca4db3d0f
+  printf '%s\n' "$recovery_dir/checkout"
+)
+```
+
+If you have the local recovery archive, run `shasum -a 256 -c SHA256SUMS` from the archive directory. Run `git clone --mirror fork.bundle restored.git` to restore the original commit and refs offline. Run `git -C restored.git fsck --full` to check the restored Git objects. The archive includes `fork-refs.txt` for ref verification.
+
+To rerun the application tests, use separate Ladybug and GraphIR environments with the pinned extension directory and offline tokenizer cache. Run `python -m pytest -q tests/test_library.py` in each environment. The receipt identifies the wheel by checksum and records the rebuild and reopen results. [Test receipt](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/25).
 
 ## Trace experiments
 

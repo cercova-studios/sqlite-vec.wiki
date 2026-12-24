@@ -48,7 +48,7 @@ Parse the full batch and check effects before dispatch. A syntax error prevents 
 
 The bounded routing variant makes the difference between path existence and node necessity explicit in the query schema. It gives a targeted notice when a path call includes via. The evaluation harness permits one repair notice, stops wholly repeated read turns within the fixed fixture and caps cumulative input and output at 16,000 tokens. [Routing and token-cost report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/31).
 
-The opt-in Local Context integration is available on the fork. It uses the application publisher and records driver provenance in each rebuilt generation.
+The opt-in Local Context integration uses the application publisher and records driver provenance in each rebuilt generation. The tested source can be reconstructed from the pinned upstream revision and the verified patch. [Verified patch](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/24) · [Recovery instructions](Reproducing-Experiments#recover-the-tested-local-context-checkout).
 
 The public recovery arm discards incidental prose only on validated read turns. An invalid route rejects the entire batch before dispatch. The controller can issue two bounded notices with invalid call positions and remaining call capacity. Rejected calls consume the budget and create no evidence ordinals. Terminal answers use strict decoding and checked citations. [Tool recovery report](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/27).
 
