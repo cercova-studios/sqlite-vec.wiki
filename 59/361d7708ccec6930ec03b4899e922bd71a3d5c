@@ -1,0 +1,19 @@
+Reproducing-Experiments.md
+  s_5c07c99f624e8e::t_8dd6a536f0a6fc 105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59361d7708ccec6930ec03b4899e922bd71a3d5c",
+  "prompts": {},
+  "sessions": {
+    "s_5c07c99f624e8e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a16-ca5d-74c2-9473-66aa1893872a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
