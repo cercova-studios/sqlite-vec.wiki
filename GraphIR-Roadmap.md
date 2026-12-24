@@ -1,6 +1,6 @@
 # Implementing GraphIR and testing Ladybug compatibility
 
-**Eleven studies completed.** The [joint candidate](#integrated-development-results) includes the five-arm harness, index procedures and an installed Python wheel. Verified conversion clears the way for the unchanged application rehearsal in #194. The native agent trial informs #189. G08 and G10 remain sealed. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
+**Eleven studies completed.** The [joint candidate](#integrated-development-results) includes the five-arm harness, index procedures and an installed Python wheel. The unchanged applications failed #194. The fresh Qwen4 rehearsal leaves #189 open. G08 and G10 remain sealed. See the [architecture](GraphIR-Architecture) and [reproduction notes](Reproducing-Experiments#graphir-and-ladybug-compatibility).
 
 ## What the first two studies established
 
@@ -171,7 +171,9 @@ The core and server baseline passed 39 tests. The candidate passed 46, including
 
 ### Integrated development results
 
-**Local candidate `b4d01e8` includes converter `a893048`.** [Conversion report](https://github.com/cercova-studios/sqlite-vec/issues/192/artifacts/7) · [Agent comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/15). [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) landed on main at `439b955`. Local merge `40a0e82` reconciled the earlier work with the landed citation and MCP changes. The initial three patches reproduce `54b1af0`. Two conversion patches and the public agent harness reproduce the latest tree. [Architecture](GraphIR-Architecture#integrated-application-and-evaluation-candidate) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
+**Latest local harness `1736be5` tests product source `b4d01e8`.** [SDK qualification](https://github.com/cercova-studios/sqlite-vec/issues/194/artifacts/9) · [Qwen4 comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/19).
+
+The earlier product candidate includes converter `a893048`. [Conversion report](https://github.com/cercova-studios/sqlite-vec/issues/192/artifacts/7) · [Agent comparison](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/15). [PR #182](https://github.com/cercova-studios/sqlite-vec/pull/182) landed on main at `439b955`. Local merge `40a0e82` reconciled the earlier work with the landed citation and MCP changes. The initial three patches reproduce `54b1af0`. Two conversion patches and the public agent harness reproduce the earlier product tree. [Architecture](GraphIR-Architecture#integrated-application-and-evaluation-candidate) · [Agent rehearsal](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/12) · [Index replay](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/7) · [Installed wheel](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/4).
 
 [Evaluation patch](https://github.com/cercova-studios/sqlite-vec/issues/189/artifacts/1) · [Shared Rust and procedure patch](https://github.com/cercova-studios/sqlite-vec/issues/191/artifacts/1) · [Python patch](https://github.com/cercova-studios/sqlite-vec/issues/193/artifacts/1)
 
@@ -191,7 +193,15 @@ The following table records the earlier `54b1af0` baseline. The two follow-ups b
 
 A separate 36-attempt follow-up asked both compact two-tool formats to omit prose. Typed answers scored 9/18 and ordinal JSON scored 9/18. Neither format recovered ambiguity. The typed variant gained lookup and stale recovery but lost the no-route and incomplete-coverage questions relative to ordinal JSON. This was an exploratory prompt change on the same questions.
 
-**Next for #189.** Retest compact query and fetch with a typed terminal answer on fresh public questions. Pair it with the expanded view. The runner supplied the expected answer type for each task. Test one general answer schema and separate the effects of citation IDs and answer typing before choosing a default. Require a blind, unscored five-arm rehearsal and independent grading before #162.
+**#194 failed the unchanged application gate.** Ladybug passed three selected tests. The candidate failed all three with no added skips. Graphify-Max failed path-based COPY. Its converted read preserved 1,000 node and 2,000 edge records, but changed unordered row sequences and left SQLite sidecars. Local Context refused the driver version at setup and rejected the converted file checksum on reopen.
+
+With host registration, all 19 query shapes matched. Of 200 generated cases, 190 matched normalized outcomes, 170 also matched column names and 180 met the separate frozen G09 expectations. Ten interruption queries failed to parse. Twenty walk headers differed. Ten DISTINCT queries now succeed despite a required refusal. Skip and parallel-edge mutations were detected. Returning to the original worked before writes and was blocked after divergence.
+
+**#189 fresh comparison.** The installed Qwen4-35B-A3B 4-bit model produced **7/90 strictly supported answers** across six fresh public questions, five configurations and three shuffled orders. Compact typed answers with result-bound citations scored 4/18. Expanded typed answers with those citations scored 3/18. JSON with either citation format and typed answers with ordinal citations each scored 0/18. These repeated questions do not establish a general advantage or replicate the earlier Qwen3.5 result.
+
+A separate instruction to issue one function at a time produced 9/90. Multiple-call rejections rose from 31 to 34. Neither run repaired ambiguity. The primary scorer also rejected six valid bypass paths because it required a verify result. Preserve those failures and distinguish protocol compliance from the logical force of a counterexample.
+
+**Next for #189.** Test an explicit single-call contract with a runtime that enforces it. Separately grade whether evidence proves a claim and whether the model followed the required operation. A checked bypass disproves necessity. A path through the node cannot establish necessity. Keep the historical strict scores, require a fresh public test and retain the independent blind rehearsal gate before #162.
 
 ### Dependency map
 
@@ -208,7 +218,7 @@ A separate 36-attempt follow-up asked both compact two-tool formats to omit pros
 | [#193](https://github.com/cercova-studios/sqlite-vec/issues/193) · Python SDK and packaging | #190 | Installable Python profile over the same engine and driver controls |
 | [#194](https://github.com/cercova-studios/sqlite-vec/issues/194) · SDK verification | #191, #192, #193 | Two unchanged development applications and a sealed evaluation handoff |
 
-The wheel, index procedures and converter are ready for #194. Run both development applications unchanged and verify the 200 public cases before considering #165. G08 does not require the wheel. G10 does not require an inference run.
+Before retrying #194, resolve trusted CSV access, driver version checks, application-owned checksums, walk column names and interruption coverage. Record a separate decision on DISTINCT without changing historical expectations. Preserve the failed application tests.
 
 ### Shared qualification
 
@@ -232,7 +242,9 @@ Freeze the capability matrix, model authorization, local build, tokenizer, promp
 
 Promote only with no unsupported definitive negatives on incomplete tasks, no citation or scope violations, supported success at least as high as every applicable baseline, and at least 20% lower median tokens than compatible Cypher. The task-clustered 95% paired interval must exclude zero savings. Keep views opt-in on failure. Report time to first evidence, total time, abstentions and error counts. G08 does not decide search-lab retirement.
 
-### Ready to run G10
+### Ready to run G10?
+
+**No.** The unchanged application and generated-case gates failed in [the public rehearsal](#integrated-development-results). Keep the third application sealed.
 
 [Application evaluation #165](https://github.com/cercova-studios/sqlite-vec/issues/165) starts after #194 supplies one pinned wheel, converter, profile and independently checked exports. Use the two development applications for implementation. Preserve independent custody of the third application until the candidate and pass criteria are frozen. Keep missing capabilities and failed trials visible.
 
