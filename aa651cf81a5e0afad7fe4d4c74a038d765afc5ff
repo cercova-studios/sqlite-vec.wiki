@@ -1,0 +1,19 @@
+GraphIR-Roadmap.md
+  s_96c0591bdb7ba2::t_5a001a476e4ff1 174-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa651cf81a5e0afad7fe4d4c74a038d765afc5ff",
+  "prompts": {},
+  "sessions": {
+    "s_96c0591bdb7ba2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29f8e-83a5-7981-877f-4f7208a22fb1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}

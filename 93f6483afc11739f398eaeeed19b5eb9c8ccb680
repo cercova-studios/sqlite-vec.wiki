@@ -1,0 +1,14 @@
+Reproducing-Experiments.md
+  h_f55e8856ec8c19 87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "93f6483afc11739f398eaeeed19b5eb9c8ccb680",
+  "prompts": {},
+  "humans": {
+    "h_f55e8856ec8c19": {
+      "author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}

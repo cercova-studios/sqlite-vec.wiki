@@ -1,0 +1,21 @@
+Reproducing-Experiments.md
+  s_acc9b2d5315f8a::t_8de1eb5717f114 15
+Trace-Analytics.md
+  s_acc9b2d5315f8a::t_7517244117a55f 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "068230b1b72824a04813a3f1e55756d938bbe268",
+  "prompts": {},
+  "sessions": {
+    "s_acc9b2d5315f8a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28059-b60e-7bd2-a091-8b65c865f338",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}

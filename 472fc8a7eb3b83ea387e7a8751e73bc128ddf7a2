@@ -1,0 +1,19 @@
+Integration-Roadmap.md
+  s_b0db90e5f8b56a::t_55184b9033efb1 86-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "472fc8a7eb3b83ea387e7a8751e73bc128ddf7a2",
+  "prompts": {},
+  "sessions": {
+    "s_b0db90e5f8b56a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a29bf9-5c8b-7ac1-b6b6-9673b8a83f26",
+        "model": "unknown"
+      },
+      "human_author": "Rohit Nair <6954311+rnair98@users.noreply.github.com>"
+    }
+  }
+}
